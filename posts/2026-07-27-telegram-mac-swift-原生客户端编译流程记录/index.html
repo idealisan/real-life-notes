@@ -1,0 +1,461 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f2f2f7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Real Life Notes">
+  <meta name="robots" content="index, follow">
+  <link rel="alternate" type="application/rss+xml" title="Real Life Notes" href="content/rss.xml">
+  <meta name="description" content="时间：2026 年 7 月 26 日目标：在 Intel Mac（黑苹果，macOS 26）上编译 Telegram Swift（Telegram macOS 原生客户端） 环境： macOS 26 Intel x86_64 Hackintosh Xcode（命令行构建） 目标架构： arm64 x">
+  <meta name="referrer" content="no-referrer">
+  <meta property="og:site_name" content="Real Life Notes">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Telegram Mac Swift 原生客户端编译流程记录 · Real Life Notes">
+  <meta property="og:description" content="时间：2026 年 7 月 26 日目标：在 Intel Mac（黑苹果，macOS 26）上编译 Telegram Swift（Telegram macOS 原生客户端） 环境： macOS 26 Intel x86_64 Hackintosh Xcode（命令行构建） 目标架构： arm64 x">
+  <meta property="og:url" content="http://localhost/posts/2026-07-27-telegram-mac-swift-%E5%8E%9F%E7%94%9F%E5%AE%A2%E6%88%B7%E7%AB%AF%E7%BC%96%E8%AF%91%E6%B5%81%E7%A8%8B%E8%AE%B0%E5%BD%95/">
+  <meta property="og:image" content="">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Telegram Mac Swift 原生客户端编译流程记录 · Real Life Notes">
+  <meta name="twitter:description" content="">
+  <meta name="twitter:image" content="">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.github.com; font-src 'self'; base-uri 'self'; form-action 'self'">
+  <title>Telegram Mac Swift 原生客户端编译流程记录 · Real Life Notes</title>
+  <link rel="icon" href="assets/icon.svg?v=2">
+  <link rel="preconnect" href="https://api.github.com" crossorigin="">
+  <link rel="stylesheet" href="assets/v1795846305/base.css">
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="assets/vendor/hljs/github.min.css" data-hljs="light" media="(prefers-color-scheme: light)">
+  <link rel="stylesheet" href="assets/vendor/hljs/github-dark.min.css" data-hljs="dark" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="assets/v1795846305/site.css">
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="content/rss.xml">
+  <script src="assets/v1795846305/theme.js"></script>
+<link rel="canonical" href="http://localhost/posts/2026-07-27-telegram-mac-swift-%E5%8E%9F%E7%94%9F%E5%AE%A2%E6%88%B7%E7%AB%AF%E7%BC%96%E8%AF%91%E6%B5%81%E7%A8%8B%E8%AE%B0%E5%BD%95/"><script type="application/ld+json" id="jsonld">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost/posts/2026-07-27-telegram-mac-swift-%E5%8E%9F%E7%94%9F%E5%AE%A2%E6%88%B7%E7%AB%AF%E7%BC%96%E8%AF%91%E6%B5%81%E7%A8%8B%E8%AE%B0%E5%BD%95/"},"headline":"Telegram Mac Swift 原生客户端编译流程记录","datePublished":"2026-07-27T05:56:02+08:00","dateModified":"2026-07-27T05:56:02+08:00","description":"时间：2026 年 7 月 26 日目标：在 Intel Mac（黑苹果，macOS 26）上编译 Telegram Swift（Telegram macOS 原生客户端） 环境： macOS 26 Intel x86_64 Hackintosh Xcode（命令行构建） 目标架构： arm64 x86_64（Universal Binary） 1. 获取源码 首先 clone TelegramS","author":{"@type":"Person","name":"Real Life Notes"},"publisher":{"@type":"Organization","name":"Real Life Notes"}}</script><script type="application/ld+json" id="jsonld-breadcrumb">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"http://localhost/posts/2026-07-27-telegram-mac-swift-%E5%8E%9F%E7%94%9F%E5%AE%A2%E6%88%B7%E7%AB%AF%E7%BC%96%E8%AF%91%E6%B5%81%E7%A8%8B%E8%AE%B0%E5%BD%95/index.html"},{"@type":"ListItem","position":2,"name":"笔记","item":"http://localhost/posts/2026-07-27-telegram-mac-swift-%E5%8E%9F%E7%94%9F%E5%AE%A2%E6%88%B7%E7%AB%AF%E7%BC%96%E8%AF%91%E6%B5%81%E7%A8%8B%E8%AE%B0%E5%BD%95/cat/notes/"},{"@type":"ListItem","position":3,"name":"Telegram Mac Swift 原生客户端编译流程记录"}]}</script></head>
+<body data-prerendered="1">
+  <div id="readingProgress" class="reading-progress" aria-hidden="true" style="width: 0%;"></div>
+  <a class="skip-link" href="#view">跳到正文</a>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="index.html" aria-label="首页">
+        <img src="assets/icon.svg?v=2" alt="" class="brand-icon" aria-hidden="true">
+        <span id="siteTitle">Real Life Notes</span>
+      </a>
+      <nav class="cat-nav" id="catNav" aria-label="分类导航"><a class="active" href="index.html">全部</a><a class="" href="cat/notes/">笔记</a><a class="" href="cat/life/">生活</a><a class="" href="cat/work/">工作</a></nav>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="切换主题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"></path></svg></button>
+    </div>
+  </header>
+
+  <main class="container" id="view" tabindex="-1"><nav class="breadcrumb" aria-label="面包屑导航"><a href="index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="cat/notes/">笔记</a><span class="crumb-sep" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">Telegram Mac Swift 原生客户端编译流程记录</span></nav><div class="detail-head"><h1 class="detail-title">Telegram Mac Swift 原生客户端编译流程记录</h1><div class="detail-meta"><a class="cat-badge" href="cat/notes/">笔记</a><time datetime="2026-07-27T05:56:02+08:00">2026年7月27日</time><span>· 更新于 2026年7月27日 05:56</span><span>· 1152 字 · 约 3 分钟</span><button type="button" class="read-ctl-btn" aria-label="调整字号" aria-expanded="false" title="调整字号"><span class="read-ctl-icon">Aa</span></button></div></div><div class="read-slider-row" hidden=""><button type="button" class="read-reset" aria-label="恢复默认字号" title="恢复默认字号">↺</button><input type="range" class="read-slider" min="0" max="250" step="1" value="50" aria-label="阅读字号"><span class="read-label">1.00×</span></div><article class="detail-body" style="font-size: 1em; line-height: 1.65;"><details class="toc"><summary>目录</summary><ol><li class="toc-h2"><a href="#问题">问题</a></li><li class="toc-h2"><a href="#解决">解决</a></li><li class="toc-h2"><a href="#错误">错误</a></li><li class="toc-h2"><a href="#修复">修复</a></li><li class="toc-h2"><a href="#原因判断">原因判断</a></li><li class="toc-h2"><a href="#注意">注意</a></li><li class="toc-h2"><a href="#api-id">API ID</a></li><li class="toc-h2"><a href="#api-hash">API Hash</a></li><li class="toc-h2"><a href="#bundle-identifier">Bundle Identifier</a></li></ol></details><p>时间：2026 年 7 月 26 日<br>目标：在 Intel Mac（黑苹果，macOS 26）上编译 Telegram Swift（Telegram macOS 原生客户端）</p>
+<p>环境：</p>
+<ul>
+<li><p>macOS 26</p>
+</li>
+<li><p>Intel x86_64 Hackintosh</p>
+</li>
+<li><p>Xcode（命令行构建）</p>
+</li>
+<li><p>目标架构：</p>
+<ul>
+<li><p>arm64</p>
+</li>
+<li><p>x86_64（Universal Binary）</p>
+</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h1 id="1-获取源码">1. 获取源码</h1>
+<p>首先 clone TelegramSwift：</p>
+<pre style="position: relative;" tabindex="0"><code>git clone https://github.com/TelegramMessenger/Telegram-iOS.git
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>（实际仓库以 TelegramSwift 主仓库为准）</p>
+<p>尝试：</p>
+<pre style="position: relative;" tabindex="0"><code>git checkout master
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>但是 master 分支无法成功编译。</p>
+<p>因此切换到 release：</p>
+<pre style="position: relative;" tabindex="0"><code>git checkout release
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>当前使用版本：</p>
+<ul>
+<li>release 分支最后 commit：<ul>
+<li>2025-08-01 06:16 左右</li>
+</ul>
+</li>
+</ul>
+<p>后续全部基于该版本。</p>
+<hr>
+<h1 id="2-intel-mac-下-flatbuffers-工具问题">2. Intel Mac 下 FlatBuffers 工具问题</h1>
+<h2 id="问题">问题</h2>
+<p>仓库：</p>
+<pre style="position: relative;" tabindex="0"><code>scripts/
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>目录中自带：</p>
+<pre style="position: relative;" tabindex="0"><code>flatc
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>这是 Google FlatBuffers 的编译工具。</p>
+<p>但是仓库里的版本是：</p>
+<pre style="position: relative;" tabindex="0"><code>ARM64 Mach-O binary
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>因此 Intel Mac 执行脚本时：</p>
+<pre style="position: relative;" tabindex="0"><code>Bad CPU type in executable
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<hr>
+<h2 id="解决">解决</h2>
+<p>从 Google FlatBuffers 官方 release 下载 Intel Mac 版本。</p>
+<p>使用版本：</p>
+<pre style="position: relative;" tabindex="0"><code>v25.12.19-2026-02-06-03fffb2
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>对应源码 commit：</p>
+<pre style="position: relative;" tabindex="0"><code>03fffb2
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>替换：</p>
+<pre style="position: relative;" tabindex="0"><code>scripts/flatc
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>确保：</p>
+<pre style="position: relative;" tabindex="0"><code>file scripts/flatc
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>显示：</p>
+<pre style="position: relative;" tabindex="0"><code>Mach-O 64-bit executable x86_64
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<hr>
+<h1 id="3-修改-rebuild-配置">3. 修改 rebuild 配置</h1>
+<p>根据 Telegram 编译文档要求：</p>
+<p>找到：</p>
+<pre style="position: relative;" tabindex="0"><code>rebuild
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>相关配置。</p>
+<p>将：</p>
+<pre style="position: relative;" tabindex="0"><code>no
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>修改为：</p>
+<pre style="position: relative;" tabindex="0"><code>yes
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>否则不会重新生成需要的内容。</p>
+<hr>
+<h1 id="4-修复-mozjpeg-cmake-版本问题">4. 修复 mozjpeg CMake 版本问题</h1>
+<p>路径：</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">submodules/
+</span><span class="cline"> telegram-ios/
+</span><span class="cline">  submodules/
+</span><span class="cline">   third-party/
+</span><span class="cline">    mozjpeg/
+</span><span class="cline">     CMakeLists.txt</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>第一行：</p>
+<p>原：</p>
+<pre style="position: relative;" tabindex="0"><code>cmake_minimum_required(VERSION 2.8.12)
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>新版 CMake 已经不接受这么低的版本。</p>
+<p>尝试删除：</p>
+<p>失败。</p>
+<p>最终修改：</p>
+<pre style="position: relative;" tabindex="0"><code>cmake_minimum_required(VERSION 4.2)
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>然后重新执行。</p>
+<hr>
+<h1 id="5-configure_frameworks-增量编译技巧">5. configure_frameworks 增量编译技巧</h1>
+<p>脚本：</p>
+<pre style="position: relative;" tabindex="0"><code>configure_frameworks.sh
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>里面有：</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">libs=(...)
+</span><span class="cline">libname=(...)</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>编译流程：</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">OpenH264
+</span><span class="cline">OpenSSL
+</span><span class="cline">libopus
+</span><span class="cline">libvpx
+</span><span class="cline">mozjpeg
+</span><span class="cline">libwebp
+</span><span class="cline">dav1d
+</span><span class="cline">ffmpeg
+</span><span class="cline">webrtc
+</span><span class="cline">tde2e</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<hr>
+<p>因为 mozjpeg 失败之前：</p>
+<p>前面的库已经成功。</p>
+<p>所以为了避免重复编译：</p>
+<p>删除：</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">libs
+</span><span class="cline">libname</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>数组前面已经完成的项目。</p>
+<p>例如：</p>
+<p>从：</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">OpenH264
+</span><span class="cline">OpenSSL
+</span><span class="cline">libopus
+</span><span class="cline">libvpx</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>开始删除。</p>
+<p>这样重新执行：</p>
+<pre style="position: relative;" tabindex="0"><code>./configure_frameworks.sh
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>会跳过已经完成的库。</p>
+<hr>
+<h1 id="6-ffmpeg-编译失败">6. FFmpeg 编译失败</h1>
+<h2 id="错误">错误</h2>
+<p>路径：</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">TelegramSwift/
+</span><span class="cline"> core-xprojects/
+</span><span class="cline">  ffmpeg/</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>寻找源码失败。</p>
+<p>实际源码：</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">submodules/
+</span><span class="cline"> telegram-ios/
+</span><span class="cline">  submodules/
+</span><span class="cline">   ffmpeg/
+</span><span class="cline">    sources/
+</span><span class="cline">     ffmpeg/
+</span><span class="cline">      ffmpeg-7.1.1</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>但是脚本寻找：</p>
+<pre style="position: relative;" tabindex="0"><code>ffmpeg-7.1
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<hr>
+<h2 id="修复">修复</h2>
+<p>直接改目录名：</p>
+<pre style="position: relative;" tabindex="0"><code>mv ffmpeg-7.1.1 ffmpeg-7.1
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>然后继续：</p>
+<pre style="position: relative;" tabindex="0"><code>./configure_frameworks.sh
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<hr>
+<p>同样：</p>
+<p>由于 FFmpeg 前面的库已经成功：</p>
+<p>继续修改：</p>
+<pre style="position: relative;" tabindex="0"><code>configure_frameworks.sh
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>跳过：</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">OpenH264
+</span><span class="cline">OpenSSL
+</span><span class="cline">libopus
+</span><span class="cline">libvpx
+</span><span class="cline">mozjpeg
+</span><span class="cline">libwebp
+</span><span class="cline">dav1d</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>避免重复编译。</p>
+<hr>
+<h1 id="7-最大问题：tde2e-intel-mac-构建失败">7. 最大问题：tde2e Intel Mac 构建失败</h1>
+<p>最后一个库：</p>
+<pre style="position: relative;" tabindex="0"><code>tde2e
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>出现架构问题。</p>
+<p>现象：</p>
+<p>生成：</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">arm64
+</span><span class="cline">native tools</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>但是：</p>
+<p>没有：</p>
+<pre style="position: relative;" tabindex="0"><code>x86_64
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>同时后续步骤直接调用：</p>
+<pre style="position: relative;" tabindex="0"><code>arm64 binary
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>导致：</p>
+<p>Intel Mac 无法运行。</p>
+<hr>
+<h2 id="原因判断">原因判断</h2>
+<p>Telegram 当前 release 分支：</p>
+<p>tde2e 构建流程已经默认：</p>
+<blockquote>
+<p>Apple Silicon Mac 环境</p>
+</blockquote>
+<p>而不是 Intel Mac。</p>
+<p>因此需要手动告诉 CMake：</p>
+<p>当前：</p>
+<p>Host:</p>
+<pre style="position: relative;" tabindex="0"><code>x86_64
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>Target:</p>
+<pre style="position: relative;" tabindex="0"><code>arm64
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>属于交叉编译。</p>
+<hr>
+<h1 id="8-修改-tde2ebuildsh">8. 修改 tde2e/build.sh</h1>
+<p>路径：</p>
+<pre style="position: relative;" tabindex="0"><code>core-xprojects/tde2e/build.sh
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>找到：</p>
+<pre style="position: relative;" tabindex="0"><code>Build for arm64
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>部分。</p>
+<p>原：</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">cmake "$SOURCE_DIR" \
+</span><span class="cline">    -DCMAKE_OSX_ARCHITECTURES=arm64 \</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>修改：</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">cmake "$SOURCE_DIR" \
+</span><span class="cline">    -DCMAKE_OSX_ARCHITECTURES=arm64 \
+</span><span class="cline">    -DCMAKE_SYSTEM_NAME=Darwin \
+</span><span class="cline">    -DCMAKE_HOST_SYSTEM_PROCESSOR=x86_64 \</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>然后继续原来的 options。</p>
+<hr>
+<h2 id="注意">注意</h2>
+<p>Shell 续行：</p>
+<p>错误：</p>
+<pre style="position: relative;" tabindex="0"><code>-DCMAKE_SYSTEM_NAME=Darwin \          # comment
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>因为：</p>
+<p><code>\</code> 后面不能有任何字符。</p>
+<p>正确：</p>
+<pre style="position: relative;" tabindex="0"><code>-DCMAKE_SYSTEM_NAME=Darwin \
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>否则 shell 会认为续行失败。</p>
+<hr>
+<p>重新执行：</p>
+<pre style="position: relative;" tabindex="0"><code>./configure_frameworks.sh
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>最终：</p>
+<pre style="position: relative;" tabindex="0"><code>configure_frameworks
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>成功完成。</p>
+<hr>
+<h1 id="9-修改-telegram-api-配置">9. 修改 Telegram API 配置</h1>
+<p>编译主程序前，需要修改：</p>
+<h2 id="api-id">API ID</h2>
+<h2 id="api-hash">API Hash</h2>
+<h2 id="bundle-identifier">Bundle Identifier</h2>
+<p>建议使用PyCharm全局替换。找到对应位置替换：</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">api_id
+</span><span class="cline">api_hash
+</span><span class="cline">bundle id</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<hr>
+<h1 id="10-修改-apple-team-id">10. 修改 Apple Team ID</h1>
+<p>查找 Mac 已存在开发者 Team ID：</p>
+<p>例如：</p>
+<pre style="position: relative;" tabindex="0"><code>security find-identity -v -p codesigning
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>输出：</p>
+<pre style="position: relative;" tabindex="0"><code>1) XXXXXXXX "Apple Development: YYYY"
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>其中：</p>
+<pre style="position: relative;" tabindex="0"><code>YYYY
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>就是 Team ID。</p>
+<p>然后全局替换项目中的：</p>
+<pre style="position: relative;" tabindex="0"><code>TEAM_ID
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>或者：</p>
+<pre style="position: relative;" tabindex="0"><code>DEVELOPMENT_TEAM
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<hr>
+<h1 id="11-命令行编译-telegram-mac">11. 命令行编译 Telegram Mac</h1>
+<p>避免 Xcode GUI 打开工程导致配置污染。</p>
+<p>使用：</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">xcodebuild \
+</span><span class="cline">-workspace TelegramMac.xcworkspace \
+</span><span class="cline">-scheme TelegramConfigurationRelease \
+</span><span class="cline">-derivedDataPath ./build \
+</span><span class="cline">build</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>目标：</p>
+<p>生成 Universal Binary：</p>
+<pre style="position: relative;" tabindex="0"><code>arm64 + x86_64
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<hr>
+<h1 id="12-总结：intel-mac-编译关键修改点">12. 总结：Intel Mac 编译关键修改点</h1>
+<p>Intel Mac 编译 Telegram Swift release：</p>
+<p>必须处理：</p>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>解决</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>flatc ARM64</td>
+<td>替换 Intel x86_64 flatc</td>
+</tr>
+<tr>
+<td>rebuild disabled</td>
+<td>改 yes</td>
+</tr>
+<tr>
+<td>mozjpeg CMake 版本</td>
+<td>2.8.12 → 4.2</td>
+</tr>
+<tr>
+<td>framework 重编译慢</td>
+<td>修改 configure_frameworks.sh 跳过已完成库</td>
+</tr>
+<tr>
+<td>ffmpeg-7.1.1 找不到</td>
+<td>目录改名 ffmpeg-7.1</td>
+</tr>
+<tr>
+<td>tde2e 默认 Apple Silicon</td>
+<td>增加 CMake cross compile 参数</td>
+</tr>
+<tr>
+<td>Shell 续行失败</td>
+<td><code>\</code> 后不能有空格</td>
+</tr>
+<tr>
+<td>签名失败</td>
+<td>替换 Team ID</td>
+</tr>
+<tr>
+<td>Telegram API 配置</td>
+<td>替换 API ID/API Hash/Bundle ID</td>
+</tr>
+</tbody></table>
+<hr>
+<h1 id="当前结论">当前结论</h1>
+<p>Telegram Swift 当前 release 分支已经明显偏向 Apple Silicon 开发环境。</p>
+<p>在 Intel Mac 上：</p>
+<ul>
+<li><p>主工程 Xcode 编译没有理论问题；</p>
+</li>
+<li><p>最大障碍是第三方 framework 构建阶段；</p>
+</li>
+<li><p>tde2e 是关键，需要手动补充 cross compile 配置；</p>
+</li>
+<li><p>完成 framework 后，剩余就是标准 Xcode build + signing 流程。</p>
+</li>
+</ul>
+<p>最终可以通过命令行生成 Intel + Apple Silicon 双架构 Telegram macOS 客户端。</p>
+</article><nav class="detail-nav" aria-label="文章导航"><a class="nav-prev" href="posts//"><span class="nav-dir">← 上一篇</span><span class="nav-title">Opencode 1.18.10 强行开启经典布局从而启用自动接受权限的方法</span></a><a class="nav-next" href="posts//"><span class="nav-dir">下一篇 →</span><span class="nav-title">Telegram macOS 复制/保存内容限制机制分析</span></a></nav><div class="detail-foot"><a href="index.html">← 返回列表</a><div class="share-platforms" role="group" aria-label="分享到"><a class="share-platform share-weibo" href="https://service.weibo.com/share/share.php?url=http%3A%2F%2Flocalhost%2Fposts%2F2026-07-27-telegram-mac-swift-%25E5%258E%259F%25E7%2594%259F%25E5%25AE%25A2%25E6%2588%25B7%25E7%25AB%25AF%25E7%25BC%2596%25E8%25AF%2591%25E6%25B5%2581%25E7%25A8%258B%25E8%25AE%25B0%25E5%25BD%2595%2F&amp;title=Telegram%20Mac%20Swift%20%E5%8E%9F%E7%94%9F%E5%AE%A2%E6%88%B7%E7%AB%AF%E7%BC%96%E8%AF%91%E6%B5%81%E7%A8%8B%E8%AE%B0%E5%BD%95" target="_blank" rel="noopener">微博</a><a class="share-platform share-qq" href="https://connect.qq.com/widget/shareqq/index.html?url=http%3A%2F%2Flocalhost%2Fposts%2F2026-07-27-telegram-mac-swift-%25E5%258E%259F%25E7%2594%259F%25E5%25AE%25A2%25E6%2588%25B7%25E7%25AB%25AF%25E7%25BC%2596%25E8%25AF%2591%25E6%25B5%2581%25E7%25A8%258B%25E8%25AE%25B0%25E5%25BD%2595%2F&amp;title=Telegram%20Mac%20Swift%20%E5%8E%9F%E7%94%9F%E5%AE%A2%E6%88%B7%E7%AB%AF%E7%BC%96%E8%AF%91%E6%B5%81%E7%A8%8B%E8%AE%B0%E5%BD%95&amp;summary=Telegram%20Mac%20Swift%20%E5%8E%9F%E7%94%9F%E5%AE%A2%E6%88%B7%E7%AB%AF%E7%BC%96%E8%AF%91%E6%B5%81%E7%A8%8B%E8%AE%B0%E5%BD%95" target="_blank" rel="noopener">QQ</a><a class="share-platform share-telegram" href="https://t.me/share/url?url=http%3A%2F%2Flocalhost%2Fposts%2F2026-07-27-telegram-mac-swift-%25E5%258E%259F%25E7%2594%259F%25E5%25AE%25A2%25E6%2588%25B7%25E7%25AB%25AF%25E7%25BC%2596%25E8%25AF%2591%25E6%25B5%2581%25E7%25A8%258B%25E8%25AE%25B0%25E5%25BD%2595%2F&amp;text=Telegram%20Mac%20Swift%20%E5%8E%9F%E7%94%9F%E5%AE%A2%E6%88%B7%E7%AB%AF%E7%BC%96%E8%AF%91%E6%B5%81%E7%A8%8B%E8%AE%B0%E5%BD%95" target="_blank" rel="noopener">Telegram</a><a class="share-platform share-x" href="https://twitter.com/intent/tweet?url=http%3A%2F%2Flocalhost%2Fposts%2F2026-07-27-telegram-mac-swift-%25E5%258E%259F%25E7%2594%259F%25E5%25AE%25A2%25E6%2588%25B7%25E7%25AB%25AF%25E7%25BC%2596%25E8%25AF%2591%25E6%25B5%2581%25E7%25A8%258B%25E8%25AE%25B0%25E5%25BD%2595%2F&amp;text=Telegram%20Mac%20Swift%20%E5%8E%9F%E7%94%9F%E5%AE%A2%E6%88%B7%E7%AB%AF%E7%BC%96%E8%AF%91%E6%B5%81%E7%A8%8B%E8%AE%B0%E5%BD%95" target="_blank" rel="noopener">X</a><a class="share-platform share-email" href="mailto:?subject=Telegram%20Mac%20Swift%20%E5%8E%9F%E7%94%9F%E5%AE%A2%E6%88%B7%E7%AB%AF%E7%BC%96%E8%AF%91%E6%B5%81%E7%A8%8B%E8%AE%B0%E5%BD%95&amp;body=http%3A%2F%2Flocalhost%2Fposts%2F2026-07-27-telegram-mac-swift-%25E5%258E%259F%25E7%2594%259F%25E5%25AE%25A2%25E6%2588%25B7%25E7%25AB%25AF%25E7%25BC%2596%25E8%25AF%2591%25E6%25B5%2581%25E7%25A8%258B%25E8%25AE%25B0%25E5%25BD%2595%2F" target="" rel="noopener">邮件</a></div><span class="detail-foot-actions"><button type="button" class="link-copy">分享</button><a href="http://localhost/posts/2026-07-27-telegram-mac-swift-%E5%8E%9F%E7%94%9F%E5%AE%A2%E6%88%B7%E7%AB%AF%E7%BC%96%E8%AF%91%E6%B5%81%E7%A8%8B%E8%AE%B0%E5%BD%95/" class="link-copy">复制链接</a><button type="button" class="link-copy">复制原文</button><a href="https://github.com/idealisan/real-life-notes/blob/main/content/notes/2026-07-27-telegram-mac-swift-原生客户端编译流程记录.md" target="_blank" rel="noopener">源文件</a></span></div><section class="post-comments" aria-label="评论"><h2 class="comments-title">评论</h2><div class="comments-status">评论加载失败：blocked</div><div class="comments-controls"><div class="comments-sort" role="group" aria-label="评论排序"><button type="button" class="sort-btn active" data-sort="desc">最新</button><button type="button" class="sort-btn" data-sort="asc">最早</button></div></div><div class="comment-issue-body"></div><div class="comments-list"></div><button type="button" class="comments-more" style="display: none;">加载更多评论</button></section></main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span id="footerText">Powered by Real Life Notes</span>
+      <span class="footer-sep">·</span>
+      <a href="content/rss.xml" rel="alternate">订阅 RSS</a>
+      <span class="footer-sep">·</span>
+      <a href="index.html?view=archive">归档</a>
+      <span class="footer-sep">·</span>
+      <a href="index.html?view=tags">标签</a>
+      <span class="footer-sep">·</span>
+      <a href="#" id="randomPost">随机一篇</a>
+      <span class="footer-sep">·</span>
+      <a href="admin/" rel="nofollow">管理</a>
+    </div>
+  </footer>
+
+  <noscript>首屏文章可直接浏览；搜索、筛选等交互需要启用 JavaScript。</noscript>
+
+  <button id="backTop" class="back-top" type="button" aria-label="回到顶部" hidden=""><span class="up-arrow">↑</span></button>
+
+  <nav class="tab-bar" aria-label="底部导航">
+    <a class="tab-bar-item is-active" data-tab="home" href="index.html">
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M9 22V12h6v10"></path></svg></span><span>首页</span>
+    </a>
+    <a class="tab-bar-item" data-tab="archive" href="index.html?view=archive">
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4"></rect><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"></path><path d="M10 12h4"></path></svg></span><span>归档</span>
+    </a>
+    <a class="tab-bar-item" data-tab="tags" href="index.html?view=tags">
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0l-7.2-7.2A2 2 0 0 1 3 12V5a2 2 0 0 1 2-2h7a2 2 0 0 1 1.4.6l7.2 7.2a2 2 0 0 1 0 2.6z"></path><circle cx="8.5" cy="8.5" r="1.5"></circle></svg></span><span>标签</span>
+    </a>
+    <a class="tab-bar-item" data-tab="admin" href="admin/" rel="nofollow">
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>管理</span>
+    </a>
+  </nav>
+
+  <script src="assets/vendor/marked.min.js"></script>
+  <script src="assets/vendor/purify.min.js"></script>
+  <script src="assets/vendor/katex/katex.min.js"></script>
+  <script src="assets/vendor/hljs/highlight.min.js"></script>
+  <script src="assets/v1795846305/crypto.js"></script>
+  <script src="assets/v1795846305/md.js"></script>
+  <script src="assets/v1795846305/site.js"></script>
+
+
+</body></html>

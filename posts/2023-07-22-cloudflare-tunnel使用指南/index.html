@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f2f2f7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Real Life Notes">
+  <meta name="robots" content="index, follow">
+  <link rel="alternate" type="application/rss+xml" title="Real Life Notes" href="content/rss.xml">
+  <meta name="description" content="本文记录使用cloudflare tunnel通过本地电脑向公共网络提供http服务和web版本ssh访问的方法。 首先，我们需要下载或者使用仓库安装cloudflared程序。主流的linux发行版和macOS的包管理工具都提供了软件包，直接搜索安装即可。也可以到 https://github.c">
+  <meta name="referrer" content="no-referrer">
+  <meta property="og:site_name" content="Real Life Notes">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cloudflare Tunnel使用指南 · Real Life Notes">
+  <meta property="og:description" content="本文记录使用cloudflare tunnel通过本地电脑向公共网络提供http服务和web版本ssh访问的方法。 首先，我们需要下载或者使用仓库安装cloudflared程序。主流的linux发行版和macOS的包管理工具都提供了软件包，直接搜索安装即可。也可以到 https://github.c">
+  <meta property="og:url" content="http://localhost/posts/2023-07-22-cloudflare-tunnel%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/">
+  <meta property="og:image" content="">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Cloudflare Tunnel使用指南 · Real Life Notes">
+  <meta name="twitter:description" content="">
+  <meta name="twitter:image" content="">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.github.com; font-src 'self'; base-uri 'self'; form-action 'self'">
+  <title>Cloudflare Tunnel使用指南 · Real Life Notes</title>
+  <link rel="icon" href="assets/icon.svg?v=2">
+  <link rel="preconnect" href="https://api.github.com" crossorigin="">
+  <link rel="stylesheet" href="assets/v1795846305/base.css">
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="assets/vendor/hljs/github.min.css" data-hljs="light" media="(prefers-color-scheme: light)">
+  <link rel="stylesheet" href="assets/vendor/hljs/github-dark.min.css" data-hljs="dark" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="assets/v1795846305/site.css">
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="content/rss.xml">
+  <script src="assets/v1795846305/theme.js"></script>
+<link rel="canonical" href="http://localhost/posts/2023-07-22-cloudflare-tunnel%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/"><script type="application/ld+json" id="jsonld">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost/posts/2023-07-22-cloudflare-tunnel%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/"},"headline":"Cloudflare Tunnel使用指南","datePublished":"2023-07-22T21:43:28+08:00","dateModified":"2023-07-22T21:43:28+08:00","description":"本文记录使用cloudflare tunnel通过本地电脑向公共网络提供http服务和web版本ssh访问的方法。 首先，我们需要下载或者使用仓库安装cloudflared程序。主流的linux发行版和macOS的包管理工具都提供了软件包，直接搜索安装即可。也可以到 https://github.com/cloudflare/cloudflared/releases 下载。 与Cloudflare","author":{"@type":"Person","name":"Real Life Notes"},"publisher":{"@type":"Organization","name":"Real Life Notes"}}</script><script type="application/ld+json" id="jsonld-breadcrumb">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"http://localhost/posts/2023-07-22-cloudflare-tunnel%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/index.html"},{"@type":"ListItem","position":2,"name":"笔记","item":"http://localhost/posts/2023-07-22-cloudflare-tunnel%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/cat/notes/"},{"@type":"ListItem","position":3,"name":"Cloudflare Tunnel使用指南"}]}</script></head>
+<body data-prerendered="1">
+  <div id="readingProgress" class="reading-progress" aria-hidden="true" style="width: 0%;"></div>
+  <a class="skip-link" href="#view">跳到正文</a>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="index.html" aria-label="首页">
+        <img src="assets/icon.svg?v=2" alt="" class="brand-icon" aria-hidden="true">
+        <span id="siteTitle">Real Life Notes</span>
+      </a>
+      <nav class="cat-nav" id="catNav" aria-label="分类导航"><a class="active" href="index.html">全部</a><a class="" href="cat/notes/">笔记</a><a class="" href="cat/life/">生活</a><a class="" href="cat/work/">工作</a></nav>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="切换主题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"></path></svg></button>
+    </div>
+  </header>
+
+  <main class="container" id="view" tabindex="-1"><nav class="breadcrumb" aria-label="面包屑导航"><a href="index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="cat/notes/">笔记</a><span class="crumb-sep" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">Cloudflare Tunnel使用指南</span></nav><div class="detail-head"><h1 class="detail-title">Cloudflare Tunnel使用指南</h1><div class="detail-meta"><a class="cat-badge" href="cat/notes/">笔记</a><time datetime="2023-07-22T21:43:28+08:00">2023年7月22日</time><span>· 更新于 2023年7月22日 21:43</span><span>· 1136 字 · 约 3 分钟</span><button type="button" class="read-ctl-btn" aria-label="调整字号" aria-expanded="false" title="调整字号"><span class="read-ctl-icon">Aa</span></button></div></div><div class="read-slider-row" hidden=""><button type="button" class="read-reset" aria-label="恢复默认字号" title="恢复默认字号">↺</button><input type="range" class="read-slider" min="0" max="250" step="1" value="50" aria-label="阅读字号"><span class="read-label">1.00×</span></div><article class="detail-body" style="font-size: 1em; line-height: 1.65;"><p>本文记录使用cloudflare tunnel通过本地电脑向公共网络提供http服务和web版本ssh访问的方法。</p>
+<p>首先，我们需要下载或者使用仓库安装cloudflared程序。主流的linux发行版和macOS的包管理工具都提供了软件包，直接搜索安装即可。也可以到 <a href="https://github.com/cloudflare/cloudflared/releases" target="_blank" rel="noopener noreferrer">https://github.com/cloudflare/cloudflared/releases</a> 下载。</p>
+<p>与Cloudflare服务产生关系的第一步，是登录Cloudflare账户。这里假设你已经有一个Cloudflare账户，那么在命令行里执行下面的命令，会打开一个浏览器页面，授权登录，并选择要使用的域名即可，域名可以反复选择，但是实测最终只会生效最后一次选择的域名：</p>
+<pre style="position: relative;" tabindex="0"><code>cloudflared tunnel login
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>登录之后将在你的本地电脑账户目录中创建一个认证文件，其实是一个数字证书，以后这台电脑上的隧道都将使用这个证书代表你的账户进行操作。</p>
+<p>接下来，我们需要创建一个隧道，使用下面的命令创建：</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">cloudflared tunnel create &lt;隧道名字&gt;
+</span><span class="cline"># 比如
+</span><span class="cline">cloudflared tunnel create webserver-1</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>会显示一个隧道ID，可以记下来，也可以不记下来，因为你总是可以在提示的目录中找到对应的json文件。一台电脑上仅需要使用一个隧道即可，一个隧道中可以提供多个网络服务。完全不必为了多个网络服务或者多个域名而在一台电脑上创建多个隧道。</p>
+<p>接下来我们需要把域名和隧道关联起来，一个隧道可以和多个域名、子域名关联，只需要反复执行下面的命令即可：</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">cloudflared tunnel route dns &lt;隧道名字&gt; &lt;域名&gt;
+</span><span class="cline"># 比如一级域名（和Web界面不一样，不需要输入@）
+</span><span class="cline">cloudflared tunnel route dns webserver-1 abc.com
+</span><span class="cline"># 又比如二级域名
+</span><span class="cline">cloudflared tunnel route dns webserver-1 www.abc.com</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>这时候，Cloudflare会自动添加一条CNAME记录到对应的域名。如果有一天你不想用这个域名了，可以去域名管理面板删除这些DNS记录。</p>
+<p>你也可以手动去域名管理面板添加DNS记录：</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">&lt;隧道UUID&gt;.cfargotunnel.com
+</span><span class="cline">
+</span><span class="cline">比如
+</span><span class="cline">
+</span><span class="cline">12345-123-123-123-12345.cfargotunnel.com</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>接下来创建配置文件。</p>
+<pre style="position: relative;" tabindex="0"><code>vim ~/.cloudflared/config.yml
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>填写的内容类似于下面这样，你看，可以一个隧道对应多个服务，注意总是要保留最后的 <code>- service: http_status:404</code>：</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">tunnel: &lt;隧道UUID&gt;
+</span><span class="cline">credentials-file: /root/.cloudflared/&lt;隧道UUID&gt;.json
+</span><span class="cline">protocol: h2mux
+</span><span class="cline">ingress:
+</span><span class="cline">  # 第一个网站，连接到本地的80端口
+</span><span class="cline">  - hostname: &lt;域名1.com&gt;
+</span><span class="cline">    service: http://localhost:80
+</span><span class="cline">  # 第二个网站，https协议，连接到本地的443端口，禁用证书校验（用于自签名SSL证书）
+</span><span class="cline">  - hostname: &lt;域名2.com&gt;
+</span><span class="cline">    service: https://127.0.0.1:443
+</span><span class="cline">    originRequest:
+</span><span class="cline">      noTLSVerify: true
+</span><span class="cline">      originServerName: &lt;域名2.com&gt;
+</span><span class="cline">  # 第三个网站，8012端口，泛域名
+</span><span class="cline">  - hostname: &lt;*.域名3.com&gt;
+</span><span class="cline">    service: http://localhost:8012
+</span><span class="cline">  # 第四个，反代MySQL sock服务
+</span><span class="cline">  - hostname: &lt;mysql.域名4.com&gt;
+</span><span class="cline">    service: unix:/tmp/mysql.sock
+</span><span class="cline">  # 第五个，反代SSH服务
+</span><span class="cline">  - hostname: &lt;ssh.域名5.com&gt;
+</span><span class="cline">    service: ssh://localhost:22
+</span><span class="cline">  - service: http_status:404</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>接下来启动服务即可，可以带上配置文件路快，如果使用的是默认路径也可以不带。</p>
+<pre style="position: relative;" tabindex="0"><code>cloudflared tunnel --config [配置文件路径] run
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>为了让ssh和vnc服务更方便，你还可以配置成web页面的ssh和vnc，下面以ssh为例。首先要在网页的管理面板中找到zero trust/access/applications页面。</p>
+<p>点击蓝色的“+Add an application”按钮，添加一个应用。选择“Self-hosted”类型，起个名字、填写对应的服务的域名，设置你想要的访问策略，最重要的是，在settings中的页面最下方，“Browser rendering”选择ssh。</p>
+<p>现在可以通过application中的域名访问web版本的ssh了。</p>
+<p>实测目前vnc的浏览器渲染功能不能用，为了使用vnc以及其他的tcp协议，我们需要使用cloudflared作为客户端的功能，比如下面的命令可以访问server.example.com对应的服务，并且转发到客户端本地的6389端口。例子中使用的是rdp协议，那么使用rdp客户端链接本地的6389端口就能够连接到远程的服务器的远程桌面了。</p>
+<pre style="position: relative;" tabindex="0"><code>cloudflared access rdp --hostname  server.example.com --url localhost:6389
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+</article><nav class="detail-nav" aria-label="文章导航"><a class="nav-prev" href="posts//"><span class="nav-dir">← 上一篇</span><span class="nav-title">安卓手机Termux配置samba并使用Mac链接</span></a><a class="nav-next" href="posts//"><span class="nav-dir">下一篇 →</span><span class="nav-title">使用python3的venv管理虚拟环境</span></a></nav><div class="detail-foot"><a href="index.html">← 返回列表</a><div class="share-platforms" role="group" aria-label="分享到"><a class="share-platform share-weibo" href="https://service.weibo.com/share/share.php?url=http%3A%2F%2Flocalhost%2Fposts%2F2023-07-22-cloudflare-tunnel%25E4%25BD%25BF%25E7%2594%25A8%25E6%258C%2587%25E5%258D%2597%2F&amp;title=Cloudflare%20Tunnel%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97" target="_blank" rel="noopener">微博</a><a class="share-platform share-qq" href="https://connect.qq.com/widget/shareqq/index.html?url=http%3A%2F%2Flocalhost%2Fposts%2F2023-07-22-cloudflare-tunnel%25E4%25BD%25BF%25E7%2594%25A8%25E6%258C%2587%25E5%258D%2597%2F&amp;title=Cloudflare%20Tunnel%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97&amp;summary=Cloudflare%20Tunnel%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97" target="_blank" rel="noopener">QQ</a><a class="share-platform share-telegram" href="https://t.me/share/url?url=http%3A%2F%2Flocalhost%2Fposts%2F2023-07-22-cloudflare-tunnel%25E4%25BD%25BF%25E7%2594%25A8%25E6%258C%2587%25E5%258D%2597%2F&amp;text=Cloudflare%20Tunnel%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97" target="_blank" rel="noopener">Telegram</a><a class="share-platform share-x" href="https://twitter.com/intent/tweet?url=http%3A%2F%2Flocalhost%2Fposts%2F2023-07-22-cloudflare-tunnel%25E4%25BD%25BF%25E7%2594%25A8%25E6%258C%2587%25E5%258D%2597%2F&amp;text=Cloudflare%20Tunnel%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97" target="_blank" rel="noopener">X</a><a class="share-platform share-email" href="mailto:?subject=Cloudflare%20Tunnel%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97&amp;body=http%3A%2F%2Flocalhost%2Fposts%2F2023-07-22-cloudflare-tunnel%25E4%25BD%25BF%25E7%2594%25A8%25E6%258C%2587%25E5%258D%2597%2F" target="" rel="noopener">邮件</a></div><span class="detail-foot-actions"><button type="button" class="link-copy">分享</button><a href="http://localhost/posts/2023-07-22-cloudflare-tunnel%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/" class="link-copy">复制链接</a><button type="button" class="link-copy">复制原文</button><a href="https://github.com/idealisan/real-life-notes/blob/main/content/notes/2023-07-22-cloudflare-tunnel使用指南.md" target="_blank" rel="noopener">源文件</a></span></div><section class="post-comments" aria-label="评论"><h2 class="comments-title">评论</h2><div class="comments-status">评论加载失败：blocked</div><div class="comments-controls"><div class="comments-sort" role="group" aria-label="评论排序"><button type="button" class="sort-btn active" data-sort="desc">最新</button><button type="button" class="sort-btn" data-sort="asc">最早</button></div></div><div class="comment-issue-body"></div><div class="comments-list"></div><button type="button" class="comments-more" style="display: none;">加载更多评论</button></section></main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span id="footerText">Powered by Real Life Notes</span>
+      <span class="footer-sep">·</span>
+      <a href="content/rss.xml" rel="alternate">订阅 RSS</a>
+      <span class="footer-sep">·</span>
+      <a href="index.html?view=archive">归档</a>
+      <span class="footer-sep">·</span>
+      <a href="index.html?view=tags">标签</a>
+      <span class="footer-sep">·</span>
+      <a href="#" id="randomPost">随机一篇</a>
+      <span class="footer-sep">·</span>
+      <a href="admin/" rel="nofollow">管理</a>
+    </div>
+  </footer>
+
+  <noscript>首屏文章可直接浏览；搜索、筛选等交互需要启用 JavaScript。</noscript>
+
+  <button id="backTop" class="back-top" type="button" aria-label="回到顶部" hidden=""><span class="up-arrow">↑</span></button>
+
+  <nav class="tab-bar" aria-label="底部导航">
+    <a class="tab-bar-item is-active" data-tab="home" href="index.html">
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M9 22V12h6v10"></path></svg></span><span>首页</span>
+    </a>
+    <a class="tab-bar-item" data-tab="archive" href="index.html?view=archive">
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4"></rect><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"></path><path d="M10 12h4"></path></svg></span><span>归档</span>
+    </a>
+    <a class="tab-bar-item" data-tab="tags" href="index.html?view=tags">
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0l-7.2-7.2A2 2 0 0 1 3 12V5a2 2 0 0 1 2-2h7a2 2 0 0 1 1.4.6l7.2 7.2a2 2 0 0 1 0 2.6z"></path><circle cx="8.5" cy="8.5" r="1.5"></circle></svg></span><span>标签</span>
+    </a>
+    <a class="tab-bar-item" data-tab="admin" href="admin/" rel="nofollow">
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>管理</span>
+    </a>
+  </nav>
+
+  <script src="assets/vendor/marked.min.js"></script>
+  <script src="assets/vendor/purify.min.js"></script>
+  <script src="assets/vendor/katex/katex.min.js"></script>
+  <script src="assets/vendor/hljs/highlight.min.js"></script>
+  <script src="assets/v1795846305/crypto.js"></script>
+  <script src="assets/v1795846305/md.js"></script>
+  <script src="assets/v1795846305/site.js"></script>
+
+
+</body></html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f2f2f7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Real Life Notes">
+  <meta name="robots" content="index, follow">
+  <link rel="alternate" type="application/rss+xml" title="Real Life Notes" href="content/rss.xml">
+  <meta name="description" content="stackoverflow上的一个说法是pytorch 1.4.0是要求cuda capability 3.5（参考https://developer.nvidia.com/cuda-gpus）以上。https://stackoverflow.com/questions/60814545/pytor">
+  <meta name="referrer" content="no-referrer">
+  <meta property="og:site_name" content="Real Life Notes">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="匹配GT720显卡CUDA的PyTorch版本 · Real Life Notes">
+  <meta property="og:description" content="stackoverflow上的一个说法是pytorch 1.4.0是要求cuda capability 3.5（参考https://developer.nvidia.com/cuda-gpus）以上。https://stackoverflow.com/questions/60814545/pytor">
+  <meta property="og:url" content="http://localhost/posts/2022-11-07-%E5%8C%B9%E9%85%8Dgt720%E6%98%BE%E5%8D%A1cuda%E7%9A%84pytorch%E7%89%88%E6%9C%AC/">
+  <meta property="og:image" content="">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="匹配GT720显卡CUDA的PyTorch版本 · Real Life Notes">
+  <meta name="twitter:description" content="">
+  <meta name="twitter:image" content="">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.github.com; font-src 'self'; base-uri 'self'; form-action 'self'">
+  <title>匹配GT720显卡CUDA的PyTorch版本 · Real Life Notes</title>
+  <link rel="icon" href="assets/icon.svg?v=2">
+  <link rel="preconnect" href="https://api.github.com" crossorigin="">
+  <link rel="stylesheet" href="assets/v1795846305/base.css">
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="assets/vendor/hljs/github.min.css" data-hljs="light" media="(prefers-color-scheme: light)">
+  <link rel="stylesheet" href="assets/vendor/hljs/github-dark.min.css" data-hljs="dark" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="assets/v1795846305/site.css">
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="content/rss.xml">
+  <script src="assets/v1795846305/theme.js"></script>
+<link rel="canonical" href="http://localhost/posts/2022-11-07-%E5%8C%B9%E9%85%8Dgt720%E6%98%BE%E5%8D%A1cuda%E7%9A%84pytorch%E7%89%88%E6%9C%AC/"><script type="application/ld+json" id="jsonld">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost/posts/2022-11-07-%E5%8C%B9%E9%85%8Dgt720%E6%98%BE%E5%8D%A1cuda%E7%9A%84pytorch%E7%89%88%E6%9C%AC/"},"headline":"匹配GT720显卡CUDA的PyTorch版本","datePublished":"2022-11-07T00:27:30+08:00","dateModified":"2022-11-07T00:27:30+08:00","description":"stackoverflow上的一个说法是pytorch 1.4.0是要求cuda capability 3.5（参考https://developer.nvidia.com/cuda-gpus）以上。https://stackoverflow.com/questions/60814545/pytorch-list-of-supported-gpu-hardware-for-each-release","author":{"@type":"Person","name":"Real Life Notes"},"publisher":{"@type":"Organization","name":"Real Life Notes"}}</script><script type="application/ld+json" id="jsonld-breadcrumb">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"http://localhost/posts/2022-11-07-%E5%8C%B9%E9%85%8Dgt720%E6%98%BE%E5%8D%A1cuda%E7%9A%84pytorch%E7%89%88%E6%9C%AC/index.html"},{"@type":"ListItem","position":2,"name":"笔记","item":"http://localhost/posts/2022-11-07-%E5%8C%B9%E9%85%8Dgt720%E6%98%BE%E5%8D%A1cuda%E7%9A%84pytorch%E7%89%88%E6%9C%AC/cat/notes/"},{"@type":"ListItem","position":3,"name":"匹配GT720显卡CUDA的PyTorch版本"}]}</script></head>
+<body data-prerendered="1">
+  <div id="readingProgress" class="reading-progress" aria-hidden="true" style="width: 0%;"></div>
+  <a class="skip-link" href="#view">跳到正文</a>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="index.html" aria-label="首页">
+        <img src="assets/icon.svg?v=2" alt="" class="brand-icon" aria-hidden="true">
+        <span id="siteTitle">Real Life Notes</span>
+      </a>
+      <nav class="cat-nav" id="catNav" aria-label="分类导航"><a class="active" href="index.html">全部</a><a class="" href="cat/notes/">笔记</a><a class="" href="cat/life/">生活</a><a class="" href="cat/work/">工作</a></nav>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="切换主题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"></path></svg></button>
+    </div>
+  </header>
+
+  <main class="container" id="view" tabindex="-1"><nav class="breadcrumb" aria-label="面包屑导航"><a href="index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="cat/notes/">笔记</a><span class="crumb-sep" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">匹配GT720显卡CUDA的PyTorch版本</span></nav><div class="detail-head"><h1 class="detail-title">匹配GT720显卡CUDA的PyTorch版本</h1><div class="detail-meta"><a class="cat-badge" href="cat/notes/">笔记</a><time datetime="2022-11-07T00:27:30+08:00">2022年11月7日</time><span>· 更新于 2022年11月7日 00:27</span><span>· 435 字 · 约 1 分钟</span><button type="button" class="read-ctl-btn" aria-label="调整字号" aria-expanded="false" title="调整字号"><span class="read-ctl-icon">Aa</span></button></div></div><div class="read-slider-row" hidden=""><button type="button" class="read-reset" aria-label="恢复默认字号" title="恢复默认字号">↺</button><input type="range" class="read-slider" min="0" max="250" step="1" value="50" aria-label="阅读字号"><span class="read-label">1.00×</span></div><article class="detail-body" style="font-size: 1em; line-height: 1.65;"><p>stackoverflow上的一个说法是pytorch 1.4.0是要求cuda capability 3.5（参考<a href="https://developer.nvidia.com/cuda-gpus%EF%BC%89%E4%BB%A5%E4%B8%8A%E3%80%82https://stackoverflow.com/questions/60814545/pytorch-list-of-supported-gpu-hardware-for-each-release-ubuntu18-04" target="_blank" rel="noopener noreferrer">https://developer.nvidia.com/cuda-gpus）以上。https://stackoverflow.com/questions/60814545/pytorch-list-of-supported-gpu-hardware-for-each-release-ubuntu18-04</a></p>
+<p>实测1.2.0版本可以把Tensor放到GPU上，不存在1.3.0版本，所以这是能支持的最新版本了。</p>
+<p>在这里下载 <a href="https://pytorch.org/get-started/previous-versions/" target="_blank" rel="noopener noreferrer">https://pytorch.org/get-started/previous-versions/</a></p>
+<pre style="position: relative;" tabindex="0"><code>conda install pytorch==1.2.0 torchvision==0.4.0 cudatoolkit=10.0 -c pytorch
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>对应的 pytorch-lightning 版本根据发布时间来看应该是0.8.1，实测可用。不过实际编写代码的时候里边有各种bug，还是不要用lightning了，自己手动编写代码训练和测试吧。</p>
+<p>Pillow有兼容性问题，使用旧版本</p>
+<pre style="position: relative;" tabindex="0"><code>conda install pillow==6.1
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">        # TODO: update for 0.8.0
+</span><span class="cline">
+</span><span class="cline">        #if  self.use_amp and not self.use_native_amp: 改成下面这样
+</span><span class="cline">        if  APEX_AVAILABLE and self.use_amp and not self.use_native_amp:</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">nvidia-smi
+</span><span class="cline">Sun Nov  6 21:39:38 2022        
+</span><span class="cline">+-----------------------------------------------------------------------------+
+</span><span class="cline">| NVIDIA-SMI 473.81       Driver Version: 473.81       CUDA Version: 11.4     |
+</span><span class="cline">|-------------------------------+----------------------+----------------------+
+</span><span class="cline">| GPU  Name            TCC/WDDM | Bus-Id        Disp.A | Volatile Uncorr. ECC |
+</span><span class="cline">| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | GPU-Util  Compute M. |
+</span><span class="cline">|                               |                      |               MIG M. |
+</span><span class="cline">|===============================+======================+======================|
+</span><span class="cline">|   0  NVIDIA GeForce ... WDDM  | 00000000:01:00.0 N/A |                  N/A | 
+</span><span class="cline">| 43%    0C    P8    N/A /  N/A |    482MiB /  2048MiB |     N/A      Default |
+</span><span class="cline">|                               |                      |                  N/A |
+</span><span class="cline">+-------------------------------+----------------------+----------------------+
+</span><span class="cline">
+</span><span class="cline">+-----------------------------------------------------------------------------+
+</span><span class="cline">| Processes:                                                                  |
+</span><span class="cline">|  GPU   GI   CI        PID   Type   Process name                  GPU Memory |
+</span><span class="cline">|        ID   ID                                                   Usage      |
+</span><span class="cline">|=============================================================================|
+</span><span class="cline">|  No running processes found                                                 |
+</span><span class="cline">+-----------------------------------------------------------------------------+</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<pre style="position: relative;" tabindex="0"><code>conda create -n old-torch181 python=3.7 --yes
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">if __name__ == '__main__':
+</span><span class="cline">    import torch
+</span><span class="cline">
+</span><span class="cline">    print(torch.cuda.is_available())
+</span><span class="cline">    print(torch.cuda.device_count())
+</span><span class="cline">    print(torch.cuda.device(0))
+</span><span class="cline">    print(torch.cuda.get_device_name(0))
+</span><span class="cline">
+</span><span class="cline">    print(torch.__version__)
+</span><span class="cline">
+</span><span class="cline">    # 返回True 接着用下列代码进一步测试
+</span><span class="cline">    print(torch.zeros(1).cuda())
+</span><span class="cline">
+</span><span class="cline">True
+</span><span class="cline">1
+</span><span class="cline">&lt;torch.cuda.device object at 0x00000177A821B388&gt;
+</span><span class="cline">NVIDIA GeForce GT 720
+</span><span class="cline">1.2.0
+</span><span class="cline">tensor([0.], device='cuda:0')</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">anyio==3.5.0
+</span><span class="cline">argon2-cffi==21.3.0
+</span><span class="cline">argon2-cffi-bindings==21.2.0
+</span><span class="cline">attrs==21.4.0
+</span><span class="cline">Babel==2.9.1
+</span><span class="cline">backcall==0.2.0
+</span><span class="cline">beautifulsoup4==4.11.1
+</span><span class="cline">bleach==4.1.0
+</span><span class="cline">brotlipy==0.7.0
+</span><span class="cline">certifi==2022.9.24
+</span><span class="cline">cffi==1.15.1
+</span><span class="cline">charset-normalizer==2.0.4
+</span><span class="cline">colorama==0.4.5
+</span><span class="cline">cryptography==38.0.1
+</span><span class="cline">debugpy==1.5.1
+</span><span class="cline">decorator==5.1.1
+</span><span class="cline">defusedxml==0.7.1
+</span><span class="cline">entrypoints==0.4
+</span><span class="cline">fastjsonschema==2.16.2
+</span><span class="cline">future==0.18.2
+</span><span class="cline">idna==3.4
+</span><span class="cline">importlib-metadata==4.11.3
+</span><span class="cline">importlib-resources==5.2.0
+</span><span class="cline">ipykernel==6.15.2
+</span><span class="cline">ipython==7.31.1
+</span><span class="cline">ipython-genutils==0.2.0
+</span><span class="cline">ipywidgets==7.6.5
+</span><span class="cline">jedi==0.18.1
+</span><span class="cline">Jinja2==3.1.2
+</span><span class="cline">json5==0.9.6
+</span><span class="cline">jsonschema==4.16.0
+</span><span class="cline">jupyter==1.0.0
+</span><span class="cline">jupyter_client==7.3.5
+</span><span class="cline">jupyter-console==6.4.3
+</span><span class="cline">jupyter_core==4.11.1
+</span><span class="cline">jupyter-server==1.18.1
+</span><span class="cline">jupyterlab==3.4.4
+</span><span class="cline">jupyterlab-pygments==0.1.2
+</span><span class="cline">jupyterlab_server==2.15.2
+</span><span class="cline">jupyterlab-widgets==1.0.0
+</span><span class="cline">Markdown==3.4.1
+</span><span class="cline">MarkupSafe==2.1.1
+</span><span class="cline">matplotlib-inline==0.1.6
+</span><span class="cline">mistune==0.8.4
+</span><span class="cline">mkl-fft==1.3.1
+</span><span class="cline">mkl-random==1.2.2
+</span><span class="cline">mkl-service==2.4.0
+</span><span class="cline">nbclassic==0.3.5
+</span><span class="cline">nbclient==0.5.13
+</span><span class="cline">nbconvert==6.4.4
+</span><span class="cline">nbformat==5.5.0
+</span><span class="cline">nest-asyncio==1.5.5
+</span><span class="cline">notebook==6.4.12
+</span><span class="cline">numpy==1.21.5
+</span><span class="cline">packaging==21.3
+</span><span class="cline">pandocfilters==1.5.0
+</span><span class="cline">parso==0.8.3
+</span><span class="cline">pickleshare==0.7.5
+</span><span class="cline">Pillow==9.2.0
+</span><span class="cline">pip==22.2.2
+</span><span class="cline">pkgutil_resolve_name==1.3.10
+</span><span class="cline">prometheus-client==0.14.1
+</span><span class="cline">prompt-toolkit==3.0.20
+</span><span class="cline">protobuf==3.20.1
+</span><span class="cline">psutil==5.9.0
+</span><span class="cline">pycparser==2.21
+</span><span class="cline">Pygments==2.11.2
+</span><span class="cline">pyOpenSSL==22.0.0
+</span><span class="cline">pyparsing==3.0.9
+</span><span class="cline">pyrsistent==0.18.0
+</span><span class="cline">PySocks==1.7.1
+</span><span class="cline">python-dateutil==2.8.2
+</span><span class="cline">pytorch-lightning==0.8.5
+</span><span class="cline">pytz==2022.1
+</span><span class="cline">pywin32==302
+</span><span class="cline">pywinpty==2.0.2
+</span><span class="cline">PyYAML==6.0
+</span><span class="cline">pyzmq==23.2.0
+</span><span class="cline">qtconsole==5.3.2
+</span><span class="cline">QtPy==2.2.0
+</span><span class="cline">requests==2.28.1
+</span><span class="cline">Send2Trash==1.8.0
+</span><span class="cline">setuptools==65.5.0
+</span><span class="cline">sip==4.19.13
+</span><span class="cline">six==1.16.0
+</span><span class="cline">sniffio==1.2.0
+</span><span class="cline">soupsieve==2.3.2.post1
+</span><span class="cline">tensorboard==1.14.0
+</span><span class="cline">terminado==0.13.1
+</span><span class="cline">testpath==0.6.0
+</span><span class="cline">torch==1.8.1
+</span><span class="cline">torchaudio==0.8.1
+</span><span class="cline">torchvision==0.9.1
+</span><span class="cline">tornado==6.2
+</span><span class="cline">tqdm==4.64.1
+</span><span class="cline">traitlets==5.1.1
+</span><span class="cline">typing_extensions==4.3.0
+</span><span class="cline">urllib3==1.26.12
+</span><span class="cline">wcwidth==0.2.5
+</span><span class="cline">webencodings==0.5.1
+</span><span class="cline">websocket-client==0.58.0
+</span><span class="cline">Werkzeug==2.2.2
+</span><span class="cline">wheel==0.37.1
+</span><span class="cline">widgetsnbextension==3.5.2
+</span><span class="cline">win-inet-pton==1.1.0
+</span><span class="cline">wincertstore==0.2
+</span><span class="cline">zipp==3.8.0</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+</article><nav class="detail-nav" aria-label="文章导航"><a class="nav-prev" href="posts//"><span class="nav-dir">← 上一篇</span><span class="nav-title">PyTorch模型训练模板框架</span></a><a class="nav-next" href="posts//"><span class="nav-dir">下一篇 →</span><span class="nav-title">竹鼠寓言</span></a></nav><div class="detail-foot"><a href="index.html">← 返回列表</a><div class="share-platforms" role="group" aria-label="分享到"><a class="share-platform share-weibo" href="https://service.weibo.com/share/share.php?url=http%3A%2F%2Flocalhost%2Fposts%2F2022-11-07-%25E5%258C%25B9%25E9%2585%258Dgt720%25E6%2598%25BE%25E5%258D%25A1cuda%25E7%259A%2584pytorch%25E7%2589%2588%25E6%259C%25AC%2F&amp;title=%E5%8C%B9%E9%85%8DGT720%E6%98%BE%E5%8D%A1CUDA%E7%9A%84PyTorch%E7%89%88%E6%9C%AC" target="_blank" rel="noopener">微博</a><a class="share-platform share-qq" href="https://connect.qq.com/widget/shareqq/index.html?url=http%3A%2F%2Flocalhost%2Fposts%2F2022-11-07-%25E5%258C%25B9%25E9%2585%258Dgt720%25E6%2598%25BE%25E5%258D%25A1cuda%25E7%259A%2584pytorch%25E7%2589%2588%25E6%259C%25AC%2F&amp;title=%E5%8C%B9%E9%85%8DGT720%E6%98%BE%E5%8D%A1CUDA%E7%9A%84PyTorch%E7%89%88%E6%9C%AC&amp;summary=%E5%8C%B9%E9%85%8DGT720%E6%98%BE%E5%8D%A1CUDA%E7%9A%84PyTorch%E7%89%88%E6%9C%AC" target="_blank" rel="noopener">QQ</a><a class="share-platform share-telegram" href="https://t.me/share/url?url=http%3A%2F%2Flocalhost%2Fposts%2F2022-11-07-%25E5%258C%25B9%25E9%2585%258Dgt720%25E6%2598%25BE%25E5%258D%25A1cuda%25E7%259A%2584pytorch%25E7%2589%2588%25E6%259C%25AC%2F&amp;text=%E5%8C%B9%E9%85%8DGT720%E6%98%BE%E5%8D%A1CUDA%E7%9A%84PyTorch%E7%89%88%E6%9C%AC" target="_blank" rel="noopener">Telegram</a><a class="share-platform share-x" href="https://twitter.com/intent/tweet?url=http%3A%2F%2Flocalhost%2Fposts%2F2022-11-07-%25E5%258C%25B9%25E9%2585%258Dgt720%25E6%2598%25BE%25E5%258D%25A1cuda%25E7%259A%2584pytorch%25E7%2589%2588%25E6%259C%25AC%2F&amp;text=%E5%8C%B9%E9%85%8DGT720%E6%98%BE%E5%8D%A1CUDA%E7%9A%84PyTorch%E7%89%88%E6%9C%AC" target="_blank" rel="noopener">X</a><a class="share-platform share-email" href="mailto:?subject=%E5%8C%B9%E9%85%8DGT720%E6%98%BE%E5%8D%A1CUDA%E7%9A%84PyTorch%E7%89%88%E6%9C%AC&amp;body=http%3A%2F%2Flocalhost%2Fposts%2F2022-11-07-%25E5%258C%25B9%25E9%2585%258Dgt720%25E6%2598%25BE%25E5%258D%25A1cuda%25E7%259A%2584pytorch%25E7%2589%2588%25E6%259C%25AC%2F" target="" rel="noopener">邮件</a></div><span class="detail-foot-actions"><button type="button" class="link-copy">分享</button><a href="http://localhost/posts/2022-11-07-%E5%8C%B9%E9%85%8Dgt720%E6%98%BE%E5%8D%A1cuda%E7%9A%84pytorch%E7%89%88%E6%9C%AC/" class="link-copy">复制链接</a><button type="button" class="link-copy">复制原文</button><a href="https://github.com/idealisan/real-life-notes/blob/main/content/notes/2022-11-07-匹配gt720显卡cuda的pytorch版本.md" target="_blank" rel="noopener">源文件</a></span></div><section class="post-comments" aria-label="评论"><h2 class="comments-title">评论</h2><div class="comments-status">评论加载失败：blocked</div><div class="comments-controls"><div class="comments-sort" role="group" aria-label="评论排序"><button type="button" class="sort-btn active" data-sort="desc">最新</button><button type="button" class="sort-btn" data-sort="asc">最早</button></div></div><div class="comment-issue-body"></div><div class="comments-list"></div><button type="button" class="comments-more" style="display: none;">加载更多评论</button></section></main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span id="footerText">Powered by Real Life Notes</span>
+      <span class="footer-sep">·</span>
+      <a href="content/rss.xml" rel="alternate">订阅 RSS</a>
+      <span class="footer-sep">·</span>
+      <a href="index.html?view=archive">归档</a>
+      <span class="footer-sep">·</span>
+      <a href="index.html?view=tags">标签</a>
+      <span class="footer-sep">·</span>
+      <a href="#" id="randomPost">随机一篇</a>
+      <span class="footer-sep">·</span>
+      <a href="admin/" rel="nofollow">管理</a>
+    </div>
+  </footer>
+
+  <noscript>首屏文章可直接浏览；搜索、筛选等交互需要启用 JavaScript。</noscript>
+
+  <button id="backTop" class="back-top" type="button" aria-label="回到顶部" hidden=""><span class="up-arrow">↑</span></button>
+
+  <nav class="tab-bar" aria-label="底部导航">
+    <a class="tab-bar-item is-active" data-tab="home" href="index.html">
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M9 22V12h6v10"></path></svg></span><span>首页</span>
+    </a>
+    <a class="tab-bar-item" data-tab="archive" href="index.html?view=archive">
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4"></rect><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"></path><path d="M10 12h4"></path></svg></span><span>归档</span>
+    </a>
+    <a class="tab-bar-item" data-tab="tags" href="index.html?view=tags">
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0l-7.2-7.2A2 2 0 0 1 3 12V5a2 2 0 0 1 2-2h7a2 2 0 0 1 1.4.6l7.2 7.2a2 2 0 0 1 0 2.6z"></path><circle cx="8.5" cy="8.5" r="1.5"></circle></svg></span><span>标签</span>
+    </a>
+    <a class="tab-bar-item" data-tab="admin" href="admin/" rel="nofollow">
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>管理</span>
+    </a>
+  </nav>
+
+  <script src="assets/vendor/marked.min.js"></script>
+  <script src="assets/vendor/purify.min.js"></script>
+  <script src="assets/vendor/katex/katex.min.js"></script>
+  <script src="assets/vendor/hljs/highlight.min.js"></script>
+  <script src="assets/v1795846305/crypto.js"></script>
+  <script src="assets/v1795846305/md.js"></script>
+  <script src="assets/v1795846305/site.js"></script>
+
+
+</body></html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f2f2f7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Real Life Notes">
+  <meta name="robots" content="index, follow">
+  <link rel="alternate" type="application/rss+xml" title="Real Life Notes" href="content/rss.xml">
+  <meta name="description" content="原创 itodo实验室 itodo实验室 2017-12-27 要安装系统就要有系统安装文件。如今，网络上充斥着网友们分享的海量的macOS系统安装文件，有官方原版的app文件，有自己制作的dmg镜像，还有加入了clover启动器的懒人版镜像等等。 虽然我个人并不推荐使用第三方（此处指非自己从App">
+  <meta name="referrer" content="no-referrer">
+  <meta property="og:site_name" content="Real Life Notes">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="我是如何让我的古董笔记本电脑吃上了今年最新鲜的黑苹果 （二）获取系统安装文件 · Real Life Notes">
+  <meta property="og:description" content="原创 itodo实验室 itodo实验室 2017-12-27 要安装系统就要有系统安装文件。如今，网络上充斥着网友们分享的海量的macOS系统安装文件，有官方原版的app文件，有自己制作的dmg镜像，还有加入了clover启动器的懒人版镜像等等。 虽然我个人并不推荐使用第三方（此处指非自己从App">
+  <meta property="og:url" content="http://localhost/posts/2021-11-25-%E6%88%91%E6%98%AF%E5%A6%82%E4%BD%95%E8%AE%A9%E6%88%91%E7%9A%84%E5%8F%A4%E8%91%A3%E7%AC%94%E8%AE%B0%E6%9C%AC%E7%94%B5%E8%84%91%E5%90%83%E4%B8%8A%E4%BA%86%E4%BB%8A%E5%B9%B4%E6%9C%80%E6%96%B0%E9%B2%9C-2/">
+  <meta property="og:image" content="http://localhost/posts/2021-11-25-%E6%88%91%E6%98%AF%E5%A6%82%E4%BD%95%E8%AE%A9%E6%88%91%E7%9A%84%E5%8F%A4%E8%91%A3%E7%AC%94%E8%AE%B0%E6%9C%AC%E7%94%B5%E8%84%91%E5%90%83%E4%B8%8A%E4%BA%86%E4%BB%8A%E5%B9%B4%E6%9C%80%E6%96%B0%E9%B2%9C-2/content/images/wp-2021-11-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="我是如何让我的古董笔记本电脑吃上了今年最新鲜的黑苹果 （二）获取系统安装文件 · Real Life Notes">
+  <meta name="twitter:description" content="">
+  <meta name="twitter:image" content="http://localhost/posts/2021-11-25-%E6%88%91%E6%98%AF%E5%A6%82%E4%BD%95%E8%AE%A9%E6%88%91%E7%9A%84%E5%8F%A4%E8%91%A3%E7%AC%94%E8%AE%B0%E6%9C%AC%E7%94%B5%E8%84%91%E5%90%83%E4%B8%8A%E4%BA%86%E4%BB%8A%E5%B9%B4%E6%9C%80%E6%96%B0%E9%B2%9C-2/content/images/wp-2021-11-image.jpg">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.github.com; font-src 'self'; base-uri 'self'; form-action 'self'">
+  <title>我是如何让我的古董笔记本电脑吃上了今年最新鲜的黑苹果 （二）获取系统安装文件 · Real Life Notes</title>
+  <link rel="icon" href="assets/icon.svg?v=2">
+  <link rel="preconnect" href="https://api.github.com" crossorigin="">
+  <link rel="stylesheet" href="assets/v1795846305/base.css">
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="assets/vendor/hljs/github.min.css" data-hljs="light" media="(prefers-color-scheme: light)">
+  <link rel="stylesheet" href="assets/vendor/hljs/github-dark.min.css" data-hljs="dark" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="assets/v1795846305/site.css">
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="content/rss.xml">
+  <script src="assets/v1795846305/theme.js"></script>
+<link rel="canonical" href="http://localhost/posts/2021-11-25-%E6%88%91%E6%98%AF%E5%A6%82%E4%BD%95%E8%AE%A9%E6%88%91%E7%9A%84%E5%8F%A4%E8%91%A3%E7%AC%94%E8%AE%B0%E6%9C%AC%E7%94%B5%E8%84%91%E5%90%83%E4%B8%8A%E4%BA%86%E4%BB%8A%E5%B9%B4%E6%9C%80%E6%96%B0%E9%B2%9C-2/"><script type="application/ld+json" id="jsonld">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost/posts/2021-11-25-%E6%88%91%E6%98%AF%E5%A6%82%E4%BD%95%E8%AE%A9%E6%88%91%E7%9A%84%E5%8F%A4%E8%91%A3%E7%AC%94%E8%AE%B0%E6%9C%AC%E7%94%B5%E8%84%91%E5%90%83%E4%B8%8A%E4%BA%86%E4%BB%8A%E5%B9%B4%E6%9C%80%E6%96%B0%E9%B2%9C-2/"},"headline":"我是如何让我的古董笔记本电脑吃上了今年最新鲜的黑苹果 （二）获取系统安装文件","image":"http://localhost/posts/2021-11-25-%E6%88%91%E6%98%AF%E5%A6%82%E4%BD%95%E8%AE%A9%E6%88%91%E7%9A%84%E5%8F%A4%E8%91%A3%E7%AC%94%E8%AE%B0%E6%9C%AC%E7%94%B5%E8%84%91%E5%90%83%E4%B8%8A%E4%BA%86%E4%BB%8A%E5%B9%B4%E6%9C%80%E6%96%B0%E9%B2%9C-2/content/images/wp-2021-11-image.jpg","datePublished":"2021-11-25T20:56:20+08:00","dateModified":"2021-11-25T20:56:20+08:00","description":"原创 itodo实验室 itodo实验室 2017-12-27 要安装系统就要有系统安装文件。如今，网络上充斥着网友们分享的海量的macOS系统安装文件，有官方原版的app文件，有自己制作的dmg镜像，还有加入了clover启动器的懒人版镜像等等。 虽然我个人并不推荐使用第三方（此处指非自己从AppStore直接下载）的系统安装文件，但是这就像是先有鸡还是先有蛋一样，没有这些第三方文件的帮助，我们","author":{"@type":"Person","name":"Real Life Notes"},"publisher":{"@type":"Organization","name":"Real Life Notes"}}</script><script type="application/ld+json" id="jsonld-breadcrumb">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"http://localhost/posts/2021-11-25-%E6%88%91%E6%98%AF%E5%A6%82%E4%BD%95%E8%AE%A9%E6%88%91%E7%9A%84%E5%8F%A4%E8%91%A3%E7%AC%94%E8%AE%B0%E6%9C%AC%E7%94%B5%E8%84%91%E5%90%83%E4%B8%8A%E4%BA%86%E4%BB%8A%E5%B9%B4%E6%9C%80%E6%96%B0%E9%B2%9C-2/index.html"},{"@type":"ListItem","position":2,"name":"笔记","item":"http://localhost/posts/2021-11-25-%E6%88%91%E6%98%AF%E5%A6%82%E4%BD%95%E8%AE%A9%E6%88%91%E7%9A%84%E5%8F%A4%E8%91%A3%E7%AC%94%E8%AE%B0%E6%9C%AC%E7%94%B5%E8%84%91%E5%90%83%E4%B8%8A%E4%BA%86%E4%BB%8A%E5%B9%B4%E6%9C%80%E6%96%B0%E9%B2%9C-2/cat/notes/"},{"@type":"ListItem","position":3,"name":"我是如何让我的古董笔记本电脑吃上了今年最新鲜的黑苹果 （二）获取系统安装文件"}]}</script></head>
+<body data-prerendered="1">
+  <div id="readingProgress" class="reading-progress" aria-hidden="true" style="width: 0%;"></div>
+  <a class="skip-link" href="#view">跳到正文</a>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="index.html" aria-label="首页">
+        <img src="assets/icon.svg?v=2" alt="" class="brand-icon" aria-hidden="true">
+        <span id="siteTitle">Real Life Notes</span>
+      </a>
+      <nav class="cat-nav" id="catNav" aria-label="分类导航"><a class="active" href="index.html">全部</a><a class="" href="cat/notes/">笔记</a><a class="" href="cat/life/">生活</a><a class="" href="cat/work/">工作</a></nav>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="切换主题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"></path></svg></button>
+    </div>
+  </header>
+
+  <main class="container" id="view" tabindex="-1"><nav class="breadcrumb" aria-label="面包屑导航"><a href="index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="cat/notes/">笔记</a><span class="crumb-sep" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">我是如何让我的古董笔记本电脑吃上了今年最新鲜的黑苹果 （二）获取系统安装文件</span></nav><div class="detail-head"><h1 class="detail-title">我是如何让我的古董笔记本电脑吃上了今年最新鲜的黑苹果 （二）获取系统安装文件</h1><div class="detail-meta"><a class="cat-badge" href="cat/notes/">笔记</a><time datetime="2021-11-25T20:56:20+08:00">2021年11月25日</time><span>· 更新于 2021年11月25日 20:56</span><span>· 2277 字 · 约 6 分钟</span><button type="button" class="read-ctl-btn" aria-label="调整字号" aria-expanded="false" title="调整字号"><span class="read-ctl-icon">Aa</span></button></div></div><div class="read-slider-row" hidden=""><button type="button" class="read-reset" aria-label="恢复默认字号" title="恢复默认字号">↺</button><input type="range" class="read-slider" min="0" max="250" step="1" value="50" aria-label="阅读字号"><span class="read-label">1.00×</span></div><article class="detail-body" style="font-size: 1em; line-height: 1.65;"><p>原创&nbsp;itodo实验室&nbsp;itodo实验室&nbsp;<em>2017-12-27</em></p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;要安装系统就要有系统安装文件。如今，网络上充斥着网友们分享的海量的macOS系统安装文件，有官方原版的app文件，有自己制作的dmg镜像，还有加入了clover启动器的懒人版镜像等等。</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;虽然我个人并不推荐使用第三方（此处指非自己从AppStore直接下载）的系统安装文件，但是这就像是先有鸡还是先有蛋一样，没有这些第三方文件的帮助，我们没办法获得一个macOS系统环境以开始接下来的工作，即使使用虚拟机，也是需要第三方系统镜像，除非自己就拥有一台苹果电脑或者是可以借用到朋友的。</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;不管怎么着，只要想从头开始安装“黑苹果”，一个可以正常使用的macOS环境几乎是必须的。我会将我下载的系统文件分享到百度网盘，供大家自由取舍使用。如果对系统纯净度不放心，可以使用第三方文件先安装一遍，再由此获取干净的官方系统安装文件，顺便练手，然后再用官方文件安装一遍作为平时正常使用。</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;不要怕麻烦，安装黑苹果本来就是折腾。</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;关于使用虚拟机时的macOS系统安装，在此系列文章中暂未涉及，如果以后有需要的话再另起一文。</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;好了，开始进入正题。</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;下面的操作基于macOS环境，使用第三方系统安装文件时请跳过此篇文章。</p>
+<p>1. 从官方下载系统安装app</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;在macOS环境下进入AppStore，搜索high sierra，在搜索结果中选择下载系统安装文件，如下图：</p>
+<p><img alt="" src="content/images/wp-2021-11-image.jpg" loading="lazy" decoding="async"></p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;macOS High Sierra发布后，之前的macOS Sierra在App Store中已经搜索不到了，如果要下载macOS Sierra系统安装文件的话需要在浏览器地址栏中输入以下网址：</p>
+<p><a href="https://itunes.apple.com/us/app/macos-sierra/id1127487414?mt=12" target="_blank" rel="noopener noreferrer">https://itunes.apple.com/us/app/macos-sierra/id1127487414?mt=12</a></p>
+<p>回车后会直接跳转到App Store 的下载页面，点击下载即可，如下图：</p>
+<p><img alt="" src="content/images/wp-2021-11-image-1.jpg" loading="lazy" decoding="async"></p>
+<p>下载过程中可以在启动器中查看下载进度，如下图：</p>
+<p><img alt="" src="content/images/wp-2021-11-image-2.jpg" loading="lazy" decoding="async"></p>
+<p>文件大小有5G左右（macOS Sierra小一些），耐心等候下载完成。</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;苹果的macOS系统官方安装文件是app格式，下载完成后会自动弹出安装界面，选择界面左上角工具栏&gt;安装macOS High Sierra &gt; 退出安装macOS，即可关闭自动安装，如下图：</p>
+<p><img alt="" src="content/images/wp-2021-11-image-3.jpg" loading="lazy" decoding="async"></p>
+<p>下载完成后的系统app文件存放于“应用程序”目录下，如下图：</p>
+<p><img alt="" src="content/images/wp-2021-11-image-4.jpg" loading="lazy" decoding="async"></p>
+<p>2.制作系统安装dmg文件</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;在桌面上新建一个文件夹，命名为macOS（命名使用英文，不要太长，中间不要有空格，便于稍后输入命令）。将系统安装app从“应用程序”中拷贝到桌面上的“macOS”文件夹并重命名为“HighSierra.app”，命名原则同上，如下图：</p>
+<p><img alt="" src="content/images/wp-2021-11-image-5.jpg" loading="lazy" decoding="async"></p>
+<p>在启动器找到“磁盘工具”并打开，如下图：</p>
+<p><img alt="" src="content/images/wp-2021-11-image-6.jpg" loading="lazy" decoding="async"></p>
+<p>选择界面左上角工具栏&gt;文件 &gt; 新建映像 &gt; 空白映像，如下图：</p>
+<p><img alt="" src="content/images/wp-2021-11-image-7.jpg" loading="lazy" decoding="async"></p>
+<p>在弹出的窗口中设置dmg文件的参数：</p>
+<p>文件名称macOS10.13.dmg。</p>
+<p>存放路径选择桌面。</p>
+<p>大小设定为比下载的系统app文件大一些，此处设为6000MB。</p>
+<p>格式选择Mac OS扩展（日志式），apfs格式无法使用命令写入文件，目前macOS不支持从apfs格式安装介质引导安装，特此说明。</p>
+<p>分区选择单个GUID分区。</p>
+<p>映像格式为读写。</p>
+<p>点击“存储”按钮后后开始制作，如下图：</p>
+<p><img alt="" src="content/images/wp-2021-11-image-8.jpg" loading="lazy" decoding="async"></p>
+<p>制作完成后桌面上会生成一个名称为“macOS10.13.dmg”的文件，同时系统会将其自动挂载到一个虚拟磁盘（也叫卷），如下图：</p>
+<p><img alt="" src="content/images/wp-2021-11-image-9.jpg" loading="lazy" decoding="async"></p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;在启动器中找到“终端”并打开，输入以下命令：</p>
+<p>sudo ~/Desktop/macOS/HighSierra.app/Contents/Resources/createinstallmedia --volume /Volumes/macOS10.13 --applicationpath ~/Desktop/macOS/HighSierra.app --nointeraction</p>
+<p>对此命令进行分解说明：</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;sudo 是linux系统或类linux系统下以管理员权限运行命令的意思。</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;~/Desktop/macOS/HighSierra.app 这是指的我们桌面上之前创建的那个macOS文件夹及其内部的HighSierra.app文件的路径。命令中的名称要和之前创建文件时使用的严格对应，包括大小写与是否有空格（有空格时需要使用转义符，输入不便，这也是当初为何强调命名时不要有空格的原因）。</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;/Contents/Resources/createinstallmedia这个路径就在app文件中，有兴趣的话可以打开app文件看看，命令其实是调用了createinstallmedia这个软件，然后由它创建的dmg文件。</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;--volume 一个参数，那意思基本就是说开始操作磁盘了。</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;/Volumes/macOS10.13 这个就是桌面上那个挂载的虚拟磁盘（也叫卷）的名字及路径，显示的是什么名字命令中就用什么名字。</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;--applicationpath 又一个参数，意思是说接下来应该是系统app文件的路径。</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;~/Desktop/macOS/HighSierra.app 就是系统app文件的路径了，和之前的那个是一样的，注意名称哦。</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;--nointeraction 又一个参数，字面意思是不互相影响，我理解的应该是属于增量写入的功能。</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;这个命令通俗点的意思就是：以管理员权限运行</p>
+<p><del>/Desktop/macOS/HighSierra.app/Contents/Resources/createinstallmedia 路径下的createinstallmedia这个软件，抽取</del>/Desktop/macOS/HighSierra.app这个路径下的HighSierra.app里的文件并刻录到/Volumes/macOS10.13 路径下名叫macOS10.13的磁盘中。就这点事儿，这回不管怎么改文件名字应该都知道如何写这条命令了。</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;输入命令后终端会提示输入系统登陆密码，密码输入后不会显示，直接回车即可。命令执行完毕后桌面上会出现一个重新挂载后的卷，不用管它，嫌碍眼的话直接推出就是。如下图：</p>
+<p><img alt="" src="content/images/wp-2021-11-image-10.jpg" loading="lazy" decoding="async"></p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;此时，桌面上的dmg文件内已经充满了系统文件，我们要对其进行macOS系统下的最后一步操作。再次打开“磁盘工具”，工具栏&gt;映像 &gt; 转换 ，如下图：</p>
+<p><img alt="" src="content/images/wp-2021-11-image-11.jpg" loading="lazy" decoding="async"></p>
+<p>在弹出窗口中选取桌面dmg文件，如下图：</p>
+<p><img alt="" src="content/images/wp-2021-11-image-12.jpg" loading="lazy" decoding="async"></p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;在新窗口中给最终版的dmg文件起个有逼格的名字，路径依旧选择桌面，没有加密，格式选择压缩。点击“转换”按钮后开始转换，转换后会在桌面生成新的dmg文件，如下图：</p>
+<p><img alt="" src="content/images/wp-2021-11-image-13.jpg" loading="lazy" decoding="async"></p>
+<p>这时可以把桌面上的macOS文件夹及原来的macOS10.13.dmg删除掉。</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;使用格式化为exFAT格式的（exFAT格式可以跨windows及macOS平台进行读写，其他格式都有局限）U盘或硬盘等存储器将桌面上最终版的macOS High Sierra.dmg文件拷贝出来。至此，macOS环境下的操作全部完成。不过别着急，还没完呢。</p>
+<p>以下操作基于windows平台</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;将从macOS系统拷贝出来的dmg文件复制到windows下待用。安装一个名叫UltraISO的软件，UltraISO是一个镜像挂载及刻录软件，相信自己做过windows系统安装盘的小伙伴们应该都不陌生。关于如何安装及使用它在此不再赘述，只针对本次用到的功能加以说明。</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;打开UltraISO，在界面上方工具栏选择“格式转换”，在弹出窗口的“输入映像文件”栏选择dmg文件，输出路径自定义，输出格式选择“标准ISO”，点击“转换”按钮后开始转换，如下图：</p>
+<p><img alt="" src="content/images/wp-2021-11-image-14.jpg" loading="lazy" decoding="async"></p>
+<p>使用压缩软件7-Zip(其他压缩软件也可以)打开转换后生成的ISO文件，如下图：</p>
+<p><img alt="" src="content/images/wp-2021-11-image-15.jpg" loading="lazy" decoding="async"></p>
+<p>将ISO文件内的disk image.hfsx文件提取出来，如下图：</p>
+<p><img alt="" src="content/images/wp-2021-11-image-16.jpg" loading="lazy" decoding="async"></p>
+<p>使用压缩软件打开提取出的disk image.hfsx文件，检查内部文件是否正常，如下图：</p>
+<p><img alt="" src="content/images/wp-2021-11-image-17.jpg" loading="lazy" decoding="async"></p>
+<p>如果没有什么异常的话说明操作过程正确，将disk image.hfsx重命名为便于识别和区分的名字，hfsx文件就是最终我们需要的系统安装文件。</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;至此，获取系统安装文件的操作全部完成。</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;刚玩“黑苹果”不久，仓促写作中难免出现错误，欢迎大家多多批评指正，在此先行谢过。</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;本篇结束</p>
+</article><nav class="detail-nav" aria-label="文章导航"><a class="nav-prev" href="posts//"><span class="nav-dir">← 上一篇</span><span class="nav-title">肩颈推拿师傅</span></a><a class="nav-next" href="posts//"><span class="nav-dir">下一篇 →</span><span class="nav-title">我是如何让我的古董笔记本电脑吃上了今年最新鲜的黑苹果 （一）前言</span></a></nav><div class="detail-foot"><a href="index.html">← 返回列表</a><div class="share-platforms" role="group" aria-label="分享到"><a class="share-platform share-weibo" href="https://service.weibo.com/share/share.php?url=http%3A%2F%2Flocalhost%2Fposts%2F2021-11-25-%25E6%2588%2591%25E6%2598%25AF%25E5%25A6%2582%25E4%25BD%2595%25E8%25AE%25A9%25E6%2588%2591%25E7%259A%2584%25E5%258F%25A4%25E8%2591%25A3%25E7%25AC%2594%25E8%25AE%25B0%25E6%259C%25AC%25E7%2594%25B5%25E8%2584%2591%25E5%2590%2583%25E4%25B8%258A%25E4%25BA%2586%25E4%25BB%258A%25E5%25B9%25B4%25E6%259C%2580%25E6%2596%25B0%25E9%25B2%259C-2%2F&amp;title=%E6%88%91%E6%98%AF%E5%A6%82%E4%BD%95%E8%AE%A9%E6%88%91%E7%9A%84%E5%8F%A4%E8%91%A3%E7%AC%94%E8%AE%B0%E6%9C%AC%E7%94%B5%E8%84%91%E5%90%83%E4%B8%8A%E4%BA%86%E4%BB%8A%E5%B9%B4%E6%9C%80%E6%96%B0%E9%B2%9C%E7%9A%84%E9%BB%91%E8%8B%B9%E6%9E%9C%20%EF%BC%88%E4%BA%8C%EF%BC%89%E8%8E%B7%E5%8F%96%E7%B3%BB%E7%BB%9F%E5%AE%89%E8%A3%85%E6%96%87%E4%BB%B6" target="_blank" rel="noopener">微博</a><a class="share-platform share-qq" href="https://connect.qq.com/widget/shareqq/index.html?url=http%3A%2F%2Flocalhost%2Fposts%2F2021-11-25-%25E6%2588%2591%25E6%2598%25AF%25E5%25A6%2582%25E4%25BD%2595%25E8%25AE%25A9%25E6%2588%2591%25E7%259A%2584%25E5%258F%25A4%25E8%2591%25A3%25E7%25AC%2594%25E8%25AE%25B0%25E6%259C%25AC%25E7%2594%25B5%25E8%2584%2591%25E5%2590%2583%25E4%25B8%258A%25E4%25BA%2586%25E4%25BB%258A%25E5%25B9%25B4%25E6%259C%2580%25E6%2596%25B0%25E9%25B2%259C-2%2F&amp;title=%E6%88%91%E6%98%AF%E5%A6%82%E4%BD%95%E8%AE%A9%E6%88%91%E7%9A%84%E5%8F%A4%E8%91%A3%E7%AC%94%E8%AE%B0%E6%9C%AC%E7%94%B5%E8%84%91%E5%90%83%E4%B8%8A%E4%BA%86%E4%BB%8A%E5%B9%B4%E6%9C%80%E6%96%B0%E9%B2%9C%E7%9A%84%E9%BB%91%E8%8B%B9%E6%9E%9C%20%EF%BC%88%E4%BA%8C%EF%BC%89%E8%8E%B7%E5%8F%96%E7%B3%BB%E7%BB%9F%E5%AE%89%E8%A3%85%E6%96%87%E4%BB%B6&amp;summary=%E6%88%91%E6%98%AF%E5%A6%82%E4%BD%95%E8%AE%A9%E6%88%91%E7%9A%84%E5%8F%A4%E8%91%A3%E7%AC%94%E8%AE%B0%E6%9C%AC%E7%94%B5%E8%84%91%E5%90%83%E4%B8%8A%E4%BA%86%E4%BB%8A%E5%B9%B4%E6%9C%80%E6%96%B0%E9%B2%9C%E7%9A%84%E9%BB%91%E8%8B%B9%E6%9E%9C%20%EF%BC%88%E4%BA%8C%EF%BC%89%E8%8E%B7%E5%8F%96%E7%B3%BB%E7%BB%9F%E5%AE%89%E8%A3%85%E6%96%87%E4%BB%B6" target="_blank" rel="noopener">QQ</a><a class="share-platform share-telegram" href="https://t.me/share/url?url=http%3A%2F%2Flocalhost%2Fposts%2F2021-11-25-%25E6%2588%2591%25E6%2598%25AF%25E5%25A6%2582%25E4%25BD%2595%25E8%25AE%25A9%25E6%2588%2591%25E7%259A%2584%25E5%258F%25A4%25E8%2591%25A3%25E7%25AC%2594%25E8%25AE%25B0%25E6%259C%25AC%25E7%2594%25B5%25E8%2584%2591%25E5%2590%2583%25E4%25B8%258A%25E4%25BA%2586%25E4%25BB%258A%25E5%25B9%25B4%25E6%259C%2580%25E6%2596%25B0%25E9%25B2%259C-2%2F&amp;text=%E6%88%91%E6%98%AF%E5%A6%82%E4%BD%95%E8%AE%A9%E6%88%91%E7%9A%84%E5%8F%A4%E8%91%A3%E7%AC%94%E8%AE%B0%E6%9C%AC%E7%94%B5%E8%84%91%E5%90%83%E4%B8%8A%E4%BA%86%E4%BB%8A%E5%B9%B4%E6%9C%80%E6%96%B0%E9%B2%9C%E7%9A%84%E9%BB%91%E8%8B%B9%E6%9E%9C%20%EF%BC%88%E4%BA%8C%EF%BC%89%E8%8E%B7%E5%8F%96%E7%B3%BB%E7%BB%9F%E5%AE%89%E8%A3%85%E6%96%87%E4%BB%B6" target="_blank" rel="noopener">Telegram</a><a class="share-platform share-x" href="https://twitter.com/intent/tweet?url=http%3A%2F%2Flocalhost%2Fposts%2F2021-11-25-%25E6%2588%2591%25E6%2598%25AF%25E5%25A6%2582%25E4%25BD%2595%25E8%25AE%25A9%25E6%2588%2591%25E7%259A%2584%25E5%258F%25A4%25E8%2591%25A3%25E7%25AC%2594%25E8%25AE%25B0%25E6%259C%25AC%25E7%2594%25B5%25E8%2584%2591%25E5%2590%2583%25E4%25B8%258A%25E4%25BA%2586%25E4%25BB%258A%25E5%25B9%25B4%25E6%259C%2580%25E6%2596%25B0%25E9%25B2%259C-2%2F&amp;text=%E6%88%91%E6%98%AF%E5%A6%82%E4%BD%95%E8%AE%A9%E6%88%91%E7%9A%84%E5%8F%A4%E8%91%A3%E7%AC%94%E8%AE%B0%E6%9C%AC%E7%94%B5%E8%84%91%E5%90%83%E4%B8%8A%E4%BA%86%E4%BB%8A%E5%B9%B4%E6%9C%80%E6%96%B0%E9%B2%9C%E7%9A%84%E9%BB%91%E8%8B%B9%E6%9E%9C%20%EF%BC%88%E4%BA%8C%EF%BC%89%E8%8E%B7%E5%8F%96%E7%B3%BB%E7%BB%9F%E5%AE%89%E8%A3%85%E6%96%87%E4%BB%B6" target="_blank" rel="noopener">X</a><a class="share-platform share-email" href="mailto:?subject=%E6%88%91%E6%98%AF%E5%A6%82%E4%BD%95%E8%AE%A9%E6%88%91%E7%9A%84%E5%8F%A4%E8%91%A3%E7%AC%94%E8%AE%B0%E6%9C%AC%E7%94%B5%E8%84%91%E5%90%83%E4%B8%8A%E4%BA%86%E4%BB%8A%E5%B9%B4%E6%9C%80%E6%96%B0%E9%B2%9C%E7%9A%84%E9%BB%91%E8%8B%B9%E6%9E%9C%20%EF%BC%88%E4%BA%8C%EF%BC%89%E8%8E%B7%E5%8F%96%E7%B3%BB%E7%BB%9F%E5%AE%89%E8%A3%85%E6%96%87%E4%BB%B6&amp;body=http%3A%2F%2Flocalhost%2Fposts%2F2021-11-25-%25E6%2588%2591%25E6%2598%25AF%25E5%25A6%2582%25E4%25BD%2595%25E8%25AE%25A9%25E6%2588%2591%25E7%259A%2584%25E5%258F%25A4%25E8%2591%25A3%25E7%25AC%2594%25E8%25AE%25B0%25E6%259C%25AC%25E7%2594%25B5%25E8%2584%2591%25E5%2590%2583%25E4%25B8%258A%25E4%25BA%2586%25E4%25BB%258A%25E5%25B9%25B4%25E6%259C%2580%25E6%2596%25B0%25E9%25B2%259C-2%2F" target="" rel="noopener">邮件</a></div><span class="detail-foot-actions"><button type="button" class="link-copy">分享</button><a href="http://localhost/posts/2021-11-25-%E6%88%91%E6%98%AF%E5%A6%82%E4%BD%95%E8%AE%A9%E6%88%91%E7%9A%84%E5%8F%A4%E8%91%A3%E7%AC%94%E8%AE%B0%E6%9C%AC%E7%94%B5%E8%84%91%E5%90%83%E4%B8%8A%E4%BA%86%E4%BB%8A%E5%B9%B4%E6%9C%80%E6%96%B0%E9%B2%9C-2/" class="link-copy">复制链接</a><button type="button" class="link-copy">复制原文</button><a href="https://github.com/idealisan/real-life-notes/blob/main/content/notes/2021-11-25-我是如何让我的古董笔记本电脑吃上了今年最新鲜-2.md" target="_blank" rel="noopener">源文件</a></span></div><section class="post-comments" aria-label="评论"><h2 class="comments-title">评论</h2><div class="comments-status">评论加载失败：blocked</div><div class="comments-controls"><div class="comments-sort" role="group" aria-label="评论排序"><button type="button" class="sort-btn active" data-sort="desc">最新</button><button type="button" class="sort-btn" data-sort="asc">最早</button></div></div><div class="comment-issue-body"></div><div class="comments-list"></div><button type="button" class="comments-more" style="display: none;">加载更多评论</button></section></main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span id="footerText">Powered by Real Life Notes</span>
+      <span class="footer-sep">·</span>
+      <a href="content/rss.xml" rel="alternate">订阅 RSS</a>
+      <span class="footer-sep">·</span>
+      <a href="index.html?view=archive">归档</a>
+      <span class="footer-sep">·</span>
+      <a href="index.html?view=tags">标签</a>
+      <span class="footer-sep">·</span>
+      <a href="#" id="randomPost">随机一篇</a>
+      <span class="footer-sep">·</span>
+      <a href="admin/" rel="nofollow">管理</a>
+    </div>
+  </footer>
+
+  <noscript>首屏文章可直接浏览；搜索、筛选等交互需要启用 JavaScript。</noscript>
+
+  <button id="backTop" class="back-top" type="button" aria-label="回到顶部" hidden=""><span class="up-arrow">↑</span></button>
+
+  <nav class="tab-bar" aria-label="底部导航">
+    <a class="tab-bar-item is-active" data-tab="home" href="index.html">
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M9 22V12h6v10"></path></svg></span><span>首页</span>
+    </a>
+    <a class="tab-bar-item" data-tab="archive" href="index.html?view=archive">
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4"></rect><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"></path><path d="M10 12h4"></path></svg></span><span>归档</span>
+    </a>
+    <a class="tab-bar-item" data-tab="tags" href="index.html?view=tags">
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0l-7.2-7.2A2 2 0 0 1 3 12V5a2 2 0 0 1 2-2h7a2 2 0 0 1 1.4.6l7.2 7.2a2 2 0 0 1 0 2.6z"></path><circle cx="8.5" cy="8.5" r="1.5"></circle></svg></span><span>标签</span>
+    </a>
+    <a class="tab-bar-item" data-tab="admin" href="admin/" rel="nofollow">
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>管理</span>
+    </a>
+  </nav>
+
+  <script src="assets/vendor/marked.min.js"></script>
+  <script src="assets/vendor/purify.min.js"></script>
+  <script src="assets/vendor/katex/katex.min.js"></script>
+  <script src="assets/vendor/hljs/highlight.min.js"></script>
+  <script src="assets/v1795846305/crypto.js"></script>
+  <script src="assets/v1795846305/md.js"></script>
+  <script src="assets/v1795846305/site.js"></script>
+
+
+</body></html>

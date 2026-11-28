@@ -1,0 +1,640 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f2f2f7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Real Life Notes">
+  <meta name="robots" content="index, follow">
+  <link rel="alternate" type="application/rss+xml" title="Real Life Notes" href="content/rss.xml">
+  <meta name="description" content="1.不管不顾，最简单的方式转换成最常用的H.264格式的MP4 ffmpeg -i input.avi ouput.mp4 为了支持在浏览器中直接播放，应当开启faststart ffmpeg -i input.avi -movflags +faststart ouput.mp4 2.转换成HEVC">
+  <meta name="referrer" content="no-referrer">
+  <meta property="og:site_name" content="Real Life Notes">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FFMPEG使用笔记 · Real Life Notes">
+  <meta property="og:description" content="1.不管不顾，最简单的方式转换成最常用的H.264格式的MP4 ffmpeg -i input.avi ouput.mp4 为了支持在浏览器中直接播放，应当开启faststart ffmpeg -i input.avi -movflags +faststart ouput.mp4 2.转换成HEVC">
+  <meta property="og:url" content="http://localhost/posts/2022-10-10-ffmpeg%E4%BD%BF%E7%94%A8%E7%AC%94%E8%AE%B0/">
+  <meta property="og:image" content="">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="FFMPEG使用笔记 · Real Life Notes">
+  <meta name="twitter:description" content="">
+  <meta name="twitter:image" content="">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.github.com; font-src 'self'; base-uri 'self'; form-action 'self'">
+  <title>FFMPEG使用笔记 · Real Life Notes</title>
+  <link rel="icon" href="assets/icon.svg?v=2">
+  <link rel="preconnect" href="https://api.github.com" crossorigin="">
+  <link rel="stylesheet" href="assets/v1795846305/base.css">
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="assets/vendor/hljs/github.min.css" data-hljs="light" media="(prefers-color-scheme: light)">
+  <link rel="stylesheet" href="assets/vendor/hljs/github-dark.min.css" data-hljs="dark" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="assets/v1795846305/site.css">
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="content/rss.xml">
+  <script src="assets/v1795846305/theme.js"></script>
+<link rel="canonical" href="http://localhost/posts/2022-10-10-ffmpeg%E4%BD%BF%E7%94%A8%E7%AC%94%E8%AE%B0/"><script type="application/ld+json" id="jsonld">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost/posts/2022-10-10-ffmpeg%E4%BD%BF%E7%94%A8%E7%AC%94%E8%AE%B0/"},"headline":"FFMPEG使用笔记","datePublished":"2022-10-10T02:19:20+08:00","dateModified":"2022-10-10T02:19:20+08:00","description":"1.不管不顾，最简单的方式转换成最常用的H.264格式的MP4 ffmpeg -i input.avi ouput.mp4 为了支持在浏览器中直接播放，应当开启faststart ffmpeg -i input.avi -movflags +faststart ouput.mp4 2.转换成HEVC/H.265，因为要制定编码，实际上是指定编码器，所以可以选择最通用的软件编码器libx265 ff","author":{"@type":"Person","name":"Real Life Notes"},"publisher":{"@type":"Organization","name":"Real Life Notes"}}</script><script type="application/ld+json" id="jsonld-breadcrumb">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"http://localhost/posts/2022-10-10-ffmpeg%E4%BD%BF%E7%94%A8%E7%AC%94%E8%AE%B0/index.html"},{"@type":"ListItem","position":2,"name":"笔记","item":"http://localhost/posts/2022-10-10-ffmpeg%E4%BD%BF%E7%94%A8%E7%AC%94%E8%AE%B0/cat/notes/"},{"@type":"ListItem","position":3,"name":"FFMPEG使用笔记"}]}</script></head>
+<body data-prerendered="1">
+  <div id="readingProgress" class="reading-progress" aria-hidden="true" style="width: 0%;"></div>
+  <a class="skip-link" href="#view">跳到正文</a>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="index.html" aria-label="首页">
+        <img src="assets/icon.svg?v=2" alt="" class="brand-icon" aria-hidden="true">
+        <span id="siteTitle">Real Life Notes</span>
+      </a>
+      <nav class="cat-nav" id="catNav" aria-label="分类导航"><a class="active" href="index.html">全部</a><a class="" href="cat/notes/">笔记</a><a class="" href="cat/life/">生活</a><a class="" href="cat/work/">工作</a></nav>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="切换主题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"></path></svg></button>
+    </div>
+  </header>
+
+  <main class="container" id="view" tabindex="-1"><nav class="breadcrumb" aria-label="面包屑导航"><a href="index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="cat/notes/">笔记</a><span class="crumb-sep" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">FFMPEG使用笔记</span></nav><div class="detail-head"><h1 class="detail-title">FFMPEG使用笔记</h1><div class="detail-meta"><a class="cat-badge" href="cat/notes/">笔记</a><time datetime="2022-10-10T02:19:20+08:00">2022年10月10日</time><span>· 更新于 2022年10月10日 02:19</span><span>· 3856 字 · 约 10 分钟</span><button type="button" class="read-ctl-btn" aria-label="调整字号" aria-expanded="false" title="调整字号"><span class="read-ctl-icon">Aa</span></button></div></div><div class="read-slider-row" hidden=""><button type="button" class="read-reset" aria-label="恢复默认字号" title="恢复默认字号">↺</button><input type="range" class="read-slider" min="0" max="250" step="1" value="50" aria-label="阅读字号"><span class="read-label">1.00×</span></div><article class="detail-body" style="font-size: 1em; line-height: 1.65;"><p>1.不管不顾，最简单的方式转换成最常用的H.264格式的MP4</p>
+<pre style="position: relative;" tabindex="0"><code>ffmpeg -i input.avi ouput.mp4
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>为了支持在浏览器中直接播放，应当开启faststart</p>
+<pre style="position: relative;" tabindex="0"><code>ffmpeg -i input.avi -movflags +faststart ouput.mp4
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>2.转换成HEVC/H.265，因为要制定编码，实际上是指定编码器，所以可以选择最通用的软件编码器libx265</p>
+<pre style="position: relative;" tabindex="0"><code>ffmpeg -i input.avi -c:v libx265 ouput.mp4
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>如果支持的话，也可以使用硬件编码器，比如hevc_qsv或者hevc_nvenc。不建议使用qsv，我这里尝试使用会报错，挺麻烦的，懒得查为什么报错了，另外据说qsv质量是比较差的。</p>
+<pre style="position: relative;" tabindex="0"><code>ffmpeg -i input.avi -c:v hevc_sqv ouput.mp4
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>我测试的电脑能够真正支持的编码器有</p>
+<pre style="position: relative;" tabindex="0"><code>libx264 libx264rgb h264_mf h264_nvenc h264_qsv
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>测试转换一个接近20分钟的rm文件到mp4，结果如下.可以看出qsv压缩率太差，而x264和nvenc开启-profile:v high没有什么效果，x264压缩效果最好，h264_mf压缩效果比x264差一些，但是速度快不少，而我这里没有支持h264_amf编码器，所以没有测试。使用硬件编码的时候CPU占用确实是很小的，当时考虑到输出文件太大，建议在存档视频的时候还是采用x264或者x265效果比较好，夜里慢慢编码呗。还有个 libx264rgb 测试太慢了，而且也不是常见的编码方式，网上介绍说编码生成的格式不常用，就别用了。</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">-a---- 2022/10/9     18:02      152978117 01-h264qsv.mp4
+</span><span class="cline">-a---- 2022/10/9     18:09       39812537 01-h264_mf.mp4
+</span><span class="cline">-a---- 2022/10/9     17:43       17287444 01-libx265.mp4
+</span><span class="cline">-a---- 2022/10/9     17:26       90072626 01-nvenc-high.mp4
+</span><span class="cline">-a---- 2022/10/9     17:17       89633621 01-nvenc.mp4
+</span><span class="cline">-a---- 2022/10/9     17:26       31222093 01-x264-high-4.mp4
+</span><span class="cline">-a---- 2022/10/9     17:18       31222068 01-x264.mp4
+</span><span class="cline">-a---- 2003/1/24     19:27       65550389 01.rm</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>3.从不同文件中合并音轨、视频流信道。下面的命令将第一个输入文件（-map 0:v:0 中的第一个0）的视频流（中间的v）的第一个流（后一个0），以及第二个输入文件的音频流（中间的a）取出，放到输出文件中。</p>
+<pre style="position: relative;" tabindex="0"><code>ffmpeg -i input-1.avi -i input-2.avi -map 0:v:0 -map 1:a:0 output.mp4
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>如果希望不改变编码方式，仅仅提取和更换视频、音频流，那么可以尝试指定编码方式为copy，即直接复制数据，不转换编码，这样会非常快，几乎相当于复制文件的速度。</p>
+<pre style="position: relative;" tabindex="0"><code>ffmpeg -i input-1.mp4 -i input-2.mp4 -c copy -map 0:v:0 -map 1:a:0 output.mp4
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>通过修改视频信息快速旋转视频画面方向</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">$INPUTVIDEO='input.mp4'
+</span><span class="cline">$OUTPUTVIDEO='output.mp4'
+</span><span class="cline">ffmpeg -i $INPUTVIDEO -metadata:s:v rotate="-90" -codec copy $OUTPUTVIDEO</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<h2 id="查看ffmpeg支持的编码编码器">查看ffmpeg支持的编码/编码器</h2>
+<pre style="position: relative;" tabindex="0"><code>ffmpeg -codecs
+</code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>我这里显示的结果如下，看来我下载的ffmpeg默认支持硬件编码，挺不错。其中H.264和H.265编码部分已经加粗，方便查阅。</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">Codecs:
+</span><span class="cline"> D..... = Decoding supported
+</span><span class="cline"> .E.... = Encoding supported
+</span><span class="cline"> ..V... = Video codec
+</span><span class="cline"> ..A... = Audio codec
+</span><span class="cline"> ..S... = Subtitle codec
+</span><span class="cline"> ..D... = Data codec
+</span><span class="cline"> ..T... = Attachment codec
+</span><span class="cline"> ...I.. = Intra frame-only codec
+</span><span class="cline"> ....L. = Lossy compression
+</span><span class="cline"> .....S = Lossless compression
+</span><span class="cline"> -------
+</span><span class="cline"> D.VI.S 012v                 Uncompressed 4:2:2 10-bit
+</span><span class="cline"> D.V.L. 4xm                  4X Movie
+</span><span class="cline"> D.VI.S 8bps                 QuickTime 8BPS video
+</span><span class="cline"> .EVIL. a64_multi            Multicolor charset for Commodore 64 (encoders: a64multi )
+</span><span class="cline"> .EVIL. a64_multi5           Multicolor charset for Commodore 64, extended with 5th color (colram) (encoders: a64multi5 )
+</span><span class="cline"> D.V..S aasc                 Autodesk RLE
+</span><span class="cline"> D.V.L. agm                  Amuse Graphics Movie
+</span><span class="cline"> D.VIL. aic                  Apple Intermediate Codec
+</span><span class="cline"> DEVI.S alias_pix            Alias/Wavefront PIX image
+</span><span class="cline"> DEVIL. amv                  AMV Video
+</span><span class="cline"> D.V.L. anm                  Deluxe Paint Animation
+</span><span class="cline"> D.V.L. ansi                 ASCII/ANSI art
+</span><span class="cline"> DEV..S apng                 APNG (Animated Portable Network Graphics) image
+</span><span class="cline"> D.V.L. arbc                 Gryphon's Anim Compressor
+</span><span class="cline"> D.V.L. argo                 Argonaut Games Video
+</span><span class="cline"> DEVIL. asv1                 ASUS V1
+</span><span class="cline"> DEVIL. asv2                 ASUS V2
+</span><span class="cline"> D.VIL. aura                 Auravision AURA
+</span><span class="cline"> D.VIL. aura2                Auravision Aura 2
+</span><span class="cline"> DEV.L. av1                  Alliance for Open Media AV1 (decoders: libdav1d libaom-av1 av1 av1_cuvid av1_qsv ) (encoders: libaom-av1 librav1e libsvtav1 )
+</span><span class="cline"> D.V... avrn                 Avid AVI Codec
+</span><span class="cline"> DEVI.S avrp                 Avid 1:1 10-bit RGB Packer
+</span><span class="cline"> D.V.L. avs                  AVS (Audio Video Standard) video
+</span><span class="cline"> DEV.L. avs2                 AVS2-P2/IEEE1857.4 (decoders: libdavs2 ) (encoders: libxavs2 )
+</span><span class="cline"> D.V.L. avs3                 AVS3-P2/IEEE1857.10 (decoders: libuavs3d )
+</span><span class="cline"> DEVI.S avui                 Avid Meridien Uncompressed
+</span><span class="cline"> DEVI.S ayuv                 Uncompressed packed MS 4:4:4:4
+</span><span class="cline"> D.V.L. bethsoftvid          Bethesda VID video
+</span><span class="cline"> D.V.L. bfi                  Brute Force &amp; Ignorance
+</span><span class="cline"> D.V.L. binkvideo            Bink video
+</span><span class="cline"> D.VI.. bintext              Binary text
+</span><span class="cline"> DEVI.S bitpacked            Bitpacked
+</span><span class="cline"> DEVI.S bmp                  BMP (Windows and OS/2 bitmap)
+</span><span class="cline"> D.V..S bmv_video            Discworld II BMV video
+</span><span class="cline"> D.VI.S brender_pix          BRender PIX image
+</span><span class="cline"> D.V.L. c93                  Interplay C93
+</span><span class="cline"> D.V.L. cavs                 Chinese AVS (Audio Video Standard) (AVS1-P2, JiZhun profile)
+</span><span class="cline"> D.V.L. cdgraphics           CD Graphics video
+</span><span class="cline"> D.V..S cdtoons              CDToons video
+</span><span class="cline"> D.VIL. cdxl                 Commodore CDXL video
+</span><span class="cline"> DEV.L. cfhd                 GoPro CineForm HD
+</span><span class="cline"> DEV.L. cinepak              Cinepak
+</span><span class="cline"> D.V.L. clearvideo           Iterated Systems ClearVideo
+</span><span class="cline"> DEVIL. cljr                 Cirrus Logic AccuPak
+</span><span class="cline"> D.VI.S cllc                 Canopus Lossless Codec
+</span><span class="cline"> D.V.L. cmv                  Electronic Arts CMV video (decoders: eacmv )
+</span><span class="cline"> D.V... cpia                 CPiA video format
+</span><span class="cline"> D.VILS cri                  Cintel RAW
+</span><span class="cline"> D.V..S cscd                 CamStudio (decoders: camstudio )
+</span><span class="cline"> D.VIL. cyuv                 Creative YUV (CYUV)
+</span><span class="cline"> ..V.LS daala                Daala
+</span><span class="cline"> D.VILS dds                  DirectDraw Surface image decoder
+</span><span class="cline"> D.V.L. dfa                  Chronomaster DFA
+</span><span class="cline"> DEV.LS dirac                Dirac (encoders: vc2 )
+</span><span class="cline"> DEVIL. dnxhd                VC3/DNxHD
+</span><span class="cline"> DEVI.S dpx                  DPX (Digital Picture Exchange) image
+</span><span class="cline"> D.V.L. dsicinvideo          Delphine Software International CIN video
+</span><span class="cline"> DEVIL. dvvideo              DV (Digital Video)
+</span><span class="cline"> D.V..S dxa                  Feeble Files/ScummVM DXA
+</span><span class="cline"> D.VI.S dxtory               Dxtory
+</span><span class="cline"> D.VIL. dxv                  Resolume DXV
+</span><span class="cline"> D.V.L. escape124            Escape 124
+</span><span class="cline"> D.V.L. escape130            Escape 130
+</span><span class="cline"> DEVILS exr                  OpenEXR image
+</span><span class="cline"> DEV..S ffv1                 FFmpeg video codec #1
+</span><span class="cline"> DEVI.S ffvhuff              Huffyuv FFmpeg variant
+</span><span class="cline"> D.V.L. fic                  Mirillis FIC
+</span><span class="cline"> DEVI.S fits                 FITS (Flexible Image Transport System)
+</span><span class="cline"> DEV..S flashsv              Flash Screen Video v1
+</span><span class="cline"> DEV.L. flashsv2             Flash Screen Video v2
+</span><span class="cline"> D.V..S flic                 Autodesk Animator Flic video
+</span><span class="cline"> DEV.L. flv1                 FLV / Sorenson Spark / Sorenson H.263 (Flash Video) (decoders: flv ) (encoders: flv )
+</span><span class="cline"> D.V..S fmvc                 FM Screen Capture Codec
+</span><span class="cline"> D.VI.S fraps                Fraps
+</span><span class="cline"> D.VI.S frwu                 Forward Uncompressed
+</span><span class="cline"> D.V.L. g2m                  Go2Meeting
+</span><span class="cline"> D.V.L. gdv                  Gremlin Digital Video
+</span><span class="cline"> D.V.L. gem                  GEM Raster image
+</span><span class="cline"> DEV..S gif                  CompuServe GIF (Graphics Interchange Format)
+</span><span class="cline"> DEV.L. h261                 H.261
+</span><span class="cline"> DEV.L. h263                 H.263 / H.263-1996, H.263+ / H.263-1998 / H.263 version 2
+</span><span class="cline"> D.V.L. h263i                Intel H.263
+</span><span class="cline"> DEV.L. h263p                H.263+ / H.263-1998 / H.263 version 2
+</span><span class="cline"> DEV.LS h264                 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 (decoders: h264 h264_qsv h264_cuvid ) (encoders: libx264 libx264rgb h264_amf h264_mf h264_nvenc h264_qsv )
+</span><span class="cline"> DEVIL. hap                  Vidvox Hap
+</span><span class="cline"> DEV.L. hevc                 H.265 / HEVC (High Efficiency Video Coding) (decoders: hevc hevc_qsv hevc_cuvid ) (encoders: libx265 hevc_amf hevc_mf hevc_nvenc hevc_qsv )
+</span><span class="cline"> D.V.L. hnm4video            HNM 4 video
+</span><span class="cline"> D.VIL. hq_hqa               Canopus HQ/HQA
+</span><span class="cline"> D.VIL. hqx                  Canopus HQX
+</span><span class="cline"> DEVI.S huffyuv              HuffYUV
+</span><span class="cline"> D.VI.S hymt                 HuffYUV MT
+</span><span class="cline"> D.V.L. idcin                id Quake II CIN video (decoders: idcinvideo )
+</span><span class="cline"> D.VI.. idf                  iCEDraw text
+</span><span class="cline"> D.V.L. iff_ilbm             IFF ACBM/ANIM/DEEP/ILBM/PBM/RGB8/RGBN (decoders: iff )
+</span><span class="cline"> D.V.L. imm4                 Infinity IMM4
+</span><span class="cline"> D.V.L. imm5                 Infinity IMM5
+</span><span class="cline"> D.V.L. indeo2               Intel Indeo 2
+</span><span class="cline"> D.V.L. indeo3               Intel Indeo 3
+</span><span class="cline"> D.V.L. indeo4               Intel Indeo Video Interactive 4
+</span><span class="cline"> D.V.L. indeo5               Intel Indeo Video Interactive 5
+</span><span class="cline"> D.V.L. interplayvideo       Interplay MVE video
+</span><span class="cline"> D.VIL. ipu                  IPU Video
+</span><span class="cline"> DEVILS jpeg2000             JPEG 2000 (decoders: jpeg2000 libopenjpeg ) (encoders: jpeg2000 libopenjpeg )
+</span><span class="cline"> DEVILS jpegls               JPEG-LS
+</span><span class="cline"> ..VILS jpegxl               JPEG XL
+</span><span class="cline"> D.VIL. jv                   Bitmap Brothers JV video
+</span><span class="cline"> D.V.L. kgv1                 Kega Game Video
+</span><span class="cline"> D.V.L. kmvc                 Karl Morton's video codec
+</span><span class="cline"> D.VI.S lagarith             Lagarith lossless
+</span><span class="cline"> .EVI.S ljpeg                Lossless JPEG
+</span><span class="cline"> D.VI.S loco                 LOCO
+</span><span class="cline"> D.V.L. lscr                 LEAD Screen Capture
+</span><span class="cline"> D.VI.S m101                 Matrox Uncompressed SD
+</span><span class="cline"> D.V.L. mad                  Electronic Arts Madcow Video (decoders: eamad )
+</span><span class="cline"> DEVI.S magicyuv             MagicYUV video
+</span><span class="cline"> D.VIL. mdec                 Sony PlayStation MDEC (Motion DECoder)
+</span><span class="cline"> D.V.L. mimic                Mimic
+</span><span class="cline"> DEVIL. mjpeg                Motion JPEG (decoders: mjpeg mjpeg_cuvid mjpeg_qsv ) (encoders: mjpeg mjpeg_qsv )
+</span><span class="cline"> D.VIL. mjpegb               Apple MJPEG-B
+</span><span class="cline"> D.V.L. mmvideo              American Laser Games MM Video
+</span><span class="cline"> D.V.L. mobiclip             MobiClip Video
+</span><span class="cline"> D.V.L. motionpixels         Motion Pixels video
+</span><span class="cline"> DEV.L. mpeg1video           MPEG-1 video (decoders: mpeg1video mpeg1_cuvid )
+</span><span class="cline"> DEV.L. mpeg2video           MPEG-2 video (decoders: mpeg2video mpegvideo mpeg2_qsv mpeg2_cuvid ) (encoders: mpeg2video mpeg2_qsv )
+</span><span class="cline"> DEV.L. mpeg4                MPEG-4 part 2 (decoders: mpeg4 mpeg4_cuvid ) (encoders: mpeg4 libxvid )
+</span><span class="cline"> D.V.L. msa1                 MS ATC Screen
+</span><span class="cline"> D.VI.S mscc                 Mandsoft Screen Capture Codec
+</span><span class="cline"> D.V.L. msmpeg4v1            MPEG-4 part 2 Microsoft variant version 1
+</span><span class="cline"> DEV.L. msmpeg4v2            MPEG-4 part 2 Microsoft variant version 2
+</span><span class="cline"> DEV.L. msmpeg4v3            MPEG-4 part 2 Microsoft variant version 3 (decoders: msmpeg4 ) (encoders: msmpeg4 )
+</span><span class="cline"> D.VI.S msp2                 Microsoft Paint (MSP) version 2
+</span><span class="cline"> D.V..S msrle                Microsoft RLE
+</span><span class="cline"> D.V.L. mss1                 MS Screen 1
+</span><span class="cline"> D.VIL. mss2                 MS Windows Media Video V9 Screen
+</span><span class="cline"> DEV.L. msvideo1             Microsoft Video 1
+</span><span class="cline"> D.VI.S mszh                 LCL (LossLess Codec Library) MSZH
+</span><span class="cline"> D.V.L. mts2                 MS Expression Encoder Screen
+</span><span class="cline"> D.V.L. mv30                 MidiVid 3.0
+</span><span class="cline"> D.VIL. mvc1                 Silicon Graphics Motion Video Compressor 1
+</span><span class="cline"> D.VIL. mvc2                 Silicon Graphics Motion Video Compressor 2
+</span><span class="cline"> D.V.L. mvdv                 MidiVid VQ
+</span><span class="cline"> D.VIL. mvha                 MidiVid Archive Codec
+</span><span class="cline"> D.V..S mwsc                 MatchWare Screen Capture Codec
+</span><span class="cline"> D.V.L. mxpeg                Mobotix MxPEG video
+</span><span class="cline"> D.VIL. notchlc              NotchLC
+</span><span class="cline"> D.V.L. nuv                  NuppelVideo/RTJPEG
+</span><span class="cline"> D.V.L. paf_video            Amazing Studio Packed Animation File Video
+</span><span class="cline"> DEVI.S pam                  PAM (Portable AnyMap) image
+</span><span class="cline"> DEVI.S pbm                  PBM (Portable BitMap) image
+</span><span class="cline"> DEVI.S pcx                  PC Paintbrush PCX image
+</span><span class="cline"> DEVI.S pfm                  PFM (Portable FloatMap) image
+</span><span class="cline"> DEVI.S pgm                  PGM (Portable GrayMap) image
+</span><span class="cline"> DEVI.S pgmyuv               PGMYUV (Portable GrayMap YUV) image
+</span><span class="cline"> D.VI.S pgx                  PGX (JPEG2000 Test Format)
+</span><span class="cline"> DEVI.S phm                  PHM (Portable HalfFloatMap) image
+</span><span class="cline"> D.V.L. photocd              Kodak Photo CD
+</span><span class="cline"> D.VIL. pictor               Pictor/PC Paint
+</span><span class="cline"> D.VIL. pixlet               Apple Pixlet
+</span><span class="cline"> DEV..S png                  PNG (Portable Network Graphics) image
+</span><span class="cline"> DEVI.S ppm                  PPM (Portable PixelMap) image
+</span><span class="cline"> DEVIL. prores               Apple ProRes (iCodec Pro) (encoders: prores prores_aw prores_ks )
+</span><span class="cline"> D.VIL. prosumer             Brooktree ProSumer Video
+</span><span class="cline"> D.VI.S psd                  Photoshop PSD file
+</span><span class="cline"> D.VIL. ptx                  V.Flash PTX image
+</span><span class="cline"> D.VI.S qdraw                Apple QuickDraw
+</span><span class="cline"> DEVI.S qoi                  QOI (Quite OK Image)
+</span><span class="cline"> D.V.L. qpeg                 Q-team QPEG
+</span><span class="cline"> DEV..S qtrle                QuickTime Animation (RLE) video
+</span><span class="cline"> DEVI.S r10k                 AJA Kona 10-bit RGB Codec
+</span><span class="cline"> DEVI.S r210                 Uncompressed RGB 10-bit
+</span><span class="cline"> D.V.L. rasc                 RemotelyAnywhere Screen Capture
+</span><span class="cline"> DEVI.S rawvideo             raw video
+</span><span class="cline"> D.VIL. rl2                  RL2 video
+</span><span class="cline"> DEV.L. roq                  id RoQ video (decoders: roqvideo ) (encoders: roqvideo )
+</span><span class="cline"> DEV.L. rpza                 QuickTime video (RPZA)
+</span><span class="cline"> D.V..S rscc                 innoHeim/Rsupport Screen Capture Codec
+</span><span class="cline"> DEV.L. rv10                 RealVideo 1.0
+</span><span class="cline"> DEV.L. rv20                 RealVideo 2.0
+</span><span class="cline"> D.V.L. rv30                 RealVideo 3.0
+</span><span class="cline"> D.V.L. rv40                 RealVideo 4.0
+</span><span class="cline"> D.V.L. sanm                 LucasArts SANM/SMUSH video
+</span><span class="cline"> D.V.LS scpr                 ScreenPressor
+</span><span class="cline"> D.V..S screenpresso         Screenpresso
+</span><span class="cline"> D.V.L. sga                  Digital Pictures SGA Video
+</span><span class="cline"> DEVI.S sgi                  SGI image
+</span><span class="cline"> D.VI.S sgirle               SGI RLE 8-bit
+</span><span class="cline"> D.VI.S sheervideo           BitJazz SheerVideo
+</span><span class="cline"> D.V.L. simbiosis_imx        Simbiosis Interactive IMX Video
+</span><span class="cline"> D.V.L. smackvideo           Smacker video (decoders: smackvid )
+</span><span class="cline"> DEV.L. smc                  QuickTime Graphics (SMC)
+</span><span class="cline"> D.VIL. smvjpeg              Sigmatel Motion Video
+</span><span class="cline"> DEV.LS snow                 Snow
+</span><span class="cline"> D.VIL. sp5x                 Sunplus JPEG (SP5X)
+</span><span class="cline"> DEVIL. speedhq              NewTek SpeedHQ
+</span><span class="cline"> D.VI.S srgc                 Screen Recorder Gold Codec
+</span><span class="cline"> DEVI.S sunrast              Sun Rasterfile image
+</span><span class="cline"> ..V..S svg                  Scalable Vector Graphics
+</span><span class="cline"> DEV.L. svq1                 Sorenson Vector Quantizer 1 / Sorenson Video 1 / SVQ1
+</span><span class="cline"> D.V.L. svq3                 Sorenson Vector Quantizer 3 / Sorenson Video 3 / SVQ3
+</span><span class="cline"> DEVI.S targa                Truevision Targa image
+</span><span class="cline"> D.VI.S targa_y216           Pinnacle TARGA CineWave YUV16
+</span><span class="cline"> D.V.L. tdsc                 TDSC
+</span><span class="cline"> D.V.L. tgq                  Electronic Arts TGQ video (decoders: eatgq )
+</span><span class="cline"> D.V.L. tgv                  Electronic Arts TGV video (decoders: eatgv )
+</span><span class="cline"> DEV.L. theora               Theora (encoders: libtheora )
+</span><span class="cline"> D.VIL. thp                  Nintendo Gamecube THP video
+</span><span class="cline"> D.V.L. tiertexseqvideo      Tiertex Limited SEQ video
+</span><span class="cline"> DEVI.S tiff                 TIFF image
+</span><span class="cline"> D.VIL. tmv                  8088flex TMV
+</span><span class="cline"> D.V.L. tqi                  Electronic Arts TQI video (decoders: eatqi )
+</span><span class="cline"> D.V.L. truemotion1          Duck TrueMotion 1.0
+</span><span class="cline"> D.V.L. truemotion2          Duck TrueMotion 2.0
+</span><span class="cline"> D.VIL. truemotion2rt        Duck TrueMotion 2.0 Real Time
+</span><span class="cline"> D.V..S tscc                 TechSmith Screen Capture Codec (decoders: camtasia )
+</span><span class="cline"> D.V.L. tscc2                TechSmith Screen Codec 2
+</span><span class="cline"> D.VIL. txd                  Renderware TXD (TeXture Dictionary) image
+</span><span class="cline"> D.V.L. ulti                 IBM UltiMotion (decoders: ultimotion )
+</span><span class="cline"> DEVI.S utvideo              Ut Video
+</span><span class="cline"> DEVI.S v210                 Uncompressed 4:2:2 10-bit
+</span><span class="cline"> D.VI.S v210x                Uncompressed 4:2:2 10-bit
+</span><span class="cline"> DEVI.S v308                 Uncompressed packed 4:4:4
+</span><span class="cline"> DEVI.S v408                 Uncompressed packed QT 4:4:4:4
+</span><span class="cline"> DEVI.S v410                 Uncompressed 4:4:4 10-bit
+</span><span class="cline"> D.V.L. vb                   Beam Software VB
+</span><span class="cline"> D.VI.S vble                 VBLE Lossless Codec
+</span><span class="cline"> DEV.L. vbn                  Vizrt Binary Image
+</span><span class="cline"> D.V.L. vc1                  SMPTE VC-1 (decoders: vc1 vc1_qsv vc1_cuvid )
+</span><span class="cline"> D.V.L. vc1image             Windows Media Video 9 Image v2
+</span><span class="cline"> D.VIL. vcr1                 ATI VCR1
+</span><span class="cline"> D.VIL. vixl                 Miro VideoXL (decoders: xl )
+</span><span class="cline"> D.V.L. vmdvideo             Sierra VMD video
+</span><span class="cline"> D.V..S vmnc                 VMware Screen Codec / VMware Video
+</span><span class="cline"> D.V.L. vp3                  On2 VP3
+</span><span class="cline"> D.V.L. vp4                  On2 VP4
+</span><span class="cline"> D.V.L. vp5                  On2 VP5
+</span><span class="cline"> D.V.L. vp6                  On2 VP6
+</span><span class="cline"> D.V.L. vp6a                 On2 VP6 (Flash version, with alpha channel)
+</span><span class="cline"> D.V.L. vp6f                 On2 VP6 (Flash version)
+</span><span class="cline"> D.V.L. vp7                  On2 VP7
+</span><span class="cline"> DEV.L. vp8                  On2 VP8 (decoders: vp8 libvpx vp8_cuvid vp8_qsv ) (encoders: libvpx )
+</span><span class="cline"> DEV.L. vp9                  Google VP9 (decoders: vp9 libvpx-vp9 vp9_cuvid vp9_qsv ) (encoders: libvpx-vp9 vp9_qsv )
+</span><span class="cline"> ..V.L. vvc                  H.266 / VVC (Versatile Video Coding)
+</span><span class="cline"> D.V..S wcmv                 WinCAM Motion Video
+</span><span class="cline"> DEVILS webp                 WebP (encoders: libwebp_anim libwebp )
+</span><span class="cline"> DEV.L. wmv1                 Windows Media Video 7
+</span><span class="cline"> DEV.L. wmv2                 Windows Media Video 8
+</span><span class="cline"> D.V.L. wmv3                 Windows Media Video 9
+</span><span class="cline"> D.V.L. wmv3image            Windows Media Video 9 Image
+</span><span class="cline"> D.VIL. wnv1                 Winnov WNV1
+</span><span class="cline"> DEV..S wrapped_avframe      AVFrame to AVPacket passthrough
+</span><span class="cline"> D.V.L. ws_vqa               Westwood Studios VQA (Vector Quantized Animation) video (decoders: vqavideo )
+</span><span class="cline"> D.V.L. xan_wc3              Wing Commander III / Xan
+</span><span class="cline"> D.V.L. xan_wc4              Wing Commander IV / Xxan
+</span><span class="cline"> D.VI.. xbin                 eXtended BINary text
+</span><span class="cline"> DEVI.S xbm                  XBM (X BitMap) image
+</span><span class="cline"> DEVIL. xface                X-face image
+</span><span class="cline"> D.VI.S xpm                  XPM (X PixMap) image
+</span><span class="cline"> DEVI.S xwd                  XWD (X Window Dump) image
+</span><span class="cline"> DEVI.S y41p                 Uncompressed YUV 4:1:1 12-bit
+</span><span class="cline"> D.VI.S ylc                  YUY2 Lossless Codec
+</span><span class="cline"> D.V.L. yop                  Psygnosis YOP Video
+</span><span class="cline"> DEVI.S yuv4                 Uncompressed packed 4:2:0
+</span><span class="cline"> D.V..S zerocodec            ZeroCodec Lossless Video
+</span><span class="cline"> DEVI.S zlib                 LCL (LossLess Codec Library) ZLIB
+</span><span class="cline"> DEV..S zmbv                 Zip Motion Blocks Video
+</span><span class="cline"> ..AIL. 4gv                  4GV (Fourth Generation Vocoder)
+</span><span class="cline"> D.AIL. 8svx_exp             8SVX exponential
+</span><span class="cline"> D.AIL. 8svx_fib             8SVX fibonacci
+</span><span class="cline"> DEAIL. aac                  AAC (Advanced Audio Coding) (decoders: aac aac_fixed ) (encoders: aac aac_mf )
+</span><span class="cline"> D.AIL. aac_latm             AAC LATM (Advanced Audio Coding LATM syntax)
+</span><span class="cline"> DEAIL. ac3                  ATSC A/52A (AC-3) (decoders: ac3 ac3_fixed ) (encoders: ac3 ac3_fixed ac3_mf )
+</span><span class="cline"> D.AIL. acelp.kelvin         Sipro ACELP.KELVIN
+</span><span class="cline"> D.AIL. adpcm_4xm            ADPCM 4X Movie
+</span><span class="cline"> DEAIL. adpcm_adx            SEGA CRI ADX ADPCM
+</span><span class="cline"> D.AIL. adpcm_afc            ADPCM Nintendo Gamecube AFC
+</span><span class="cline"> D.AIL. adpcm_agm            ADPCM AmuseGraphics Movie AGM
+</span><span class="cline"> D.AIL. adpcm_aica           ADPCM Yamaha AICA
+</span><span class="cline"> DEAIL. adpcm_argo           ADPCM Argonaut Games
+</span><span class="cline"> D.AIL. adpcm_ct             ADPCM Creative Technology
+</span><span class="cline"> D.AIL. adpcm_dtk            ADPCM Nintendo Gamecube DTK
+</span><span class="cline"> D.AIL. adpcm_ea             ADPCM Electronic Arts
+</span><span class="cline"> D.AIL. adpcm_ea_maxis_xa    ADPCM Electronic Arts Maxis CDROM XA
+</span><span class="cline"> D.AIL. adpcm_ea_r1          ADPCM Electronic Arts R1
+</span><span class="cline"> D.AIL. adpcm_ea_r2          ADPCM Electronic Arts R2
+</span><span class="cline"> D.AIL. adpcm_ea_r3          ADPCM Electronic Arts R3
+</span><span class="cline"> D.AIL. adpcm_ea_xas         ADPCM Electronic Arts XAS
+</span><span class="cline"> DEAIL. adpcm_g722           G.722 ADPCM (decoders: g722 ) (encoders: g722 )
+</span><span class="cline"> DEAIL. adpcm_g726           G.726 ADPCM (decoders: g726 ) (encoders: g726 )
+</span><span class="cline"> DEAIL. adpcm_g726le         G.726 ADPCM little-endian (decoders: g726le ) (encoders: g726le )
+</span><span class="cline"> D.AIL. adpcm_ima_acorn      ADPCM IMA Acorn Replay
+</span><span class="cline"> DEAIL. adpcm_ima_alp        ADPCM IMA High Voltage Software ALP
+</span><span class="cline"> DEAIL. adpcm_ima_amv        ADPCM IMA AMV
+</span><span class="cline"> D.AIL. adpcm_ima_apc        ADPCM IMA CRYO APC
+</span><span class="cline"> DEAIL. adpcm_ima_apm        ADPCM IMA Ubisoft APM
+</span><span class="cline"> D.AIL. adpcm_ima_cunning    ADPCM IMA Cunning Developments
+</span><span class="cline"> D.AIL. adpcm_ima_dat4       ADPCM IMA Eurocom DAT4
+</span><span class="cline"> D.AIL. adpcm_ima_dk3        ADPCM IMA Duck DK3
+</span><span class="cline"> D.AIL. adpcm_ima_dk4        ADPCM IMA Duck DK4
+</span><span class="cline"> D.AIL. adpcm_ima_ea_eacs    ADPCM IMA Electronic Arts EACS
+</span><span class="cline"> D.AIL. adpcm_ima_ea_sead    ADPCM IMA Electronic Arts SEAD
+</span><span class="cline"> D.AIL. adpcm_ima_iss        ADPCM IMA Funcom ISS
+</span><span class="cline"> D.AIL. adpcm_ima_moflex     ADPCM IMA MobiClip MOFLEX
+</span><span class="cline"> D.AIL. adpcm_ima_mtf        ADPCM IMA Capcom's MT Framework
+</span><span class="cline"> D.AIL. adpcm_ima_oki        ADPCM IMA Dialogic OKI
+</span><span class="cline"> DEAIL. adpcm_ima_qt         ADPCM IMA QuickTime
+</span><span class="cline"> D.AIL. adpcm_ima_rad        ADPCM IMA Radical
+</span><span class="cline"> D.AIL. adpcm_ima_smjpeg     ADPCM IMA Loki SDL MJPEG
+</span><span class="cline"> DEAIL. adpcm_ima_ssi        ADPCM IMA Simon &amp; Schuster Interactive
+</span><span class="cline"> DEAIL. adpcm_ima_wav        ADPCM IMA WAV
+</span><span class="cline"> DEAIL. adpcm_ima_ws         ADPCM IMA Westwood
+</span><span class="cline"> DEAIL. adpcm_ms             ADPCM Microsoft
+</span><span class="cline"> D.AIL. adpcm_mtaf           ADPCM MTAF
+</span><span class="cline"> D.AIL. adpcm_psx            ADPCM Playstation
+</span><span class="cline"> D.AIL. adpcm_sbpro_2        ADPCM Sound Blaster Pro 2-bit
+</span><span class="cline"> D.AIL. adpcm_sbpro_3        ADPCM Sound Blaster Pro 2.6-bit
+</span><span class="cline"> D.AIL. adpcm_sbpro_4        ADPCM Sound Blaster Pro 4-bit
+</span><span class="cline"> DEAIL. adpcm_swf            ADPCM Shockwave Flash
+</span><span class="cline"> D.AIL. adpcm_thp            ADPCM Nintendo THP
+</span><span class="cline"> D.AIL. adpcm_thp_le         ADPCM Nintendo THP (Little-Endian)
+</span><span class="cline"> D.AIL. adpcm_vima           LucasArts VIMA audio
+</span><span class="cline"> D.AIL. adpcm_xa             ADPCM CDROM XA
+</span><span class="cline"> DEAIL. adpcm_yamaha         ADPCM Yamaha
+</span><span class="cline"> D.AIL. adpcm_zork           ADPCM Zork
+</span><span class="cline"> DEAI.S alac                 ALAC (Apple Lossless Audio Codec)
+</span><span class="cline"> DEAIL. amr_nb               AMR-NB (Adaptive Multi-Rate NarrowBand) (decoders: amrnb libopencore_amrnb ) (encoders: libopencore_amrnb )
+</span><span class="cline"> DEAIL. amr_wb               AMR-WB (Adaptive Multi-Rate WideBand) (decoders: amrwb libopencore_amrwb ) (encoders: libvo_amrwbenc )
+</span><span class="cline"> D.AI.S ape                  Monkey's Audio
+</span><span class="cline"> DEAIL. aptx                 aptX (Audio Processing Technology for Bluetooth)
+</span><span class="cline"> DEAIL. aptx_hd              aptX HD (Audio Processing Technology for Bluetooth)
+</span><span class="cline"> D.AIL. atrac1               ATRAC1 (Adaptive TRansform Acoustic Coding)
+</span><span class="cline"> D.AIL. atrac3               ATRAC3 (Adaptive TRansform Acoustic Coding 3)
+</span><span class="cline"> D.AI.S atrac3al             ATRAC3 AL (Adaptive TRansform Acoustic Coding 3 Advanced Lossless)
+</span><span class="cline"> D.AIL. atrac3p              ATRAC3+ (Adaptive TRansform Acoustic Coding 3+) (decoders: atrac3plus )
+</span><span class="cline"> D.AI.S atrac3pal            ATRAC3+ AL (Adaptive TRansform Acoustic Coding 3+ Advanced Lossless) (decoders: atrac3plusal )
+</span><span class="cline"> D.AIL. atrac9               ATRAC9 (Adaptive TRansform Acoustic Coding 9)
+</span><span class="cline"> D.AIL. avc                  On2 Audio for Video Codec (decoders: on2avc )
+</span><span class="cline"> D.AIL. binkaudio_dct        Bink Audio (DCT)
+</span><span class="cline"> D.AIL. binkaudio_rdft       Bink Audio (RDFT)
+</span><span class="cline"> D.AIL. bmv_audio            Discworld II BMV audio
+</span><span class="cline"> ..AIL. celt                 Constrained Energy Lapped Transform (CELT)
+</span><span class="cline"> ..AIL. codec2               codec2 (very low bitrate speech codec)
+</span><span class="cline"> DEAIL. comfortnoise         RFC 3389 Comfort Noise
+</span><span class="cline"> D.AIL. cook                 Cook / Cooker / Gecko (RealAudio G2)
+</span><span class="cline"> D.AIL. derf_dpcm            DPCM Xilam DERF
+</span><span class="cline"> DEA.L. dfpwm                DFPWM (Dynamic Filter Pulse Width Modulation)
+</span><span class="cline"> D.AIL. dolby_e              Dolby E
+</span><span class="cline"> D.AIL. dsd_lsbf             DSD (Direct Stream Digital), least significant bit first
+</span><span class="cline"> D.AIL. dsd_lsbf_planar      DSD (Direct Stream Digital), least significant bit first, planar
+</span><span class="cline"> D.AIL. dsd_msbf             DSD (Direct Stream Digital), most significant bit first
+</span><span class="cline"> D.AIL. dsd_msbf_planar      DSD (Direct Stream Digital), most significant bit first, planar
+</span><span class="cline"> D.AIL. dsicinaudio          Delphine Software International CIN audio
+</span><span class="cline"> D.AIL. dss_sp               Digital Speech Standard - Standard Play mode (DSS SP)
+</span><span class="cline"> D.AI.S dst                  DST (Direct Stream Transfer)
+</span><span class="cline"> DEAILS dts                  DCA (DTS Coherent Acoustics) (decoders: dca ) (encoders: dca )
+</span><span class="cline"> D.AIL. dvaudio              DV audio
+</span><span class="cline"> DEAIL. eac3                 ATSC A/52B (AC-3, E-AC-3)
+</span><span class="cline"> D.AIL. evrc                 EVRC (Enhanced Variable Rate Codec)
+</span><span class="cline"> D.AIL. fastaudio            MobiClip FastAudio
+</span><span class="cline"> DEAI.S flac                 FLAC (Free Lossless Audio Codec)
+</span><span class="cline"> DEAIL. g723_1               G.723.1
+</span><span class="cline"> D.AIL. g729                 G.729
+</span><span class="cline"> D.AIL. gremlin_dpcm         DPCM Gremlin
+</span><span class="cline"> DEAIL. gsm                  GSM (decoders: gsm libgsm ) (encoders: libgsm )
+</span><span class="cline"> DEAIL. gsm_ms               GSM Microsoft variant (decoders: gsm_ms libgsm_ms ) (encoders: libgsm_ms )
+</span><span class="cline"> D.AIL. hca                  CRI HCA
+</span><span class="cline"> D.AIL. hcom                 HCOM Audio
+</span><span class="cline"> D.AIL. iac                  IAC (Indeo Audio Coder)
+</span><span class="cline"> DEAIL. ilbc                 iLBC (Internet Low Bitrate Codec) (decoders: ilbc libilbc ) (encoders: libilbc )
+</span><span class="cline"> D.AIL. imc                  IMC (Intel Music Coder)
+</span><span class="cline"> D.AIL. interplay_dpcm       DPCM Interplay
+</span><span class="cline"> D.AIL. interplayacm         Interplay ACM
+</span><span class="cline"> D.AIL. mace3                MACE (Macintosh Audio Compression/Expansion) 3:1
+</span><span class="cline"> D.AIL. mace6                MACE (Macintosh Audio Compression/Expansion) 6:1
+</span><span class="cline"> D.AIL. metasound            Voxware MetaSound
+</span><span class="cline"> DEA..S mlp                  MLP (Meridian Lossless Packing)
+</span><span class="cline"> D.AIL. mp1                  MP1 (MPEG audio layer 1) (decoders: mp1 mp1float )
+</span><span class="cline"> DEAIL. mp2                  MP2 (MPEG audio layer 2) (decoders: mp2 mp2float ) (encoders: mp2 mp2fixed libtwolame )
+</span><span class="cline"> DEAIL. mp3                  MP3 (MPEG audio layer 3) (decoders: mp3float mp3 ) (encoders: libmp3lame libshine mp3_mf )
+</span><span class="cline"> D.AIL. mp3adu               ADU (Application Data Unit) MP3 (MPEG audio layer 3) (decoders: mp3adufloat mp3adu )
+</span><span class="cline"> D.AIL. mp3on4               MP3onMP4 (decoders: mp3on4float mp3on4 )
+</span><span class="cline"> D.AI.S mp4als               MPEG-4 Audio Lossless Coding (ALS) (decoders: als )
+</span><span class="cline"> ..A.L. mpegh_3d_audio       MPEG-H 3D Audio
+</span><span class="cline"> D.AIL. msnsiren             MSN Siren
+</span><span class="cline"> D.AIL. musepack7            Musepack SV7 (decoders: mpc7 )
+</span><span class="cline"> D.AIL. musepack8            Musepack SV8 (decoders: mpc8 )
+</span><span class="cline"> DEAIL. nellymoser           Nellymoser Asao
+</span><span class="cline"> DEAIL. opus                 Opus (Opus Interactive Audio Codec) (decoders: opus libopus ) (encoders: opus libopus )
+</span><span class="cline"> D.AIL. paf_audio            Amazing Studio Packed Animation File Audio
+</span><span class="cline"> DEAIL. pcm_alaw             PCM A-law / G.711 A-law
+</span><span class="cline"> DEAI.S pcm_bluray           PCM signed 16|20|24-bit big-endian for Blu-ray media
+</span><span class="cline"> DEAI.S pcm_dvd              PCM signed 20|24-bit big-endian
+</span><span class="cline"> D.AI.S pcm_f16le            PCM 16.8 floating point little-endian
+</span><span class="cline"> D.AI.S pcm_f24le            PCM 24.0 floating point little-endian
+</span><span class="cline"> DEAI.S pcm_f32be            PCM 32-bit floating point big-endian
+</span><span class="cline"> DEAI.S pcm_f32le            PCM 32-bit floating point little-endian
+</span><span class="cline"> DEAI.S pcm_f64be            PCM 64-bit floating point big-endian
+</span><span class="cline"> DEAI.S pcm_f64le            PCM 64-bit floating point little-endian
+</span><span class="cline"> D.AI.S pcm_lxf              PCM signed 20-bit little-endian planar
+</span><span class="cline"> DEAIL. pcm_mulaw            PCM mu-law / G.711 mu-law
+</span><span class="cline"> DEAI.S pcm_s16be            PCM signed 16-bit big-endian
+</span><span class="cline"> DEAI.S pcm_s16be_planar     PCM signed 16-bit big-endian planar
+</span><span class="cline"> DEAI.S pcm_s16le            PCM signed 16-bit little-endian
+</span><span class="cline"> DEAI.S pcm_s16le_planar     PCM signed 16-bit little-endian planar
+</span><span class="cline"> DEAI.S pcm_s24be            PCM signed 24-bit big-endian
+</span><span class="cline"> DEAI.S pcm_s24daud          PCM D-Cinema audio signed 24-bit
+</span><span class="cline"> DEAI.S pcm_s24le            PCM signed 24-bit little-endian
+</span><span class="cline"> DEAI.S pcm_s24le_planar     PCM signed 24-bit little-endian planar
+</span><span class="cline"> DEAI.S pcm_s32be            PCM signed 32-bit big-endian
+</span><span class="cline"> DEAI.S pcm_s32le            PCM signed 32-bit little-endian
+</span><span class="cline"> DEAI.S pcm_s32le_planar     PCM signed 32-bit little-endian planar
+</span><span class="cline"> DEAI.S pcm_s64be            PCM signed 64-bit big-endian
+</span><span class="cline"> DEAI.S pcm_s64le            PCM signed 64-bit little-endian
+</span><span class="cline"> DEAI.S pcm_s8               PCM signed 8-bit
+</span><span class="cline"> DEAI.S pcm_s8_planar        PCM signed 8-bit planar
+</span><span class="cline"> D.AI.S pcm_sga              PCM SGA
+</span><span class="cline"> DEAI.S pcm_u16be            PCM unsigned 16-bit big-endian
+</span><span class="cline"> DEAI.S pcm_u16le            PCM unsigned 16-bit little-endian
+</span><span class="cline"> DEAI.S pcm_u24be            PCM unsigned 24-bit big-endian
+</span><span class="cline"> DEAI.S pcm_u24le            PCM unsigned 24-bit little-endian
+</span><span class="cline"> DEAI.S pcm_u32be            PCM unsigned 32-bit big-endian
+</span><span class="cline"> DEAI.S pcm_u32le            PCM unsigned 32-bit little-endian
+</span><span class="cline"> DEAI.S pcm_u8               PCM unsigned 8-bit
+</span><span class="cline"> DEAIL. pcm_vidc             PCM Archimedes VIDC
+</span><span class="cline"> D.AIL. qcelp                QCELP / PureVoice
+</span><span class="cline"> D.AIL. qdm2                 QDesign Music Codec 2
+</span><span class="cline"> D.AIL. qdmc                 QDesign Music
+</span><span class="cline"> DEAIL. ra_144               RealAudio 1.0 (14.4K) (decoders: real_144 ) (encoders: real_144 )
+</span><span class="cline"> D.AIL. ra_288               RealAudio 2.0 (28.8K) (decoders: real_288 )
+</span><span class="cline"> D.AI.S ralf                 RealAudio Lossless
+</span><span class="cline"> DEAIL. roq_dpcm             DPCM id RoQ
+</span><span class="cline"> DEAI.S s302m                SMPTE 302M
+</span><span class="cline"> DEAIL. sbc                  SBC (low-complexity subband codec)
+</span><span class="cline"> D.AIL. sdx2_dpcm            DPCM Squareroot-Delta-Exact
+</span><span class="cline"> D.AI.S shorten              Shorten
+</span><span class="cline"> D.AIL. sipr                 RealAudio SIPR / ACELP.NET
+</span><span class="cline"> D.AIL. siren                Siren
+</span><span class="cline"> D.AIL. smackaudio           Smacker audio (decoders: smackaud )
+</span><span class="cline"> ..AIL. smv                  SMV (Selectable Mode Vocoder)
+</span><span class="cline"> D.AIL. sol_dpcm             DPCM Sol
+</span><span class="cline"> DEAI.. sonic                Sonic
+</span><span class="cline"> .EAI.. sonicls              Sonic lossless
+</span><span class="cline"> DEAIL. speex                Speex (decoders: speex libspeex ) (encoders: libspeex )
+</span><span class="cline"> D.A..S tak                  TAK (Tom's lossless Audio Kompressor)
+</span><span class="cline"> DEA..S truehd               TrueHD
+</span><span class="cline"> D.AIL. truespeech           DSP Group TrueSpeech
+</span><span class="cline"> DEAI.S tta                  TTA (True Audio)
+</span><span class="cline"> D.AIL. twinvq               VQF TwinVQ
+</span><span class="cline"> D.AIL. vmdaudio             Sierra VMD audio
+</span><span class="cline"> DEAIL. vorbis               Vorbis (decoders: vorbis libvorbis ) (encoders: vorbis libvorbis )
+</span><span class="cline"> D.AI.. wavesynth            Wave synthesis pseudo-codec
+</span><span class="cline"> DEAILS wavpack              WavPack
+</span><span class="cline"> D.AIL. westwood_snd1        Westwood Audio (SND1) (decoders: ws_snd1 )
+</span><span class="cline"> D.AI.S wmalossless          Windows Media Audio Lossless
+</span><span class="cline"> D.AIL. wmapro               Windows Media Audio 9 Professional
+</span><span class="cline"> DEAIL. wmav1                Windows Media Audio 1
+</span><span class="cline"> DEAIL. wmav2                Windows Media Audio 2
+</span><span class="cline"> D.AIL. wmavoice             Windows Media Audio Voice
+</span><span class="cline"> D.AIL. xan_dpcm             DPCM Xan
+</span><span class="cline"> D.AIL. xma1                 Xbox Media Audio 1
+</span><span class="cline"> D.AIL. xma2                 Xbox Media Audio 2
+</span><span class="cline"> ..D... bin_data             binary data
+</span><span class="cline"> ..D... dvd_nav_packet       DVD Nav packet
+</span><span class="cline"> ..D... epg                  Electronic Program Guide
+</span><span class="cline"> ..D... klv                  SMPTE 336M Key-Length-Value (KLV) metadata
+</span><span class="cline"> ..D... mpegts               raw MPEG-TS stream
+</span><span class="cline"> ..D... otf                  OpenType font
+</span><span class="cline"> ..D... scte_35              SCTE 35 Message Queue
+</span><span class="cline"> ..D... timed_id3            timed ID3 metadata
+</span><span class="cline"> ..D... ttf                  TrueType font
+</span><span class="cline"> ..S... arib_caption         ARIB STD-B24 caption
+</span><span class="cline"> DES... ass                  ASS (Advanced SSA) subtitle (decoders: ssa ass ) (encoders: ssa ass )
+</span><span class="cline"> DES... dvb_subtitle         DVB subtitles (decoders: dvbsub ) (encoders: dvbsub )
+</span><span class="cline"> D.S... dvb_teletext         DVB teletext (decoders: libzvbi_teletextdec )
+</span><span class="cline"> DES... dvd_subtitle         DVD subtitles (decoders: dvdsub ) (encoders: dvdsub )
+</span><span class="cline"> D.S... eia_608              EIA-608 closed captions (decoders: cc_dec )
+</span><span class="cline"> D.S... hdmv_pgs_subtitle    HDMV Presentation Graphic Stream subtitles (decoders: pgssub )
+</span><span class="cline"> ..S... hdmv_text_subtitle   HDMV Text subtitle
+</span><span class="cline"> D.S... jacosub              JACOsub subtitle
+</span><span class="cline"> D.S... microdvd             MicroDVD subtitle
+</span><span class="cline"> DES... mov_text             MOV text
+</span><span class="cline"> D.S... mpl2                 MPL2 subtitle
+</span><span class="cline"> D.S... pjs                  PJS (Phoenix Japanimation Society) subtitle
+</span><span class="cline"> D.S... realtext             RealText subtitle
+</span><span class="cline"> D.S... sami                 SAMI subtitle
+</span><span class="cline"> ..S... srt                  SubRip subtitle with embedded timing
+</span><span class="cline"> ..S... ssa                  SSA (SubStation Alpha) subtitle
+</span><span class="cline"> D.S... stl                  Spruce subtitle format
+</span><span class="cline"> DES... subrip               SubRip subtitle (decoders: srt subrip ) (encoders: srt subrip )
+</span><span class="cline"> D.S... subviewer            SubViewer subtitle
+</span><span class="cline"> D.S... subviewer1           SubViewer v1 subtitle
+</span><span class="cline"> DES... text                 raw UTF-8 text
+</span><span class="cline"> .ES... ttml                 Timed Text Markup Language
+</span><span class="cline"> D.S... vplayer              VPlayer subtitle
+</span><span class="cline"> DES... webvtt               WebVTT subtitle
+</span><span class="cline"> DES... xsub                 XSUB</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+</article><nav class="detail-nav" aria-label="文章导航"><a class="nav-prev" href="posts//"><span class="nav-dir">← 上一篇</span><span class="nav-title">竹鼠寓言</span></a><a class="nav-next" href="posts//"><span class="nav-dir">下一篇 →</span><span class="nav-title">万恶孝为首</span></a></nav><div class="detail-foot"><a href="index.html">← 返回列表</a><div class="share-platforms" role="group" aria-label="分享到"><a class="share-platform share-weibo" href="https://service.weibo.com/share/share.php?url=http%3A%2F%2Flocalhost%2Fposts%2F2022-10-10-ffmpeg%25E4%25BD%25BF%25E7%2594%25A8%25E7%25AC%2594%25E8%25AE%25B0%2F&amp;title=FFMPEG%E4%BD%BF%E7%94%A8%E7%AC%94%E8%AE%B0" target="_blank" rel="noopener">微博</a><a class="share-platform share-qq" href="https://connect.qq.com/widget/shareqq/index.html?url=http%3A%2F%2Flocalhost%2Fposts%2F2022-10-10-ffmpeg%25E4%25BD%25BF%25E7%2594%25A8%25E7%25AC%2594%25E8%25AE%25B0%2F&amp;title=FFMPEG%E4%BD%BF%E7%94%A8%E7%AC%94%E8%AE%B0&amp;summary=FFMPEG%E4%BD%BF%E7%94%A8%E7%AC%94%E8%AE%B0" target="_blank" rel="noopener">QQ</a><a class="share-platform share-telegram" href="https://t.me/share/url?url=http%3A%2F%2Flocalhost%2Fposts%2F2022-10-10-ffmpeg%25E4%25BD%25BF%25E7%2594%25A8%25E7%25AC%2594%25E8%25AE%25B0%2F&amp;text=FFMPEG%E4%BD%BF%E7%94%A8%E7%AC%94%E8%AE%B0" target="_blank" rel="noopener">Telegram</a><a class="share-platform share-x" href="https://twitter.com/intent/tweet?url=http%3A%2F%2Flocalhost%2Fposts%2F2022-10-10-ffmpeg%25E4%25BD%25BF%25E7%2594%25A8%25E7%25AC%2594%25E8%25AE%25B0%2F&amp;text=FFMPEG%E4%BD%BF%E7%94%A8%E7%AC%94%E8%AE%B0" target="_blank" rel="noopener">X</a><a class="share-platform share-email" href="mailto:?subject=FFMPEG%E4%BD%BF%E7%94%A8%E7%AC%94%E8%AE%B0&amp;body=http%3A%2F%2Flocalhost%2Fposts%2F2022-10-10-ffmpeg%25E4%25BD%25BF%25E7%2594%25A8%25E7%25AC%2594%25E8%25AE%25B0%2F" target="" rel="noopener">邮件</a></div><span class="detail-foot-actions"><button type="button" class="link-copy">分享</button><a href="http://localhost/posts/2022-10-10-ffmpeg%E4%BD%BF%E7%94%A8%E7%AC%94%E8%AE%B0/" class="link-copy">复制链接</a><button type="button" class="link-copy">复制原文</button><a href="https://github.com/idealisan/real-life-notes/blob/main/content/notes/2022-10-10-ffmpeg使用笔记.md" target="_blank" rel="noopener">源文件</a></span></div><section class="post-comments" aria-label="评论"><h2 class="comments-title">评论</h2><div class="comments-status">评论加载失败：blocked</div><div class="comments-controls"><div class="comments-sort" role="group" aria-label="评论排序"><button type="button" class="sort-btn active" data-sort="desc">最新</button><button type="button" class="sort-btn" data-sort="asc">最早</button></div></div><div class="comment-issue-body"></div><div class="comments-list"></div><button type="button" class="comments-more" style="display: none;">加载更多评论</button></section></main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span id="footerText">Powered by Real Life Notes</span>
+      <span class="footer-sep">·</span>
+      <a href="content/rss.xml" rel="alternate">订阅 RSS</a>
+      <span class="footer-sep">·</span>
+      <a href="index.html?view=archive">归档</a>
+      <span class="footer-sep">·</span>
+      <a href="index.html?view=tags">标签</a>
+      <span class="footer-sep">·</span>
+      <a href="#" id="randomPost">随机一篇</a>
+      <span class="footer-sep">·</span>
+      <a href="admin/" rel="nofollow">管理</a>
+    </div>
+  </footer>
+
+  <noscript>首屏文章可直接浏览；搜索、筛选等交互需要启用 JavaScript。</noscript>
+
+  <button id="backTop" class="back-top" type="button" aria-label="回到顶部" hidden=""><span class="up-arrow">↑</span></button>
+
+  <nav class="tab-bar" aria-label="底部导航">
+    <a class="tab-bar-item is-active" data-tab="home" href="index.html">
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M9 22V12h6v10"></path></svg></span><span>首页</span>
+    </a>
+    <a class="tab-bar-item" data-tab="archive" href="index.html?view=archive">
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4"></rect><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"></path><path d="M10 12h4"></path></svg></span><span>归档</span>
+    </a>
+    <a class="tab-bar-item" data-tab="tags" href="index.html?view=tags">
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0l-7.2-7.2A2 2 0 0 1 3 12V5a2 2 0 0 1 2-2h7a2 2 0 0 1 1.4.6l7.2 7.2a2 2 0 0 1 0 2.6z"></path><circle cx="8.5" cy="8.5" r="1.5"></circle></svg></span><span>标签</span>
+    </a>
+    <a class="tab-bar-item" data-tab="admin" href="admin/" rel="nofollow">
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>管理</span>
+    </a>
+  </nav>
+
+  <script src="assets/vendor/marked.min.js"></script>
+  <script src="assets/vendor/purify.min.js"></script>
+  <script src="assets/vendor/katex/katex.min.js"></script>
+  <script src="assets/vendor/hljs/highlight.min.js"></script>
+  <script src="assets/v1795846305/crypto.js"></script>
+  <script src="assets/v1795846305/md.js"></script>
+  <script src="assets/v1795846305/site.js"></script>
+
+
+</body></html>

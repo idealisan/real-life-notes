@@ -1,0 +1,36 @@
+name: 全量静态化
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  prerender:
+    # 防止生成的提交再次触发自身
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: 安装渲染依赖
+        run: npm install --no-save jsdom
+      - name: 版本 bump 并全量渲染
+        run: |
+          node tools/version-bump.js
+          node tools/prerender.js
+      - name: 提交生成结果
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html post.html 404.html admin/index.html admin/login.html \
+                  content/rss.xml content/sitemap.xml content/robots.txt \
+                  page posts archive tags cat
+          git add -A -- assets/v
+          if git diff --cached --quiet; then echo "没有生成变更"; exit 0; fi
+          git commit -m "自动全量静态化页面 [skip ci]"
+          git push

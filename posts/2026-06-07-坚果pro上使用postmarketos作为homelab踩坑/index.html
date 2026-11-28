@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f2f2f7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Real Life Notes">
+  <meta name="robots" content="index, follow">
+  <link rel="alternate" type="application/rss+xml" title="Real Life Notes" href="content/rss.xml">
+  <meta name="description" content="docker的containerd服务的systemd文件路径错误，去掉路径中的**local/**才是正确的路径。修改完 sudo nano /usr/lib/systemd/system/containerd.service sudo systemctl daemon-reload sudo s">
+  <meta name="referrer" content="no-referrer">
+  <meta property="og:site_name" content="Real Life Notes">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="坚果Pro上使用PostmarketOS作为homelab踩坑 · Real Life Notes">
+  <meta property="og:description" content="docker的containerd服务的systemd文件路径错误，去掉路径中的**local/**才是正确的路径。修改完 sudo nano /usr/lib/systemd/system/containerd.service sudo systemctl daemon-reload sudo s">
+  <meta property="og:url" content="http://localhost/posts/2026-06-07-%E5%9D%9A%E6%9E%9Cpro%E4%B8%8A%E4%BD%BF%E7%94%A8postmarketos%E4%BD%9C%E4%B8%BAhomelab%E8%B8%A9%E5%9D%91/">
+  <meta property="og:image" content="">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="坚果Pro上使用PostmarketOS作为homelab踩坑 · Real Life Notes">
+  <meta name="twitter:description" content="">
+  <meta name="twitter:image" content="">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.github.com; font-src 'self'; base-uri 'self'; form-action 'self'">
+  <title>坚果Pro上使用PostmarketOS作为homelab踩坑 · Real Life Notes</title>
+  <link rel="icon" href="assets/icon.svg?v=2">
+  <link rel="preconnect" href="https://api.github.com" crossorigin="">
+  <link rel="stylesheet" href="assets/v1795846305/base.css">
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="assets/vendor/hljs/github.min.css" data-hljs="light" media="(prefers-color-scheme: light)">
+  <link rel="stylesheet" href="assets/vendor/hljs/github-dark.min.css" data-hljs="dark" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="assets/v1795846305/site.css">
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="content/rss.xml">
+  <script src="assets/v1795846305/theme.js"></script>
+<link rel="canonical" href="http://localhost/posts/2026-06-07-%E5%9D%9A%E6%9E%9Cpro%E4%B8%8A%E4%BD%BF%E7%94%A8postmarketos%E4%BD%9C%E4%B8%BAhomelab%E8%B8%A9%E5%9D%91/"><script type="application/ld+json" id="jsonld">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost/posts/2026-06-07-%E5%9D%9A%E6%9E%9Cpro%E4%B8%8A%E4%BD%BF%E7%94%A8postmarketos%E4%BD%9C%E4%B8%BAhomelab%E8%B8%A9%E5%9D%91/"},"headline":"坚果Pro上使用PostmarketOS作为homelab踩坑","datePublished":"2026-06-07T05:15:59+08:00","dateModified":"2026-06-07T05:15:59+08:00","description":"docker的containerd服务的systemd文件路径错误，去掉路径中的**local/**才是正确的路径。修改完 sudo nano /usr/lib/systemd/system/containerd.service sudo systemctl daemon-reload sudo systemctl restart containerd [Unit] Description=con","author":{"@type":"Person","name":"Real Life Notes"},"publisher":{"@type":"Organization","name":"Real Life Notes"}}</script><script type="application/ld+json" id="jsonld-breadcrumb">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"http://localhost/posts/2026-06-07-%E5%9D%9A%E6%9E%9Cpro%E4%B8%8A%E4%BD%BF%E7%94%A8postmarketos%E4%BD%9C%E4%B8%BAhomelab%E8%B8%A9%E5%9D%91/index.html"},{"@type":"ListItem","position":2,"name":"笔记","item":"http://localhost/posts/2026-06-07-%E5%9D%9A%E6%9E%9Cpro%E4%B8%8A%E4%BD%BF%E7%94%A8postmarketos%E4%BD%9C%E4%B8%BAhomelab%E8%B8%A9%E5%9D%91/cat/notes/"},{"@type":"ListItem","position":3,"name":"坚果Pro上使用PostmarketOS作为homelab踩坑"}]}</script></head>
+<body data-prerendered="1">
+  <div id="readingProgress" class="reading-progress" aria-hidden="true" style="width: 0%;"></div>
+  <a class="skip-link" href="#view">跳到正文</a>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="index.html" aria-label="首页">
+        <img src="assets/icon.svg?v=2" alt="" class="brand-icon" aria-hidden="true">
+        <span id="siteTitle">Real Life Notes</span>
+      </a>
+      <nav class="cat-nav" id="catNav" aria-label="分类导航"><a class="active" href="index.html">全部</a><a class="" href="cat/notes/">笔记</a><a class="" href="cat/life/">生活</a><a class="" href="cat/work/">工作</a></nav>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="切换主题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"></path></svg></button>
+    </div>
+  </header>
+
+  <main class="container" id="view" tabindex="-1"><nav class="breadcrumb" aria-label="面包屑导航"><a href="index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="cat/notes/">笔记</a><span class="crumb-sep" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">坚果Pro上使用PostmarketOS作为homelab踩坑</span></nav><div class="detail-head"><h1 class="detail-title">坚果Pro上使用PostmarketOS作为homelab踩坑</h1><div class="detail-meta"><a class="cat-badge" href="cat/notes/">笔记</a><time datetime="2026-06-07T05:15:59+08:00">2026年6月7日</time><span>· 更新于 2026年6月7日 05:15</span><span>· 126 字 · 约 1 分钟</span><button type="button" class="read-ctl-btn" aria-label="调整字号" aria-expanded="false" title="调整字号"><span class="read-ctl-icon">Aa</span></button></div></div><div class="read-slider-row" hidden=""><button type="button" class="read-reset" aria-label="恢复默认字号" title="恢复默认字号">↺</button><input type="range" class="read-slider" min="0" max="250" step="1" value="50" aria-label="阅读字号"><span class="read-label">1.00×</span></div><article class="detail-body" style="font-size: 1em; line-height: 1.65;"><details class="toc"><summary>目录</summary><ol><li class="toc-h2"><a href="#docker的containerd服务的systemd文件路径错误，去掉路径中的local才是正确的路径。修改完">docker的containerd服务的systemd文件路径错误，去掉路径中的**local/**才是正确的路径。修改完</a></li><li class="toc-h2"><a href="#screen和tmux不能用">screen和tmux不能用</a></li></ol></details><h2 id="docker的containerd服务的systemd文件路径错误，去掉路径中的local才是正确的路径。修改完">docker的containerd服务的systemd文件路径错误，去掉路径中的**local/**才是正确的路径。修改完</h2>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">sudo nano /usr/lib/systemd/system/containerd.service
+</span><span class="cline">sudo systemctl daemon-reload
+</span><span class="cline">sudo systemctl restart containerd</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">[Unit]
+</span><span class="cline">Description=containerd container runtime
+</span><span class="cline">Documentation=https://containerd.io
+</span><span class="cline">After=network.target dbus.service
+</span><span class="cline">
+</span><span class="cline">[Service]
+</span><span class="cline">ExecStartPre=-/sbin/modprobe overlay
+</span><span class="cline">ExecStart=/usr/local/bin/containerd
+</span><span class="cline">
+</span><span class="cline">Type=notify
+</span><span class="cline">Delegate=yes
+</span><span class="cline">KillMode=process
+</span><span class="cline">Restart=always
+</span><span class="cline">RestartSec=5</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<h2 id="screen和tmux不能用">screen和tmux不能用</h2>
+<p>需要修改systemd的logind.conf，明确指定<strong>KillUserProcesses=no</strong>才行</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">u2pro:~$ cat /etc/systemd/logind.conf 
+</span><span class="cline"># This file is provided by postmarketos-base. See logind.conf(5) for details.
+</span><span class="cline">
+</span><span class="cline">[Login]
+</span><span class="cline">#NAutoVTs=6
+</span><span class="cline">#ReserveVT=6
+</span><span class="cline">KillUserProcesses=no
+</span><span class="cline">#KillOnlyUsers=
+</span><span class="cline">#KillExcludeUsers=root
+</span><span class="cline">#InhibitDelayMaxSec=5
+</span><span class="cline">#UserStopDelaySec=10
+</span><span class="cline">HandlePowerKey=ignore
+</span><span class="cline">#HandlePowerKeyLongPress=ignore
+</span><span class="cline">#HandleRebootKey=reboot
+</span><span class="cline">#HandleRebootKeyLongPress=poweroff
+</span><span class="cline">#HandleSuspendKey=suspend
+</span><span class="cline">#HandleSuspendKeyLongPress=hibernate
+</span><span class="cline">#HandleHibernateKey=hibernate
+</span><span class="cline">#HandleHibernateKeyLongPress=ignore
+</span><span class="cline">#HandleLidSwitch=suspend
+</span><span class="cline">#HandleLidSwitchExternalPower=suspend
+</span><span class="cline">#HandleLidSwitchDocked=ignore
+</span><span class="cline">#PowerKeyIgnoreInhibited=no
+</span><span class="cline">#SuspendKeyIgnoreInhibited=no
+</span><span class="cline">#HibernateKeyIgnoreInhibited=no
+</span><span class="cline">#LidSwitchIgnoreInhibited=yes
+</span><span class="cline">#RebootKeyIgnoreInhibited=no
+</span><span class="cline">#HoldoffTimeoutSec=30s
+</span><span class="cline">#IdleAction=ignore
+</span><span class="cline">#IdleActionSec=30min
+</span><span class="cline">#RuntimeDirectorySize=10%
+</span><span class="cline">#RuntimeDirectoryInodesMax=
+</span><span class="cline">#RemoveIPC=yes
+</span><span class="cline">#InhibitorsMax=8192
+</span><span class="cline">#SessionsMax=8192
+</span><span class="cline">#StopIdleSessionSec=infinity
+</span><span class="cline">u2pro:~$ </span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+</article><nav class="detail-nav" aria-label="文章导航"><a class="nav-prev" href="posts//"><span class="nav-dir">← 上一篇</span><span class="nav-title">iPhone电池饿死的几个解决方法</span></a><a class="nav-next" href="posts//"><span class="nav-dir">下一篇 →</span><span class="nav-title">在 ARM64 Linux 上编译 Telegram Desktop 6.8.3 Beta（Qt 版本）记录</span></a></nav><div class="detail-foot"><a href="index.html">← 返回列表</a><div class="share-platforms" role="group" aria-label="分享到"><a class="share-platform share-weibo" href="https://service.weibo.com/share/share.php?url=http%3A%2F%2Flocalhost%2Fposts%2F2026-06-07-%25E5%259D%259A%25E6%259E%259Cpro%25E4%25B8%258A%25E4%25BD%25BF%25E7%2594%25A8postmarketos%25E4%25BD%259C%25E4%25B8%25BAhomelab%25E8%25B8%25A9%25E5%259D%2591%2F&amp;title=%E5%9D%9A%E6%9E%9CPro%E4%B8%8A%E4%BD%BF%E7%94%A8PostmarketOS%E4%BD%9C%E4%B8%BAhomelab%E8%B8%A9%E5%9D%91" target="_blank" rel="noopener">微博</a><a class="share-platform share-qq" href="https://connect.qq.com/widget/shareqq/index.html?url=http%3A%2F%2Flocalhost%2Fposts%2F2026-06-07-%25E5%259D%259A%25E6%259E%259Cpro%25E4%25B8%258A%25E4%25BD%25BF%25E7%2594%25A8postmarketos%25E4%25BD%259C%25E4%25B8%25BAhomelab%25E8%25B8%25A9%25E5%259D%2591%2F&amp;title=%E5%9D%9A%E6%9E%9CPro%E4%B8%8A%E4%BD%BF%E7%94%A8PostmarketOS%E4%BD%9C%E4%B8%BAhomelab%E8%B8%A9%E5%9D%91&amp;summary=%E5%9D%9A%E6%9E%9CPro%E4%B8%8A%E4%BD%BF%E7%94%A8PostmarketOS%E4%BD%9C%E4%B8%BAhomelab%E8%B8%A9%E5%9D%91" target="_blank" rel="noopener">QQ</a><a class="share-platform share-telegram" href="https://t.me/share/url?url=http%3A%2F%2Flocalhost%2Fposts%2F2026-06-07-%25E5%259D%259A%25E6%259E%259Cpro%25E4%25B8%258A%25E4%25BD%25BF%25E7%2594%25A8postmarketos%25E4%25BD%259C%25E4%25B8%25BAhomelab%25E8%25B8%25A9%25E5%259D%2591%2F&amp;text=%E5%9D%9A%E6%9E%9CPro%E4%B8%8A%E4%BD%BF%E7%94%A8PostmarketOS%E4%BD%9C%E4%B8%BAhomelab%E8%B8%A9%E5%9D%91" target="_blank" rel="noopener">Telegram</a><a class="share-platform share-x" href="https://twitter.com/intent/tweet?url=http%3A%2F%2Flocalhost%2Fposts%2F2026-06-07-%25E5%259D%259A%25E6%259E%259Cpro%25E4%25B8%258A%25E4%25BD%25BF%25E7%2594%25A8postmarketos%25E4%25BD%259C%25E4%25B8%25BAhomelab%25E8%25B8%25A9%25E5%259D%2591%2F&amp;text=%E5%9D%9A%E6%9E%9CPro%E4%B8%8A%E4%BD%BF%E7%94%A8PostmarketOS%E4%BD%9C%E4%B8%BAhomelab%E8%B8%A9%E5%9D%91" target="_blank" rel="noopener">X</a><a class="share-platform share-email" href="mailto:?subject=%E5%9D%9A%E6%9E%9CPro%E4%B8%8A%E4%BD%BF%E7%94%A8PostmarketOS%E4%BD%9C%E4%B8%BAhomelab%E8%B8%A9%E5%9D%91&amp;body=http%3A%2F%2Flocalhost%2Fposts%2F2026-06-07-%25E5%259D%259A%25E6%259E%259Cpro%25E4%25B8%258A%25E4%25BD%25BF%25E7%2594%25A8postmarketos%25E4%25BD%259C%25E4%25B8%25BAhomelab%25E8%25B8%25A9%25E5%259D%2591%2F" target="" rel="noopener">邮件</a></div><span class="detail-foot-actions"><button type="button" class="link-copy">分享</button><a href="http://localhost/posts/2026-06-07-%E5%9D%9A%E6%9E%9Cpro%E4%B8%8A%E4%BD%BF%E7%94%A8postmarketos%E4%BD%9C%E4%B8%BAhomelab%E8%B8%A9%E5%9D%91/" class="link-copy">复制链接</a><button type="button" class="link-copy">复制原文</button><a href="https://github.com/idealisan/real-life-notes/blob/main/content/notes/2026-06-07-坚果pro上使用postmarketos作为homelab踩坑.md" target="_blank" rel="noopener">源文件</a></span></div><section class="post-comments" aria-label="评论"><h2 class="comments-title">评论</h2><div class="comments-status">评论加载失败：blocked</div><div class="comments-controls"><div class="comments-sort" role="group" aria-label="评论排序"><button type="button" class="sort-btn active" data-sort="desc">最新</button><button type="button" class="sort-btn" data-sort="asc">最早</button></div></div><div class="comment-issue-body"></div><div class="comments-list"></div><button type="button" class="comments-more" style="display: none;">加载更多评论</button></section></main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span id="footerText">Powered by Real Life Notes</span>
+      <span class="footer-sep">·</span>
+      <a href="content/rss.xml" rel="alternate">订阅 RSS</a>
+      <span class="footer-sep">·</span>
+      <a href="index.html?view=archive">归档</a>
+      <span class="footer-sep">·</span>
+      <a href="index.html?view=tags">标签</a>
+      <span class="footer-sep">·</span>
+      <a href="#" id="randomPost">随机一篇</a>
+      <span class="footer-sep">·</span>
+      <a href="admin/" rel="nofollow">管理</a>
+    </div>
+  </footer>
+
+  <noscript>首屏文章可直接浏览；搜索、筛选等交互需要启用 JavaScript。</noscript>
+
+  <button id="backTop" class="back-top" type="button" aria-label="回到顶部" hidden=""><span class="up-arrow">↑</span></button>
+
+  <nav class="tab-bar" aria-label="底部导航">
+    <a class="tab-bar-item is-active" data-tab="home" href="index.html">
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M9 22V12h6v10"></path></svg></span><span>首页</span>
+    </a>
+    <a class="tab-bar-item" data-tab="archive" href="index.html?view=archive">
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4"></rect><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"></path><path d="M10 12h4"></path></svg></span><span>归档</span>
+    </a>
+    <a class="tab-bar-item" data-tab="tags" href="index.html?view=tags">
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0l-7.2-7.2A2 2 0 0 1 3 12V5a2 2 0 0 1 2-2h7a2 2 0 0 1 1.4.6l7.2 7.2a2 2 0 0 1 0 2.6z"></path><circle cx="8.5" cy="8.5" r="1.5"></circle></svg></span><span>标签</span>
+    </a>
+    <a class="tab-bar-item" data-tab="admin" href="admin/" rel="nofollow">
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>管理</span>
+    </a>
+  </nav>
+
+  <script src="assets/vendor/marked.min.js"></script>
+  <script src="assets/vendor/purify.min.js"></script>
+  <script src="assets/vendor/katex/katex.min.js"></script>
+  <script src="assets/vendor/hljs/highlight.min.js"></script>
+  <script src="assets/v1795846305/crypto.js"></script>
+  <script src="assets/v1795846305/md.js"></script>
+  <script src="assets/v1795846305/site.js"></script>
+
+
+</body></html>

@@ -229,6 +229,13 @@
     return base ? base + '/' + path : '../' + path;
   }
 
+  /* 静态化后的文章地址：与前台 postUrl() 保持一致 */
+  function postUrlForPath(path) {
+    var e = (state.index.posts || []).filter(function (p) { return p.path === path; })[0];
+    var slug = e ? (e.slug || String(path).split('/').pop().replace(/\.md$/, '')) : String(path).split('/').pop().replace(/\.md$/, '');
+    return 'posts/' + encodeURIComponent(slug) + '/';
+  }
+
   /* 当前仓库标记：state.cfg.github 始终等于所连接仓库（fetchRepoConfig 强制同步）。
      检测站点链接实际指向的仓库与当前仓库是否一致。
      站点地址已配置时：能解析出 github.io owner/repo 就比对；自定义域名无法判定则信任用户配置。
@@ -286,7 +293,7 @@
       .slice().sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); })
       .slice(0, 20);
     var items = published.map(function (p) {
-      var link = absUrl('post.html?p=' + encodeURIComponent(p.path));
+      var link = absUrl(postUrlForPath(p.path));
       var pub = (function () { var d = new Date(p.date); return isNaN(d.getTime()) ? '' : d.toUTCString(); })();
       var cats = [];
       var catKey = p.category || '';
@@ -320,15 +327,19 @@
     var urls = published.map(function (p) {
       var lastmod = (p.updated || p.date || '').slice(0, 10);
       return '  <url>\n' +
-        '    <loc>' + escXml(absUrl('post.html?p=' + encodeURIComponent(p.path))) + '</loc>\n' +
+        '    <loc>' + escXml(absUrl(postUrlForPath(p.path))) + '</loc>\n' +
         (lastmod ? '    <lastmod>' + escXml(lastmod) + '</lastmod>\n' : '') +
         '  </url>';
+    }).join('\n');
+    var catUrls = Object.keys((state.cfg && state.cfg.categories) || {}).map(function (key) {
+      return '  <url>\n    <loc>' + escXml(absUrl('cat/' + encodeURIComponent(key) + '/')) + '</loc>\n  </url>';
     }).join('\n');
     return '<?xml version="1.0" encoding="UTF-8"?>\n' +
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
       '  <url>\n    <loc>' + escXml(homeUrl()) + '</loc>\n  </url>\n' +
-      '  <url>\n    <loc>' + escXml(absUrl('index.html?view=archive')) + '</loc>\n  </url>\n' +
-      '  <url>\n    <loc>' + escXml(absUrl('index.html?view=tags')) + '</loc>\n  </url>\n' +
+      '  <url>\n    <loc>' + escXml(absUrl('archive/')) + '</loc>\n  </url>\n' +
+      '  <url>\n    <loc>' + escXml(absUrl('tags/')) + '</loc>\n  </url>\n' +
+      (catUrls ? catUrls + '\n' : '') +
       (urls ? urls + '\n' : '') +
       '</urlset>\n';
   }
@@ -1128,7 +1139,7 @@
     var catLabel = p.private ? '—（私密文章不使用分类）' : ((state.cfg.categories[p.category] || {}).label || p.category);
     var isDraft = !!p.draft;
     var isPrivate = !!p.private;
-    var previewUrl = publicUrl('post.html?p=' + encodeURIComponent(p.path));
+    var previewUrl = publicUrl(postUrlForPath(p.path));
     var wordCountStr = (typeof p.content === 'string' && p.content.trim()) ? wordCount(p.content) + ' 字' : '—';
 
     var meta = [
@@ -1243,7 +1254,7 @@
           ]),
           el('td', { class: 'row-actions' }, [
             el('button', { text: '编辑', onClick: function () { startEditPost(p); } }),
-            p.draft ? null : el('button', { text: '查看', onClick: function () { if (!assertRepoTargets()) return; window.open(publicUrl('post.html?p=' + encodeURIComponent(p.path)), '_blank'); } }),
+            p.draft ? null : el('button', { text: '查看', onClick: function () { if (!assertRepoTargets()) return; window.open(publicUrl(postUrlForPath(p.path)), '_blank'); } }),
             el('button', { class: 'btn-danger', text: '删除', onClick: function () { deletePost(p); } })
           ])
         ]);
@@ -1544,7 +1555,7 @@
       } }),
       ed.mode === 'edit' ? el('button', { class: 'ef-view', text: '查看页面 ↗', onClick: function () {
         if (!assertRepoTargets()) return;
-        window.open(publicUrl('post.html?p=' + encodeURIComponent(ed.path)), '_blank');
+        window.open(publicUrl(postUrlForPath(ed.path)), '_blank');
       } }) : null,
       ed.mode === 'edit' ? el('button', { class: 'btn-danger ef-del', text: '删除文章', onClick: function () { deletePostByPath(ed.path, ed.title); } }) : null,
       el('button', { class: 'ef-draft', text: '保存草稿', onClick: function () { savePost(true); } }),

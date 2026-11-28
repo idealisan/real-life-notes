@@ -5,10 +5,10 @@
   <link>index.html</link>
   <description>记录生活中的各种事情</description>
   <atom:link href="content/rss.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Sat, 28 Nov 2026 04:21:58 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 28 Nov 2026 06:16:09 GMT</lastBuildDate>
   <item>
     <title>几种炫酷的终端里的活动指示器动画效果</title>
-    <link>post.html?p=content%2Fnotes%2F2026-08-08-%E5%87%A0%E7%A7%8D%E7%82%AB%E9%85%B7%E7%9A%84%E7%BB%88%E7%AB%AF%E9%87%8C%E7%9A%84%E6%B4%BB%E5%8A%A8%E6%8C%87%E7%A4%BA%E5%99%A8%E5%8A%A8%E7%94%BB%E6%95%88%E6%9E%9C.md</link>
+    <link>posts/2026-08-08-%E5%87%A0%E7%A7%8D%E7%82%AB%E9%85%B7%E7%9A%84%E7%BB%88%E7%AB%AF%E9%87%8C%E7%9A%84%E6%B4%BB%E5%8A%A8%E6%8C%87%E7%A4%BA%E5%99%A8%E5%8A%A8%E7%94%BB%E6%95%88%E6%9E%9C/</link>
     <guid isPermaLink="false">content/notes/2026-08-08-几种炫酷的终端里的活动指示器动画效果.md@2026-08-08T07:25:04+08:00</guid>
     <pubDate>Fri, 07 Aug 2026 23:25:04 GMT</pubDate>
 <category>笔记</category>
@@ -501,7 +501,7 @@ render();
   </item>
   <item>
     <title>Opencode 1.18.10 强行开启经典布局从而启用自动接受权限的方法</title>
-    <link>post.html?p=content%2Fnotes%2F2026-08-02-opencode-1-18-10-%E5%BC%BA%E8%A1%8C%E5%BC%80%E5%90%AF%E7%BB%8F%E5%85%B8%E5%B8%83%E5%B1%80%E4%BB%8E%E8%80%8C%E5%90%AF%E7%94%A8%E8%87%AA%E5%8A%A8%E6%8E%A5%E5%8F%97%E6%9D%83%E9%99%90%E7%9A%84%E6%96%B9.md</link>
+    <link>posts/2026-08-02-opencode-1-18-10-%E5%BC%BA%E8%A1%8C%E5%BC%80%E5%90%AF%E7%BB%8F%E5%85%B8%E5%B8%83%E5%B1%80%E4%BB%8E%E8%80%8C%E5%90%AF%E7%94%A8%E8%87%AA%E5%8A%A8%E6%8E%A5%E5%8F%97%E6%9D%83%E9%99%90%E7%9A%84%E6%96%B9/</link>
     <guid isPermaLink="false">content/notes/2026-08-02-opencode-1-18-10-强行开启经典布局从而启用自动接受权限的方.md@2026-08-02T19:02:35+08:00</guid>
     <pubDate>Sun, 02 Aug 2026 11:02:35 GMT</pubDate>
 <category>笔记</category>
@@ -520,7 +520,7 @@ location.reload()
   </item>
   <item>
     <title>Telegram Mac Swift 原生客户端编译流程记录</title>
-    <link>post.html?p=content%2Fnotes%2F2026-07-27-telegram-mac-swift-%E5%8E%9F%E7%94%9F%E5%AE%A2%E6%88%B7%E7%AB%AF%E7%BC%96%E8%AF%91%E6%B5%81%E7%A8%8B%E8%AE%B0%E5%BD%95.md</link>
+    <link>posts/2026-07-27-telegram-mac-swift-%E5%8E%9F%E7%94%9F%E5%AE%A2%E6%88%B7%E7%AB%AF%E7%BC%96%E8%AF%91%E6%B5%81%E7%A8%8B%E8%AE%B0%E5%BD%95/</link>
     <guid isPermaLink="false">content/notes/2026-07-27-telegram-mac-swift-原生客户端编译流程记录.md@2026-07-27T05:56:02+08:00</guid>
     <pubDate>Sun, 26 Jul 2026 21:56:02 GMT</pubDate>
 <category>笔记</category>
@@ -907,7 +907,7 @@ build
   </item>
   <item>
     <title>Telegram macOS 复制/保存内容限制机制分析</title>
-    <link>post.html?p=content%2Fnotes%2F2026-07-26-telegram-macos-%E5%A4%8D%E5%88%B6-%E4%BF%9D%E5%AD%98%E5%86%85%E5%AE%B9%E9%99%90%E5%88%B6%E6%9C%BA%E5%88%B6%E5%88%86%E6%9E%90.md</link>
+    <link>posts/2026-07-26-telegram-macos-%E5%A4%8D%E5%88%B6-%E4%BF%9D%E5%AD%98%E5%86%85%E5%AE%B9%E9%99%90%E5%88%B6%E6%9C%BA%E5%88%B6%E5%88%86%E6%9E%90/</link>
     <guid isPermaLink="false">content/notes/2026-07-26-telegram-macos-复制-保存内容限制机制分析.md@2026-07-26T03:03:24+08:00</guid>
     <pubDate>Sat, 25 Jul 2026 19:03:24 GMT</pubDate>
 <category>笔记</category>
@@ -1169,7 +1169,7 @@ build
   </item>
   <item>
     <title>iPhone电池饿死的几个解决方法</title>
-    <link>post.html?p=content%2Fnotes%2F2026-06-07-iphone%E7%94%B5%E6%B1%A0%E9%A5%BF%E6%AD%BB%E7%9A%84%E5%87%A0%E4%B8%AA%E8%A7%A3%E5%86%B3%E6%96%B9%E6%B3%95.md</link>
+    <link>posts/2026-06-07-iphone%E7%94%B5%E6%B1%A0%E9%A5%BF%E6%AD%BB%E7%9A%84%E5%87%A0%E4%B8%AA%E8%A7%A3%E5%86%B3%E6%96%B9%E6%B3%95/</link>
     <guid isPermaLink="false">content/notes/2026-06-07-iphone电池饿死的几个解决方法.md@2026-06-07T21:09:51+08:00</guid>
     <pubDate>Sun, 07 Jun 2026 13:09:51 GMT</pubDate>
 <category>笔记</category>
@@ -1180,7 +1180,7 @@ build
   </item>
   <item>
     <title>坚果Pro上使用PostmarketOS作为homelab踩坑</title>
-    <link>post.html?p=content%2Fnotes%2F2026-06-07-%E5%9D%9A%E6%9E%9Cpro%E4%B8%8A%E4%BD%BF%E7%94%A8postmarketos%E4%BD%9C%E4%B8%BAhomelab%E8%B8%A9%E5%9D%91.md</link>
+    <link>posts/2026-06-07-%E5%9D%9A%E6%9E%9Cpro%E4%B8%8A%E4%BD%BF%E7%94%A8postmarketos%E4%BD%9C%E4%B8%BAhomelab%E8%B8%A9%E5%9D%91/</link>
     <guid isPermaLink="false">content/notes/2026-06-07-坚果pro上使用postmarketos作为homelab踩坑.md@2026-06-07T05:15:59+08:00</guid>
     <pubDate>Sat, 06 Jun 2026 21:15:59 GMT</pubDate>
 <category>笔记</category>
@@ -1248,7 +1248,7 @@ u2pro:~$
   </item>
   <item>
     <title>在 ARM64 Linux 上编译 Telegram Desktop 6.8.3 Beta（Qt 版本）记录</title>
-    <link>post.html?p=content%2Fnotes%2F2026-05-27-%E5%9C%A8-arm64-linux-%E4%B8%8A%E7%BC%96%E8%AF%91-telegram-desktop-6-8-3-beta%EF%BC%88qt-%E7%89%88%E6%9C%AC%EF%BC%89%E8%AE%B0%E5%BD%95.md</link>
+    <link>posts/2026-05-27-%E5%9C%A8-arm64-linux-%E4%B8%8A%E7%BC%96%E8%AF%91-telegram-desktop-6-8-3-beta%EF%BC%88qt-%E7%89%88%E6%9C%AC%EF%BC%89%E8%AE%B0%E5%BD%95/</link>
     <guid isPermaLink="false">content/notes/2026-05-27-在-arm64-linux-上编译-telegram-desktop-6-8-3-beta（qt-版本）记录.md@2026-05-27T05:22:32+08:00</guid>
     <pubDate>Tue, 26 May 2026 21:22:32 GMT</pubDate>
 <category>笔记</category>
@@ -1622,7 +1622,7 @@ u2pro:~$
   </item>
   <item>
     <title>坚果 Pro 手机 9008 模式救砖 + 原厂恢复 + 刷入 TWRP 完整教程文档</title>
-    <link>post.html?p=content%2Fnotes%2F2026-05-10-%E5%9D%9A%E6%9E%9C-pro-%E6%89%8B%E6%9C%BA-9008-%E6%A8%A1%E5%BC%8F%E6%95%91%E7%A0%96-%E5%8E%9F%E5%8E%82%E6%81%A2%E5%A4%8D-%E5%88%B7%E5%85%A5-twrp-%E5%AE%8C%E6%95%B4%E6%95%99%E7%A8%8B%E6%96%87.md</link>
+    <link>posts/2026-05-10-%E5%9D%9A%E6%9E%9C-pro-%E6%89%8B%E6%9C%BA-9008-%E6%A8%A1%E5%BC%8F%E6%95%91%E7%A0%96-%E5%8E%9F%E5%8E%82%E6%81%A2%E5%A4%8D-%E5%88%B7%E5%85%A5-twrp-%E5%AE%8C%E6%95%B4%E6%95%99%E7%A8%8B%E6%96%87/</link>
     <guid isPermaLink="false">content/notes/2026-05-10-坚果-pro-手机-9008-模式救砖-原厂恢复-刷入-twrp-完整教程文.md@2026-05-10T20:12:02+08:00</guid>
     <pubDate>Sun, 10 May 2026 12:12:02 GMT</pubDate>
 <category>笔记</category>
@@ -1762,7 +1762,7 @@ u2pro:~$
   </item>
   <item>
     <title>X86，ARM，RISC-V，屠龙者终成恶龙的故事</title>
-    <link>post.html?p=content%2Fnotes%2F2026-03-25-x86%EF%BC%8Carm%EF%BC%8Crisc-v%EF%BC%8C%E5%B1%A0%E9%BE%99%E8%80%85%E7%BB%88%E6%88%90%E6%81%B6%E9%BE%99%E7%9A%84%E6%95%85%E4%BA%8B.md</link>
+    <link>posts/2026-03-25-x86%EF%BC%8Carm%EF%BC%8Crisc-v%EF%BC%8C%E5%B1%A0%E9%BE%99%E8%80%85%E7%BB%88%E6%88%90%E6%81%B6%E9%BE%99%E7%9A%84%E6%95%85%E4%BA%8B/</link>
     <guid isPermaLink="false">content/notes/2026-03-25-x86，arm，risc-v，屠龙者终成恶龙的故事.md@2026-03-25T17:47:18+08:00</guid>
     <pubDate>Wed, 25 Mar 2026 09:47:18 GMT</pubDate>
 <category>笔记</category>
@@ -1772,7 +1772,7 @@ u2pro:~$
   </item>
   <item>
     <title>未命名文章</title>
-    <link>post.html?p=content%2Fnotes%2F2026-03-25-1727.md</link>
+    <link>posts/2026-03-25-1727/</link>
     <guid isPermaLink="false">content/notes/2026-03-25-1727.md@2026-03-25T17:23:39+08:00</guid>
     <pubDate>Wed, 25 Mar 2026 09:23:39 GMT</pubDate>
 <category>笔记</category>
@@ -1789,7 +1789,7 @@ u2pro:~$
   </item>
   <item>
     <title>黑苹果遇到vmware fusion错误pipe connection has been broken的解决办法</title>
-    <link>post.html?p=content%2Fnotes%2F2026-03-21-%E9%BB%91%E8%8B%B9%E6%9E%9C%E9%81%87%E5%88%B0vmware-fusion%E9%94%99%E8%AF%AFpipe-connection-has-been-broken%E7%9A%84%E8%A7%A3%E5%86%B3%E5%8A%9E%E6%B3%95.md</link>
+    <link>posts/2026-03-21-%E9%BB%91%E8%8B%B9%E6%9E%9C%E9%81%87%E5%88%B0vmware-fusion%E9%94%99%E8%AF%AFpipe-connection-has-been-broken%E7%9A%84%E8%A7%A3%E5%86%B3%E5%8A%9E%E6%B3%95/</link>
     <guid isPermaLink="false">content/notes/2026-03-21-黑苹果遇到vmware-fusion错误pipe-connection-has-been-broken的解决办法.md@2026-03-21T20:19:16+08:00</guid>
     <pubDate>Sat, 21 Mar 2026 12:19:16 GMT</pubDate>
 <category>笔记</category>
@@ -1798,7 +1798,7 @@ u2pro:~$
   </item>
   <item>
     <title>坚果pro刷机资料汇总</title>
-    <link>post.html?p=content%2Fnotes%2F2026-03-08-%E5%9D%9A%E6%9E%9Cpro%E5%88%B7%E6%9C%BA%E8%B5%84%E6%96%99%E6%B1%87%E6%80%BB.md</link>
+    <link>posts/2026-03-08-%E5%9D%9A%E6%9E%9Cpro%E5%88%B7%E6%9C%BA%E8%B5%84%E6%96%99%E6%B1%87%E6%80%BB/</link>
     <guid isPermaLink="false">content/notes/2026-03-08-坚果pro刷机资料汇总.md@2026-03-08T20:24:53+08:00</guid>
     <pubDate>Sun, 08 Mar 2026 12:24:53 GMT</pubDate>
 <category>笔记</category>
@@ -1807,7 +1807,7 @@ u2pro:~$
   </item>
   <item>
     <title>记录华为悦盒EC6108V9_8G配置</title>
-    <link>post.html?p=content%2Fnotes%2F2026-01-24-%E8%AE%B0%E5%BD%95%E5%8D%8E%E4%B8%BA%E6%82%A6%E7%9B%92ec680v9_8g%E9%85%8D%E7%BD%AE.md</link>
+    <link>posts/2026-01-24-%E8%AE%B0%E5%BD%95%E5%8D%8E%E4%B8%BA%E6%82%A6%E7%9B%92ec680v9_8g%E9%85%8D%E7%BD%AE/</link>
     <guid isPermaLink="false">content/notes/2026-01-24-记录华为悦盒ec680v9_8g配置.md@2026-01-24T16:53:12+08:00</guid>
     <pubDate>Sat, 24 Jan 2026 08:53:12 GMT</pubDate>
 <category>笔记</category>
@@ -1820,7 +1820,7 @@ u2pro:~$
   </item>
   <item>
     <title>Windows上使用powershell脚本快速合并视频</title>
-    <link>post.html?p=content%2Fnotes%2F2026-01-17-windows%E4%B8%8A%E4%BD%BF%E7%94%A8powershell%E8%84%9A%E6%9C%AC%E5%BF%AB%E9%80%9F%E5%90%88%E5%B9%B6%E8%A7%86%E9%A2%91.md</link>
+    <link>posts/2026-01-17-windows%E4%B8%8A%E4%BD%BF%E7%94%A8powershell%E8%84%9A%E6%9C%AC%E5%BF%AB%E9%80%9F%E5%90%88%E5%B9%B6%E8%A7%86%E9%A2%91/</link>
     <guid isPermaLink="false">content/notes/2026-01-17-windows上使用powershell脚本快速合并视频.md@2026-01-17T04:33:50+08:00</guid>
     <pubDate>Fri, 16 Jan 2026 20:33:50 GMT</pubDate>
 <category>笔记</category>
@@ -1872,7 +1872,7 @@ if (Test-Path $outputFile) {
   </item>
   <item>
     <title>自建RTMP服务器</title>
-    <link>post.html?p=content%2Fnotes%2F2025-11-15-%E8%87%AA%E5%BB%BArtmp%E6%9C%8D%E5%8A%A1%E5%99%A8.md</link>
+    <link>posts/2025-11-15-%E8%87%AA%E5%BB%BArtmp%E6%9C%8D%E5%8A%A1%E5%99%A8/</link>
     <guid isPermaLink="false">content/notes/2025-11-15-自建rtmp服务器.md@2025-11-15T08:04:00+08:00</guid>
     <pubDate>Sat, 15 Nov 2025 00:04:00 GMT</pubDate>
 <category>笔记</category>
@@ -1881,7 +1881,7 @@ if (Test-Path $outputFile) {
   </item>
   <item>
     <title>再吃一堑，阿里拍卖踩坑亏损</title>
-    <link>post.html?p=content%2Fnotes%2F2025-10-28-%E5%86%8D%E5%90%83%E4%B8%80%E5%A0%91%EF%BC%8C%E9%98%BF%E9%87%8C%E6%8B%8D%E5%8D%96%E8%B8%A9%E5%9D%91%E4%BA%8F%E6%8D%9F.md</link>
+    <link>posts/2025-10-28-%E5%86%8D%E5%90%83%E4%B8%80%E5%A0%91%EF%BC%8C%E9%98%BF%E9%87%8C%E6%8B%8D%E5%8D%96%E8%B8%A9%E5%9D%91%E4%BA%8F%E6%8D%9F/</link>
     <guid isPermaLink="false">content/notes/2025-10-28-再吃一堑，阿里拍卖踩坑亏损.md@2025-10-28T18:39:53+08:00</guid>
     <pubDate>Tue, 28 Oct 2025 10:39:53 GMT</pubDate>
 <category>笔记</category>
@@ -1900,7 +1900,7 @@ if (Test-Path $outputFile) {
   </item>
   <item>
     <title>Windows 7 embedded standard 重新激活的步骤</title>
-    <link>post.html?p=content%2Fnotes%2F2025-08-10-windows-7-embedded-standard-%E9%87%8D%E6%96%B0%E6%BF%80%E6%B4%BB%E7%9A%84%E6%AD%A5%E9%AA%A4.md</link>
+    <link>posts/2025-08-10-windows-7-embedded-standard-%E9%87%8D%E6%96%B0%E6%BF%80%E6%B4%BB%E7%9A%84%E6%AD%A5%E9%AA%A4/</link>
     <guid isPermaLink="false">content/notes/2025-08-10-windows-7-embedded-standard-重新激活的步骤.md@2025-08-10T22:28:10+08:00</guid>
     <pubDate>Sun, 10 Aug 2025 14:28:10 GMT</pubDate>
 <category>笔记</category>
@@ -1914,7 +1914,7 @@ slmgr /ato
   </item>
   <item>
     <title>在新版本 macOS Sequoia 上使用 InstallMacOSX.dmg 制作 Yosemite ISO 启动镜像</title>
-    <link>post.html?p=content%2Fnotes%2F2025-06-02-%E5%9C%A8%E6%96%B0%E7%89%88%E6%9C%AC-macos-sequoia-%E4%B8%8A%E4%BD%BF%E7%94%A8-installmacosx-dmg-%E5%88%B6%E4%BD%9C-yosemite-iso-%E5%90%AF%E5%8A%A8%E9%95%9C%E5%83%8F.md</link>
+    <link>posts/2025-06-02-%E5%9C%A8%E6%96%B0%E7%89%88%E6%9C%AC-macos-sequoia-%E4%B8%8A%E4%BD%BF%E7%94%A8-installmacosx-dmg-%E5%88%B6%E4%BD%9C-yosemite-iso-%E5%90%AF%E5%8A%A8%E9%95%9C%E5%83%8F/</link>
     <guid isPermaLink="false">content/notes/2025-06-02-在新版本-macos-sequoia-上使用-installmacosx-dmg-制作-yosemite-iso-启动镜像.md@2025-06-02T22:37:38+08:00</guid>
     <pubDate>Mon, 02 Jun 2025 14:37:38 GMT</pubDate>
 <category>笔记</category>
@@ -1983,7 +1983,7 @@ mv ~/Desktop/Yosemite.iso.cdr ~/Desktop/Yosemite.iso
   </item>
   <item>
     <title>如何找到无审查的AI模型</title>
-    <link>post.html?p=content%2Fnotes%2F2025-05-26-%E5%A6%82%E4%BD%95%E6%89%BE%E5%88%B0%E6%97%A0%E5%AE%A1%E6%9F%A5%E7%9A%84ai%E6%A8%A1%E5%9E%8B.md</link>
+    <link>posts/2025-05-26-%E5%A6%82%E4%BD%95%E6%89%BE%E5%88%B0%E6%97%A0%E5%AE%A1%E6%9F%A5%E7%9A%84ai%E6%A8%A1%E5%9E%8B/</link>
     <guid isPermaLink="false">content/notes/2025-05-26-如何找到无审查的ai模型.md@2025-05-26T01:10:39+08:00</guid>
     <pubDate>Sun, 25 May 2025 17:10:39 GMT</pubDate>
 <category>笔记</category>
@@ -1993,7 +1993,7 @@ mv ~/Desktop/Yosemite.iso.cdr ~/Desktop/Yosemite.iso
   </item>
   <item>
     <title>应用程序多开应该由软件开发商实现而不是操作系统</title>
-    <link>post.html?p=content%2Fnotes%2F2025-05-24-%E5%BA%94%E7%94%A8%E7%A8%8B%E5%BA%8F%E5%A4%9A%E5%BC%80%E5%BA%94%E8%AF%A5%E7%94%B1%E8%BD%AF%E4%BB%B6%E5%BC%80%E5%8F%91%E5%95%86%E5%AE%9E%E7%8E%B0%E8%80%8C%E4%B8%8D%E6%98%AF%E6%93%8D%E4%BD%9C%E7%B3%BB.md</link>
+    <link>posts/2025-05-24-%E5%BA%94%E7%94%A8%E7%A8%8B%E5%BA%8F%E5%A4%9A%E5%BC%80%E5%BA%94%E8%AF%A5%E7%94%B1%E8%BD%AF%E4%BB%B6%E5%BC%80%E5%8F%91%E5%95%86%E5%AE%9E%E7%8E%B0%E8%80%8C%E4%B8%8D%E6%98%AF%E6%93%8D%E4%BD%9C%E7%B3%BB/</link>
     <guid isPermaLink="false">content/notes/2025-05-24-应用程序多开应该由软件开发商实现而不是操作系.md@2025-05-24T07:12:05+08:00</guid>
     <pubDate>Fri, 23 May 2025 23:12:05 GMT</pubDate>
 <category>笔记</category>

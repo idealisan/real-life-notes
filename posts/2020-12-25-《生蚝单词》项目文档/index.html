@@ -1,0 +1,1209 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f2f2f7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Real Life Notes">
+  <meta name="robots" content="index, follow">
+  <link rel="alternate" type="application/rss+xml" title="Real Life Notes" href="content/rss.xml">
+  <meta name="description" content="《生蚝单词》项目文档 项目信息 名称：生蚝单词 相关链接 实践课程 2020年寒假研发实习流程 项目开发 Gitee仓库 原型地址 UI地址 pxCookie地址 前端Github仓库 后端Github仓库 生蚝单词-Online 人员分工 前端 ADC（5） 郑文伟 林雪 潘俊颐 潘喜睿 吴子涵 ">
+  <meta name="referrer" content="no-referrer">
+  <meta property="og:site_name" content="Real Life Notes">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="《生蚝单词》项目文档 · Real Life Notes">
+  <meta property="og:description" content="《生蚝单词》项目文档 项目信息 名称：生蚝单词 相关链接 实践课程 2020年寒假研发实习流程 项目开发 Gitee仓库 原型地址 UI地址 pxCookie地址 前端Github仓库 后端Github仓库 生蚝单词-Online 人员分工 前端 ADC（5） 郑文伟 林雪 潘俊颐 潘喜睿 吴子涵 ">
+  <meta property="og:url" content="http://localhost/posts/2020-12-25-%E3%80%8A%E7%94%9F%E8%9A%9D%E5%8D%95%E8%AF%8D%E3%80%8B%E9%A1%B9%E7%9B%AE%E6%96%87%E6%A1%A3/">
+  <meta property="og:image" content="">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="《生蚝单词》项目文档 · Real Life Notes">
+  <meta name="twitter:description" content="">
+  <meta name="twitter:image" content="">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.github.com; font-src 'self'; base-uri 'self'; form-action 'self'">
+  <title>《生蚝单词》项目文档 · Real Life Notes</title>
+  <link rel="icon" href="assets/icon.svg?v=2">
+  <link rel="preconnect" href="https://api.github.com" crossorigin="">
+  <link rel="stylesheet" href="assets/v1795846305/base.css">
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="assets/vendor/hljs/github.min.css" data-hljs="light" media="(prefers-color-scheme: light)">
+  <link rel="stylesheet" href="assets/vendor/hljs/github-dark.min.css" data-hljs="dark" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="assets/v1795846305/site.css">
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="content/rss.xml">
+  <script src="assets/v1795846305/theme.js"></script>
+<link rel="canonical" href="http://localhost/posts/2020-12-25-%E3%80%8A%E7%94%9F%E8%9A%9D%E5%8D%95%E8%AF%8D%E3%80%8B%E9%A1%B9%E7%9B%AE%E6%96%87%E6%A1%A3/"><script type="application/ld+json" id="jsonld">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost/posts/2020-12-25-%E3%80%8A%E7%94%9F%E8%9A%9D%E5%8D%95%E8%AF%8D%E3%80%8B%E9%A1%B9%E7%9B%AE%E6%96%87%E6%A1%A3/"},"headline":"《生蚝单词》项目文档","datePublished":"2020-12-25T23:53:20+08:00","dateModified":"2020-12-25T23:53:20+08:00","description":"《生蚝单词》项目文档 项目信息 名称：生蚝单词 相关链接 实践课程 2020年寒假研发实习流程 项目开发 Gitee仓库 原型地址 UI地址 pxCookie地址 前端Github仓库 后端Github仓库 生蚝单词-Online 人员分工 前端 ADC（5） 郑文伟 林雪 潘俊颐 潘喜睿 吴子涵 后端 APC（5） 孙煜晗 顾晓健 宋诚 肖俊杰 方世耀 辅助 SUP（10） 谭泽凡 王雨江 麦韵","author":{"@type":"Person","name":"Real Life Notes"},"publisher":{"@type":"Organization","name":"Real Life Notes"}}</script><script type="application/ld+json" id="jsonld-breadcrumb">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"http://localhost/posts/2020-12-25-%E3%80%8A%E7%94%9F%E8%9A%9D%E5%8D%95%E8%AF%8D%E3%80%8B%E9%A1%B9%E7%9B%AE%E6%96%87%E6%A1%A3/index.html"},{"@type":"ListItem","position":2,"name":"笔记","item":"http://localhost/posts/2020-12-25-%E3%80%8A%E7%94%9F%E8%9A%9D%E5%8D%95%E8%AF%8D%E3%80%8B%E9%A1%B9%E7%9B%AE%E6%96%87%E6%A1%A3/cat/notes/"},{"@type":"ListItem","position":3,"name":"《生蚝单词》项目文档"}]}</script></head>
+<body data-prerendered="1">
+  <div id="readingProgress" class="reading-progress" aria-hidden="true" style="width: 0%;"></div>
+  <a class="skip-link" href="#view">跳到正文</a>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="index.html" aria-label="首页">
+        <img src="assets/icon.svg?v=2" alt="" class="brand-icon" aria-hidden="true">
+        <span id="siteTitle">Real Life Notes</span>
+      </a>
+      <nav class="cat-nav" id="catNav" aria-label="分类导航"><a class="active" href="index.html">全部</a><a class="" href="cat/notes/">笔记</a><a class="" href="cat/life/">生活</a><a class="" href="cat/work/">工作</a></nav>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="切换主题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"></path></svg></button>
+    </div>
+  </header>
+
+  <main class="container" id="view" tabindex="-1"><nav class="breadcrumb" aria-label="面包屑导航"><a href="index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="cat/notes/">笔记</a><span class="crumb-sep" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">《生蚝单词》项目文档</span></nav><div class="detail-head"><h1 class="detail-title">《生蚝单词》项目文档</h1><div class="detail-meta"><a class="cat-badge" href="cat/notes/">笔记</a><time datetime="2020-12-25T23:53:20+08:00">2020年12月25日</time><span>· 更新于 2020年12月25日 23:53</span><span>· 1807 字 · 约 5 分钟</span><button type="button" class="read-ctl-btn" aria-label="调整字号" aria-expanded="false" title="调整字号"><span class="read-ctl-icon">Aa</span></button></div></div><div class="read-slider-row" hidden=""><button type="button" class="read-reset" aria-label="恢复默认字号" title="恢复默认字号">↺</button><input type="range" class="read-slider" min="0" max="250" step="1" value="50" aria-label="阅读字号"><span class="read-label">1.00×</span></div><article class="detail-body" style="font-size: 1em; line-height: 1.65;"><details class="toc"><summary>目录</summary><ol><li class="toc-h2"><a href="#实践课程">实践课程</a></li><li class="toc-h2"><a href="#项目开发">项目开发</a></li><li class="toc-h2"><a href="#前端-adc（5）">前端 ADC（5）</a></li><li class="toc-h2"><a href="#后端-apc（5）">后端 APC（5）</a></li><li class="toc-h2"><a href="#辅助-sup（10）">辅助 SUP（10）</a></li><li class="toc-h2"><a href="#测试-t（20）">测试 T（20）</a></li><li class="toc-h2"><a href="#登录">登录</a></li><li class="toc-h2"><a href="#注册">注册</a></li><li class="toc-h2"><a href="#创建房间">创建房间</a></li><li class="toc-h2"><a href="#获取排名">获取排名</a></li><li class="toc-h2"><a href="#访客进入房间">访客进入房间</a></li><li class="toc-h2"><a href="#退出房间">退出房间</a></li><li class="toc-h2"><a href="#查询房间">查询房间</a></li><li class="toc-h2"><a href="#更新自己的分数：">更新自己的分数：</a></li><li class="toc-h2"><a href="#根据房间获取题目">根据房间获取题目</a></li><li class="toc-h2"><a href="#游戏结束">游戏结束</a></li><li class="toc-h2"><a href="#修改密码">修改密码</a></li><li class="toc-h2"><a href="#修改头像">修改头像</a></li><li class="toc-h2"><a href="#修改用户名">修改用户名</a></li><li class="toc-h2"><a href="#用户管理">用户管理</a></li><li class="toc-h2"><a href="#对战接口">对战接口</a></li><li class="toc-h2"><a href="#受邀进入房间">受邀进入房间</a></li><li class="toc-h2"><a href="#轮询接口，查询房间最新信息">轮询接口，查询房间最新信息</a></li><li class="toc-h2"><a href="#问题列表接口">问题列表接口</a></li></ol></details><p><strong>《生蚝单词》项目文档</strong></p>
+<h1 id="项目信息">项目信息</h1>
+<p>名称：生蚝单词</p>
+<h1 id="相关链接">相关链接</h1>
+<h2 id="实践课程">实践课程</h2>
+<p><a href="https://docs.qq.com/doc/DT1hUeEV2aUtPd2lC?tdsourcetag=s_macqq_aiomsg&amp;jumpuin=442043039" target="_blank" rel="noopener noreferrer">2020年寒假研发实习流程</a></p>
+<h2 id="项目开发">项目开发</h2>
+<p><a href="https://gitee.com/hanshuangli-git/test-20201212" target="_blank" rel="noopener noreferrer">Gitee仓库</a></p>
+<p><a href="https://org.modao.cc/app/7dda119f2dc7999f9faf4a465c4c4848b593f068?simulator_type=device&amp;sticky" target="_blank" rel="noopener noreferrer">原型地址</a></p>
+<p><a href="https://oss.raysgo.com/oss/uploadfe/zip/dcd7a06d3d2ebdb0fd7fdbcbb66c442e.zip" target="_blank" rel="noopener noreferrer">UI地址</a></p>
+<p><a href="https://oss.raysgo.com/oss/uploadfe/zip/2912bd523d58d3917f751a95da0fe14b.zip" target="_blank" rel="noopener noreferrer">pxCookie地址</a></p>
+<p><a href="https://github.com/Johnson-Zheng/oyster_words" target="_blank" rel="noopener noreferrer">前端Github仓库</a></p>
+<p><a href="https://github.com/sunyuhan19981208/winter-train-backend" target="_blank" rel="noopener noreferrer">后端Github仓库</a></p>
+<p><a href="http://oyster.q7w.cn/" target="_blank" rel="noopener noreferrer">生蚝单词-Online</a></p>
+<h1 id="人员分工">人员分工</h1>
+<h2 id="前端-adc（5）">前端 ADC（5）</h2>
+<p><strong>郑文伟</strong></p>
+<p>林雪</p>
+<p>潘俊颐</p>
+<p>潘喜睿</p>
+<p>吴子涵</p>
+<h2 id="后端-apc（5）">后端 APC（5）</h2>
+<p><strong>孙煜晗</strong></p>
+<p>顾晓健</p>
+<p>宋诚</p>
+<p>肖俊杰</p>
+<p>方世耀</p>
+<h2 id="辅助-sup（10）">辅助 SUP（10）</h2>
+<p>谭泽凡</p>
+<p>王雨江</p>
+<p>麦韵淇</p>
+<p>陈靖明</p>
+<p>王青青</p>
+<p>夏乐坤</p>
+<p>王杰</p>
+<p>刘澳</p>
+<p>郭雅梅</p>
+<p>汪越</p>
+<h2 id="测试-t（20）">测试 T（20）</h2>
+<p>@全体成员</p>
+<h1 id="页面列表">页面列表</h1>
+<table>
+<thead>
+<tr>
+<th>页面</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>首页</td>
+</tr>
+<tr>
+<td>登陆</td>
+</tr>
+<tr>
+<td>注册</td>
+</tr>
+<tr>
+<td>个人信息</td>
+</tr>
+<tr>
+<td>好友对战-创建房间</td>
+</tr>
+<tr>
+<td>好友对战-房间界面</td>
+</tr>
+<tr>
+<td>好友对战-邀请好友</td>
+</tr>
+<tr>
+<td>好友对战-邀请好友-等待超时</td>
+</tr>
+<tr>
+<td>好友对战-邀请好友-好友接受链接</td>
+</tr>
+<tr>
+<td>好友对战-邀请好友-正常加入</td>
+</tr>
+<tr>
+<td>被邀请人加入房间</td>
+</tr>
+<tr>
+<td>答题页面-题目页面</td>
+</tr>
+<tr>
+<td>答题页面-用户答题</td>
+</tr>
+<tr>
+<td>答题页面-答题结果</td>
+</tr>
+<tr>
+<td>排行榜</td>
+</tr>
+</tbody></table>
+<h1 id="接口文档">接口文档</h1>
+<h2 id="登录">登录</h2>
+<p>url:<a href="http://39.107.84.0:8600/login" target="_blank" rel="noopener noreferrer">http://39.107.84.0:8600/login</a></p>
+<p>method:post</p>
+<p>body</p>
+<p>{"username":"test5","password":"123456"}</p>
+<p>没有该用户名返回：</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"msg":&nbsp;"无此用户",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"respCode":&nbsp;2
+</span><span class="cline">
+</span><span class="cline">}</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>密码错误返回：</p>
+<p>{</p>
+<p>"msg":&nbsp;"密码错误",</p>
+<p>"respCode":&nbsp;2</p>
+<p>}</p>
+<p>正确登录返回:</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"msg":&nbsp;"登录成功",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"data":&nbsp;{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"score":&nbsp;1,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"password":&nbsp;"111111",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"faceId":&nbsp;12,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"userId":&nbsp;1,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"username":&nbsp;"test"
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;},
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"respCode":&nbsp;1
+</span><span class="cline">
+</span><span class="cline">}</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<h2 id="注册">注册</h2>
+<p>url:<a href="http://39.107.84.0:8600/register" target="_blank" rel="noopener noreferrer">http://39.107.84.0:8600/register</a></p>
+<p>method:post</p>
+<p>body</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"username":"test1",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"password":"123456",
+</span><span class="cline">
+</span><span class="cline">"faceId":11//这个字段可以没有，没有就是随机一个头像
+</span><span class="cline">
+</span><span class="cline">}</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>若已存在用户名返回：</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"msg":&nbsp;"该用户名已存在",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"respCode":&nbsp;2
+</span><span class="cline">
+</span><span class="cline">}</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>注册成功返回：</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"msg":&nbsp;"注册成功",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"respCode":&nbsp;1
+</span><span class="cline">
+</span><span class="cline">}</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<h2 id="创建房间">创建房间</h2>
+<p>url:<a href="http://39.107.84.0:8600/createRoom?hostId=1" target="_blank" rel="noopener noreferrer">http://39.107.84.0:8600/createRoom?hostId=1</a> //只有hostId一个参数,前端自己的userId</p>
+<p>method:get</p>
+<p>一定会成功创建并返回:</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"respCode":&nbsp;1,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"roomId":&nbsp;2
+</span><span class="cline">
+</span><span class="cline">}</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<h2 id="获取排名">获取排名</h2>
+<p>url:<a href="http://39.107.84.0:8600/getRank?userId=1" target="_blank" rel="noopener noreferrer">http://39.107.84.0:8600/getRank?userId=1</a></p>
+<p>方法：get</p>
+<p>获取排名：</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"yourRank":&nbsp;{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"data":&nbsp;{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"score":&nbsp;10,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"winCnt":&nbsp;0,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"anonymous":&nbsp;false,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"faceId":&nbsp;4,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"userId":&nbsp;1,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"username":&nbsp;"test"
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"rank":&nbsp;10
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;},
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"allRank":&nbsp;[
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"score":&nbsp;110,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"winCnt":&nbsp;0,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"faceId":&nbsp;7,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"userId":&nbsp;11,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"username":&nbsp;"123"
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"score":&nbsp;100,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"winCnt":&nbsp;0,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"faceId":&nbsp;2,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"userId":&nbsp;10,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"username":&nbsp;"wuzihan"
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"score":&nbsp;90,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"winCnt":&nbsp;0,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"faceId":&nbsp;15,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"userId":&nbsp;9,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"username":&nbsp;"LOMO"
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"score":&nbsp;80,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"winCnt":&nbsp;0,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"faceId":&nbsp;14,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"userId":&nbsp;8,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"username":&nbsp;"test2020"
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"score":&nbsp;70,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"winCnt":&nbsp;0,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"faceId":&nbsp;1,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"userId":&nbsp;7,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"username":&nbsp;"test1321"
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"score":&nbsp;60,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"winCnt":&nbsp;0,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"faceId":&nbsp;1,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"userId":&nbsp;6,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"username":&nbsp;"testdemouser001"
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"score":&nbsp;50,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"winCnt":&nbsp;3,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"faceId":&nbsp;1,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"userId":&nbsp;5,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"username":&nbsp;"test1121"
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"score":&nbsp;40,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"winCnt":&nbsp;0,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"faceId":&nbsp;1,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"userId":&nbsp;4,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"username":&nbsp;"test8"
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"score":&nbsp;30,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"winCnt":&nbsp;0,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"faceId":&nbsp;1,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"userId":&nbsp;3,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"username":&nbsp;"test5"
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"score":&nbsp;20,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"winCnt":&nbsp;0,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"faceId":&nbsp;1,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"userId":&nbsp;2,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"username":&nbsp;"xialekun"
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;]
+</span><span class="cline">
+</span><span class="cline">}</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<h2 id="访客进入房间">访客进入房间</h2>
+<p>url:<a href="http://39.107.84.0:8600/enterRoom?guestId=5&amp;roomId=7" target="_blank" rel="noopener noreferrer">http://39.107.84.0:8600/enterRoom?guestId=5&amp;roomId=7</a></p>
+<p>房间号失效返回：（当房主退出房间，或游戏结束，房间失效）</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"msg":&nbsp;"该房间已失效",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"respCode":&nbsp;2
+</span><span class="cline">
+</span><span class="cline">}</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>没有房间号返回：</p>
+<p>成功返回：</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"msg":&nbsp;"进入房间成功",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"respCode":&nbsp;1
+</span><span class="cline">
+</span><span class="cline">}</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<h2 id="退出房间">退出房间</h2>
+<p>url:<a href="http://39.107.84.0:8600/quitRoom?roomId=7" target="_blank" rel="noopener noreferrer">http://39.107.84.0:8600/quitRoom?roomId=7</a></p>
+<p>返回：</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"msg":&nbsp;"退出房间成功",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"respCode":&nbsp;1
+</span><span class="cline">
+</span><span class="cline">}</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<h2 id="查询房间">查询房间</h2>
+<p>url:<a href="http://39.107.84.0:8600/queryRoom?roomId=7" target="_blank" rel="noopener noreferrer">http://39.107.84.0:8600/queryRoom?roomId=7</a></p>
+<p>双方都已进入房间，返回：</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"data":&nbsp;{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"roomStatus":&nbsp;0,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"guestScore":&nbsp;690,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"hostScore":&nbsp;680,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"hostStatus":&nbsp;1,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"hostInfo":&nbsp;{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"score":&nbsp;110,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"winCnt":&nbsp;0,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"anonymous":&nbsp;false,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"faceId":&nbsp;7,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"userId":&nbsp;11,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"username":&nbsp;"123"
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"hostId":&nbsp;11,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"guestIndex":&nbsp;4,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"guestStatus":&nbsp;1,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"hostIndex":&nbsp;4,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"guestInfo":&nbsp;{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"score":&nbsp;0,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"winCnt":&nbsp;0,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"anonymous":&nbsp;false,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"faceId":&nbsp;11,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"userId":&nbsp;17,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"username":&nbsp;"Guest"
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"guestId":&nbsp;17,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"roomId":&nbsp;62
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;},
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"respCode":&nbsp;1
+</span><span class="cline">
+</span><span class="cline">}</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>未进入房间的用户，其信息将返回null，注意检查：</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"data":&nbsp;{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"roomStatus":&nbsp;0,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"guestScore":&nbsp;2,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"hostScore":&nbsp;45,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"hostStatus":&nbsp;1,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"hostInfo":&nbsp;{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"score":&nbsp;110,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"winCnt":&nbsp;0,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"anonymous":&nbsp;false,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"faceId":&nbsp;7,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"userId":&nbsp;11,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"username":&nbsp;"123"
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"hostId":&nbsp;123,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"guestIndex":&nbsp;1,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"guestStatus":&nbsp;1,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"hostIndex":&nbsp;1,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"guestInfo":&nbsp;null,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"guestId":&nbsp;665,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"roomId":&nbsp;54
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;},
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"respCode":&nbsp;1
+</span><span class="cline">
+</span><span class="cline">}</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<h2 id="更新自己的分数：">更新自己的分数：</h2>
+<p>url:<a href="http://39.107.84.0:8600/updateScore?roomId=6&amp;userId=2&amp;curScore=10" target="_blank" rel="noopener noreferrer">http://39.107.84.0:8600/updateScore?roomId=6&amp;userId=2&amp;curScore=10</a></p>
+<p>若游戏未结束，返回：</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"msg":&nbsp;"更新分数成功",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"respCode":&nbsp;1
+</span><span class="cline">
+</span><span class="cline">}</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>游戏结束，返回：</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"msg":&nbsp;"游戏已结束",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"respCode":&nbsp;2
+</span><span class="cline">
+</span><span class="cline">}</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<h2 id="根据房间获取题目">根据房间获取题目</h2>
+<p>url:<a href="http://39.107.84.0:8600/getQuestions?roomId=7" target="_blank" rel="noopener noreferrer">http://39.107.84.0:8600/getQuestions?roomId=7</a></p>
+<p>返回:</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"data":&nbsp;[
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"desp":&nbsp;"bre_st",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"chinese":&nbsp;null,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"answer":&nbsp;"A",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"action":&nbsp;"fill",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"choices":&nbsp;[
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"a",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"b",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"c",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"d"
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;],
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"qid":&nbsp;32
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"desp":&nbsp;"rumble",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"chinese":&nbsp;null,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"answer":&nbsp;"C",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"action":&nbsp;"tr",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"choices":&nbsp;[
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"弄皱",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"发牢骚",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"隆隆作响",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"没有正确答案"
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;],
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"qid":&nbsp;12
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"desp":&nbsp;"b_nana",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"chinese":&nbsp;null,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"answer":&nbsp;"A",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"action":&nbsp;"fill",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"choices":&nbsp;[
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"a",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"b",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"c",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"d"
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;],
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"qid":&nbsp;61
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"desp":&nbsp;"t_ial&nbsp;",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"chinese":&nbsp;null,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"answer":&nbsp;"B",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"action":&nbsp;"fill",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"choices":&nbsp;[
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"a",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"r",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"c",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"d"
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;],
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"qid":&nbsp;82
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"desp":&nbsp;"l_g&nbsp;",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"chinese":&nbsp;null,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"answer":&nbsp;"B",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"action":&nbsp;"fill",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"choices":&nbsp;[
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"a",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"e",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"c",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"d"
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;],
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"qid":&nbsp;64
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"desp":&nbsp;"_pple",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"chinese":&nbsp;null,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"answer":&nbsp;"A",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"action":&nbsp;"fill",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"choices":&nbsp;[
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"a",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"b",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"c",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"d"
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;],
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"qid":&nbsp;52
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"desp":&nbsp;"br_",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"chinese":&nbsp;null,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"answer":&nbsp;"A",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"action":&nbsp;"fill",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"choices":&nbsp;[
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"a",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"b",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"c",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"d"
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;],
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"qid":&nbsp;47
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"desp":&nbsp;"bet_er",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"chinese":&nbsp;null,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"answer":&nbsp;"D",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"action":&nbsp;"fill",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"choices":&nbsp;[
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"a",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"b",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"c",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"t"
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;],
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"qid":&nbsp;45
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"desp":&nbsp;"mixture",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"chinese":&nbsp;null,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"answer":&nbsp;"B",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"action":&nbsp;"tr",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"choices":&nbsp;[
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"混合",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"呻吟声",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"模型",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"方式"
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;],
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"qid":&nbsp;99
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"desp":&nbsp;"sc_ence&nbsp;",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"chinese":&nbsp;null,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"answer":&nbsp;"B",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"action":&nbsp;"fill",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"choices":&nbsp;[
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"a",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"i",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"c",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"d"
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;],
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"qid":&nbsp;75
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;],
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"respCode":&nbsp;1
+</span><span class="cline">
+</span><span class="cline">}</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<h2 id="游戏结束">游戏结束</h2>
+<p>url:<a href="http://39.107.84.0:8600/endGame?roomId=1" target="_blank" rel="noopener noreferrer">http://39.107.84.0:8600/endGame?roomId=1</a></p>
+<p>返回：</p>
+<p>{</p>
+<p>"msg":&nbsp;"游戏结束",</p>
+<p>"respCode":&nbsp;1</p>
+<p>}</p>
+<h2 id="修改密码">修改密码</h2>
+<p>url:<a href="http://39.107.84.0:8600/resetPassword" target="_blank" rel="noopener noreferrer">http://39.107.84.0:8600/resetPassword</a></p>
+<p>RequestBody:</p>
+<p>{</p>
+<p>"password":"123456",</p>
+<p>"username":"test",</p>
+<p>"newPassword":"111111"</p>
+<p>}</p>
+<h2 id="修改头像">修改头像</h2>
+<p>url:<a href="http://39.107.84.0:8600/changeFace?userId=1&amp;faceId=12" target="_blank" rel="noopener noreferrer">http://39.107.84.0:8600/changeFace?userId=1&amp;faceId=12</a></p>
+<p>返回:</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"msg":&nbsp;"更换头像成功",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"respCode":&nbsp;1
+</span><span class="cline">
+</span><span class="cline">}</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>若faceId大于20返回：</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"msg":&nbsp;"头像ID不合法，超出20",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"respCode":&nbsp;2
+</span><span class="cline">
+</span><span class="cline">}</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<h2 id="修改用户名">修改用户名</h2>
+<p>url:<a href="http://39.107.84.0:8600/changeUsername?userId=2&amp;username=xialekun" target="_blank" rel="noopener noreferrer">http://39.107.84.0:8600/changeUsername?userId=2&amp;username=xialekun</a></p>
+<p>若用户名被使用，返回：</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"msg":&nbsp;"用户名已存在",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"respCode":&nbsp;2
+</span><span class="cline">
+</span><span class="cline">}</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>若用户名未被使用，返回：</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"msg":&nbsp;"更改用户名成功",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"respCode":&nbsp;1
+</span><span class="cline">
+</span><span class="cline">}</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<h2 id="用户管理">用户管理</h2>
+<p>1.根据用户id获得用户的所有字段</p>
+<p>url <a href="http://39.107.84.0:8600/getAllMyInfo?userId=1" target="_blank" rel="noopener noreferrer">http://39.107.84.0:8600/getAllMyInfo?userId=1</a></p>
+<p>成功返回</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"userInfo":&nbsp;{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"score":&nbsp;10,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"password":&nbsp;"111111",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"winCnt":&nbsp;0,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"faceId":&nbsp;12,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"userId":&nbsp;1,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"username":&nbsp;"test"
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;},
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"respCode":&nbsp;1
+</span><span class="cline">
+</span><span class="cline">}</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>暂未定义错误返回</p>
+<h2 id="对战接口">对战接口</h2>
+<p>1.创建房间</p>
+<p>路径：/battle/new?id=1</p>
+<p>成功返回：房间信息，其中guestId若为-1则意味着受邀用户暂未进入房间</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"id":&nbsp;1204816586,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"creatorId":&nbsp;1,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"guestId":&nbsp;-1,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"creatorCredits":&nbsp;0,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"guestCredits":&nbsp;0,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"creatorQuestionIndex":&nbsp;0,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"guestQuestionIndex":&nbsp;0
+</span><span class="cline">
+</span><span class="cline">}</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<h2 id="受邀进入房间">受邀进入房间</h2>
+<p>路径：/battle/step_in?id=2&amp;battleId=1204816586</p>
+<p>路径中id是受邀用户的id，可以是已登录用户的id，也可以是未登录自动分配的id</p>
+<p>成功返回：</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"id":&nbsp;1204816586,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"creatorId":&nbsp;1,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"guestId":&nbsp;2,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"creatorCredits":&nbsp;0,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"guestCredits":&nbsp;0,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"creatorQuestionIndex":&nbsp;0,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"guestQuestionIndex":&nbsp;0
+</span><span class="cline">
+</span><span class="cline">}</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<h2 id="轮询接口，查询房间最新信息">轮询接口，查询房间最新信息</h2>
+<p>路径：/battle/refresh?id=1204816586</p>
+<p>成功返回：</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"id":&nbsp;54,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"creatorId":&nbsp;123,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"guestId":&nbsp;665,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"creatorCredits":&nbsp;45,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"guestCredits":&nbsp;500,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"creatorQuestionIndex":&nbsp;4,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"guestQuestionIndex":&nbsp;2,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"roomStatus":&nbsp;-1 //-3：房间已结束游戏；-1 异常中断退出；
+</span><span class="cline">
+</span><span class="cline">}</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<h2 id="问题列表接口">问题列表接口</h2>
+<p>Demo中的接口的路径、参数和返回信息与此处不同，不应使用Demo中的接口。</p>
+<p>路径：/getQuestions?roomId=54</p>
+<p>成功返回：</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">&nbsp;&nbsp;{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"data":&nbsp;[
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"desp":&nbsp;"b_nana",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"chinese":&nbsp;"香蕉",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"answer":&nbsp;"A",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"choices":&nbsp;[
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"a",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"b",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"c",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"d"
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;],
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"qid":&nbsp;1
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"desp":&nbsp;"b_nana",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"chinese":&nbsp;"香蕉",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"answer":&nbsp;"A",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"choices":&nbsp;[
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"a",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"b",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"c",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"d"
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;],
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"qid":&nbsp;3
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"desp":&nbsp;"b_nana",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"chinese":&nbsp;"香蕉",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"answer":&nbsp;"A",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"choices":&nbsp;[
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"a",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"b",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"c",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"d"
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;],
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"qid":&nbsp;4
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"desp":&nbsp;"b_nana",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"chinese":&nbsp;"香蕉",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"answer":&nbsp;"A",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"choices":&nbsp;[
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"a",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"b",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"c",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"d"
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;],
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"qid":&nbsp;7
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"desp":&nbsp;"b_nana",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"chinese":&nbsp;"香蕉",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"answer":&nbsp;"A",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"choices":&nbsp;[
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"a",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"b",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"c",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"d"
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;],
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"qid":&nbsp;9
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;],
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"respCode":&nbsp;1
+</span><span class="cline">
+</span><span class="cline">}</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>5.更新分数</p>
+<p>路径：/battle/update/credit?user=1&amp;battle=1204816586&amp;total=67</p>
+<p>暂无错误返回，如果出错那就是http错误。</p>
+<p>成功返回：</p>
+<p>{</p>
+<p>"msg":"success",</p>
+<p>"respCode":1</p>
+<p>}</p>
+<p>6.结束对战，保存历史分数</p>
+<p>成功访问后，房间状态会变为-1</p>
+<p>路径：/battle/saveScore?id=1&amp;battleId=1234123</p>
+<p>成功返回：用户的所有字段</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"userInfo":&nbsp;{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"score":&nbsp;90,//最新分数
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"winCnt":&nbsp;0,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"anonymous":&nbsp;false,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"faceId":&nbsp;15,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"userId":&nbsp;9,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"username":&nbsp;"LOMO"
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;},
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"respCode":&nbsp;1
+</span><span class="cline">
+</span><span class="cline">}</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>7.获得一个用户id</p>
+<p>路径：/getAnonymousId</p>
+<p>无需任何参数</p>
+<p>成功返回：</p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"msg":&nbsp;"成功",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"userInfo":&nbsp;{
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"score":&nbsp;0,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"password":&nbsp;"Guest",
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"winCnt":&nbsp;0,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"faceId":&nbsp;9,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"userId":&nbsp;15,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"username":&nbsp;"Guest"
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;},
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"userId":&nbsp;15,
+</span><span class="cline">
+</span><span class="cline">&nbsp;&nbsp;&nbsp;&nbsp;"respCode":&nbsp;1
+</span><span class="cline">
+</span><span class="cline">}</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+</article><nav class="detail-nav" aria-label="文章导航"><a class="nav-prev" href="posts//"><span class="nav-dir">← 上一篇</span><span class="nav-title">600MEA关闭IPv6防火墙的命令</span></a><a class="nav-next" href="posts//"><span class="nav-dir">下一篇 →</span><span class="nav-title">在Windows10上使用Vmware和virtualbox请关闭微软的虚拟化功能</span></a></nav><div class="detail-foot"><a href="index.html">← 返回列表</a><div class="share-platforms" role="group" aria-label="分享到"><a class="share-platform share-weibo" href="https://service.weibo.com/share/share.php?url=http%3A%2F%2Flocalhost%2Fposts%2F2020-12-25-%25E3%2580%258A%25E7%2594%259F%25E8%259A%259D%25E5%258D%2595%25E8%25AF%258D%25E3%2580%258B%25E9%25A1%25B9%25E7%259B%25AE%25E6%2596%2587%25E6%25A1%25A3%2F&amp;title=%E3%80%8A%E7%94%9F%E8%9A%9D%E5%8D%95%E8%AF%8D%E3%80%8B%E9%A1%B9%E7%9B%AE%E6%96%87%E6%A1%A3" target="_blank" rel="noopener">微博</a><a class="share-platform share-qq" href="https://connect.qq.com/widget/shareqq/index.html?url=http%3A%2F%2Flocalhost%2Fposts%2F2020-12-25-%25E3%2580%258A%25E7%2594%259F%25E8%259A%259D%25E5%258D%2595%25E8%25AF%258D%25E3%2580%258B%25E9%25A1%25B9%25E7%259B%25AE%25E6%2596%2587%25E6%25A1%25A3%2F&amp;title=%E3%80%8A%E7%94%9F%E8%9A%9D%E5%8D%95%E8%AF%8D%E3%80%8B%E9%A1%B9%E7%9B%AE%E6%96%87%E6%A1%A3&amp;summary=%E3%80%8A%E7%94%9F%E8%9A%9D%E5%8D%95%E8%AF%8D%E3%80%8B%E9%A1%B9%E7%9B%AE%E6%96%87%E6%A1%A3" target="_blank" rel="noopener">QQ</a><a class="share-platform share-telegram" href="https://t.me/share/url?url=http%3A%2F%2Flocalhost%2Fposts%2F2020-12-25-%25E3%2580%258A%25E7%2594%259F%25E8%259A%259D%25E5%258D%2595%25E8%25AF%258D%25E3%2580%258B%25E9%25A1%25B9%25E7%259B%25AE%25E6%2596%2587%25E6%25A1%25A3%2F&amp;text=%E3%80%8A%E7%94%9F%E8%9A%9D%E5%8D%95%E8%AF%8D%E3%80%8B%E9%A1%B9%E7%9B%AE%E6%96%87%E6%A1%A3" target="_blank" rel="noopener">Telegram</a><a class="share-platform share-x" href="https://twitter.com/intent/tweet?url=http%3A%2F%2Flocalhost%2Fposts%2F2020-12-25-%25E3%2580%258A%25E7%2594%259F%25E8%259A%259D%25E5%258D%2595%25E8%25AF%258D%25E3%2580%258B%25E9%25A1%25B9%25E7%259B%25AE%25E6%2596%2587%25E6%25A1%25A3%2F&amp;text=%E3%80%8A%E7%94%9F%E8%9A%9D%E5%8D%95%E8%AF%8D%E3%80%8B%E9%A1%B9%E7%9B%AE%E6%96%87%E6%A1%A3" target="_blank" rel="noopener">X</a><a class="share-platform share-email" href="mailto:?subject=%E3%80%8A%E7%94%9F%E8%9A%9D%E5%8D%95%E8%AF%8D%E3%80%8B%E9%A1%B9%E7%9B%AE%E6%96%87%E6%A1%A3&amp;body=http%3A%2F%2Flocalhost%2Fposts%2F2020-12-25-%25E3%2580%258A%25E7%2594%259F%25E8%259A%259D%25E5%258D%2595%25E8%25AF%258D%25E3%2580%258B%25E9%25A1%25B9%25E7%259B%25AE%25E6%2596%2587%25E6%25A1%25A3%2F" target="" rel="noopener">邮件</a></div><span class="detail-foot-actions"><button type="button" class="link-copy">分享</button><a href="http://localhost/posts/2020-12-25-%E3%80%8A%E7%94%9F%E8%9A%9D%E5%8D%95%E8%AF%8D%E3%80%8B%E9%A1%B9%E7%9B%AE%E6%96%87%E6%A1%A3/" class="link-copy">复制链接</a><button type="button" class="link-copy">复制原文</button><a href="https://github.com/idealisan/real-life-notes/blob/main/content/notes/2020-12-25-《生蚝单词》项目文档.md" target="_blank" rel="noopener">源文件</a></span></div><section class="post-comments" aria-label="评论"><h2 class="comments-title">评论</h2><div class="comments-status">评论加载失败：blocked</div><div class="comments-controls"><div class="comments-sort" role="group" aria-label="评论排序"><button type="button" class="sort-btn active" data-sort="desc">最新</button><button type="button" class="sort-btn" data-sort="asc">最早</button></div></div><div class="comment-issue-body"></div><div class="comments-list"></div><button type="button" class="comments-more" style="display: none;">加载更多评论</button></section></main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span id="footerText">Powered by Real Life Notes</span>
+      <span class="footer-sep">·</span>
+      <a href="content/rss.xml" rel="alternate">订阅 RSS</a>
+      <span class="footer-sep">·</span>
+      <a href="index.html?view=archive">归档</a>
+      <span class="footer-sep">·</span>
+      <a href="index.html?view=tags">标签</a>
+      <span class="footer-sep">·</span>
+      <a href="#" id="randomPost">随机一篇</a>
+      <span class="footer-sep">·</span>
+      <a href="admin/" rel="nofollow">管理</a>
+    </div>
+  </footer>
+
+  <noscript>首屏文章可直接浏览；搜索、筛选等交互需要启用 JavaScript。</noscript>
+
+  <button id="backTop" class="back-top" type="button" aria-label="回到顶部" hidden=""><span class="up-arrow">↑</span></button>
+
+  <nav class="tab-bar" aria-label="底部导航">
+    <a class="tab-bar-item is-active" data-tab="home" href="index.html">
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M9 22V12h6v10"></path></svg></span><span>首页</span>
+    </a>
+    <a class="tab-bar-item" data-tab="archive" href="index.html?view=archive">
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4"></rect><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"></path><path d="M10 12h4"></path></svg></span><span>归档</span>
+    </a>
+    <a class="tab-bar-item" data-tab="tags" href="index.html?view=tags">
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0l-7.2-7.2A2 2 0 0 1 3 12V5a2 2 0 0 1 2-2h7a2 2 0 0 1 1.4.6l7.2 7.2a2 2 0 0 1 0 2.6z"></path><circle cx="8.5" cy="8.5" r="1.5"></circle></svg></span><span>标签</span>
+    </a>
+    <a class="tab-bar-item" data-tab="admin" href="admin/" rel="nofollow">
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>管理</span>
+    </a>
+  </nav>
+
+  <script src="assets/vendor/marked.min.js"></script>
+  <script src="assets/vendor/purify.min.js"></script>
+  <script src="assets/vendor/katex/katex.min.js"></script>
+  <script src="assets/vendor/hljs/highlight.min.js"></script>
+  <script src="assets/v1795846305/crypto.js"></script>
+  <script src="assets/v1795846305/md.js"></script>
+  <script src="assets/v1795846305/site.js"></script>
+
+
+</body></html>

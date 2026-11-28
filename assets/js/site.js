@@ -26,7 +26,10 @@
     return node;
   }
 
-  var MODE = location.pathname.split('/').pop() === 'post.html' ? 'post' : 'list';
+  var PATH_SEGS = location.pathname.split('/').filter(Boolean);
+  var PATH_PREV = PATH_SEGS[PATH_SEGS.length - 2] || '';
+  var PATH_LAST = PATH_SEGS[PATH_SEGS.length - 1] || '';
+  var MODE = (PATH_LAST === 'post.html' || PATH_PREV === 'posts') ? 'post' : 'list';
 
   var state = {
     config: DEFAULT_CONFIG,
@@ -35,7 +38,8 @@
     cat: null,
     q: '',
     page: 1,
-    p: null
+    p: null,
+    pSlug: null
   };
 
   function parseParams() {
@@ -46,17 +50,47 @@
     state.page = parseInt(sp.get('page'), 10);
     if (!state.page || state.page < 1) state.page = 1;
     state.p = sp.get('p');
+    state.pSlug = null;
+    /* 全量静态化后的真实路径优先；旧查询参数仍然可用 */
+    var route = document.body && document.body.getAttribute('data-rln-route');
+    var val = (document.body && document.body.getAttribute('data-rln-value')) || '';
+    if (route === 'post') state.pSlug = val;
+    else if (route === 'page') state.page = parseInt(val, 10) || 1;
+    else if (route === 'archive') { state.view = 'archive'; state.cat = null; state.q = ''; }
+    else if (route === 'tags-index') { state.view = 'tags'; state.cat = null; state.q = ''; }
+    else if (route === 'cat') { state.cat = val; state.view = null; state.q = ''; }
+    else if (route === 'tag') { state.q = val; state.cat = null; state.view = null; }
+    else if (PATH_PREV === 'posts') state.pSlug = decodeURIComponent(PATH_LAST);
+    else if (PATH_PREV === 'page') state.page = parseInt(decodeURIComponent(PATH_LAST), 10) || 1;
+    else if (PATH_LAST === 'archive') { state.view = 'archive'; state.cat = null; state.q = ''; }
+    else if (PATH_LAST === 'tags') { state.view = 'tags'; state.cat = null; state.q = ''; }
+    else if (PATH_PREV === 'cat') { state.cat = decodeURIComponent(PATH_LAST); state.view = null; state.q = ''; }
+    else if (PATH_PREV === 'tags') { state.q = decodeURIComponent(PATH_LAST); state.cat = null; state.view = null; }
+  }
+
+  function postSlug(p) {
+    return p.slug || String(p.path || '').split('/').pop().replace(/\.md$/, '');
+  }
+  function postUrl(p) { return 'posts/' + encodeURIComponent(postSlug(p)) + '/'; }
+  function catUrl(key) { return key ? 'cat/' + encodeURIComponent(key) + '/' : 'index.html'; }
+  function tagUrl(t) { return 'tags/' + encodeURIComponent(t) + '/'; }
+  function resolvePostSlug() {
+    if (!state.pSlug) return;
+    var target = state.pSlug;
+    for (var i = 0; i < state.posts.length; i++) {
+      var p = state.posts[i];
+      if (p.slug === target || postSlug(p) === target) { state.p = p.path; return; }
+    }
+    state.p = null;
   }
 
   function buildListUrl(pageOverride) {
     var p = pageOverride || state.page;
-    var parts = [];
-    if (state.view === 'archive') parts.push('view=archive');
-    if (state.view === 'tags') parts.push('view=tags');
-    if (state.cat) parts.push('cat=' + encodeURIComponent(state.cat));
-    if (state.q) parts.push('q=' + encodeURIComponent(state.q));
-    if (p > 1) parts.push('page=' + p);
-    return 'index.html' + (parts.length ? '?' + parts.join('&') : '');
+    if (state.cat) return catUrl(state.cat) + (p > 1 ? '?page=' + p : '');
+    if (state.q) return tagUrl(state.q) + (p > 1 ? '?page=' + p : '');
+    if (state.view === 'archive') return 'archive/' + (p > 1 ? '?page=' + p : '');
+    if (state.view === 'tags') return 'tags/' + (p > 1 ? '?page=' + p : '');
+    return p > 1 ? 'page/' + p + '/' : 'index.html';
   }
 
   var els = {
@@ -282,7 +316,7 @@
 
   /* ---------- 分类导航（真实链接 + 真实导航） ---------- */
   function catLink(key, label) {
-    var href = 'index.html' + (key ? '?cat=' + encodeURIComponent(key) : '');
+    var href = catUrl(key);
     return el('a', {
       class: state.cat === key ? 'active' : '',
       href: href,
@@ -481,7 +515,7 @@
   function postCard(p) {
     var mins = (typeof p.content === 'string' && p.content.trim()) ? wordCounts(p.content.replace(/\s+/g, ' ').trim()).minutes : null;
     var cover = p.cover ? el('img', { class: 'post-card-cover', src: p.cover, alt: '', loading: 'lazy', decoding: 'async' }) : null;
-    return el('a', { class: 'post-card' + (cover ? ' has-cover' : ''), href: 'post.html?p=' + encodeURIComponent(p.path) }, [
+    return el('a', { class: 'post-card' + (cover ? ' has-cover' : ''), href: postUrl(p.path) }, [
       cover,
       el('div', { class: 'post-card-meta' }, [
         el('span', { class: 'cat-badge', text: (state.config.categories[p.category] || {}).label || p.category }),
@@ -496,7 +530,7 @@
   }
 
   function tagLink(t) {
-    var href = 'index.html?q=' + encodeURIComponent(t);
+    var href = tagUrl(t);
     return el('a', {
       class: 'tag', href: href, text: t,
       onClick: function (e) {
@@ -619,7 +653,7 @@
         if (post) {
           span = document.createElement('a');
           span.className = 'wl';
-          span.href = 'post.html?p=' + encodeURIComponent(post.path);
+          span.href = postUrl(post.path);
         } else {
           span = document.createElement('span');
           span.className = 'wl wl-missing';
@@ -837,7 +871,7 @@
     var items = [home];
     if (catKey) {
       items.push(el('span', { class: 'crumb-sep', 'aria-hidden': 'true', text: '/' }));
-      items.push(el('a', { href: 'index.html?cat=' + encodeURIComponent(catKey), text: cat.label || catKey || '未分类' }));
+      items.push(el('a', { href: catUrl(catKey), text: cat.label || catKey || '未分类' }));
     }
     items.push(el('span', { class: 'crumb-sep', 'aria-hidden': 'true', text: '/' }));
     items.push(el('span', { class: 'crumb-current', 'aria-current': 'page', text: title }));
@@ -850,7 +884,7 @@
       if (catKey) {
         list.push({
           '@type': 'ListItem', position: 2, name: cat.label || catKey || '未分类',
-          item: new URL('index.html?cat=' + encodeURIComponent(catKey), base).href
+          item: new URL(catUrl(catKey), base).href
         });
       }
       list.push({ '@type': 'ListItem', position: list.length + 1, name: title });
@@ -945,7 +979,7 @@
       el('div', { class: 'detail-meta' }, [
         isPrivate
           ? el('span', { class: 'cat-badge cat-private', text: '私密' })
-          : (catKey ? el('a', { class: 'cat-badge', href: 'index.html?cat=' + encodeURIComponent(catKey), text: cat.label || catKey || '未分类' })
+          : (catKey ? el('a', { class: 'cat-badge', href: catUrl(catKey), text: cat.label || catKey || '未分类' })
             : el('span', { class: 'cat-badge', text: '未分类' })),
         meta.date ? el('time', { datetime: meta.date, text: md.formatDate(meta.date) }) : null,
         meta.updated ? el('span', { text: '· 更新于 ' + md.fullDate(meta.updated) }) : null,
@@ -966,7 +1000,7 @@
         els.view.appendChild(el('section', { class: 'backlinks' }, [
           el('h2', { class: 'backlinks-title', text: '反向链接' }),
           el('ul', { class: 'backlinks-list' }, bl.map(function (p) {
-            return el('li', {}, [el('a', { href: 'post.html?p=' + encodeURIComponent(p.path), text: p.title || p.path })]);
+            return el('li', {}, [el('a', { href: postUrl(p.path), text: p.title || p.path })]);
           }))
         ]));
       }
@@ -1228,11 +1262,11 @@
     var prev = idx > 0 ? published[idx - 1] : null;
     var next = idx !== -1 && idx < published.length - 1 ? published[idx + 1] : null;
     return el('nav', { class: 'detail-nav', 'aria-label': '文章导航' }, [
-      prev ? el('a', { class: 'nav-prev', href: 'post.html?p=' + encodeURIComponent(prev.path) }, [
+      prev ? el('a', { class: 'nav-prev', href: postUrl(prev.path) }, [
         el('span', { class: 'nav-dir', text: '← 上一篇' }),
         el('span', { class: 'nav-title', text: prev.title })
       ]) : el('span', { class: 'nav-prev is-empty' }),
-      next ? el('a', { class: 'nav-next', href: 'post.html?p=' + encodeURIComponent(next.path) }, [
+      next ? el('a', { class: 'nav-next', href: postUrl(next.path) }, [
         el('span', { class: 'nav-dir', text: '下一篇 →' }),
         el('span', { class: 'nav-title', text: next.title })
       ]) : el('span', { class: 'nav-next is-empty' })
@@ -1454,7 +1488,7 @@
     return el('div', { class: 'related-posts' }, [
       el('h3', { class: 'related-title', text: '相关文章' }),
       el('ul', {}, rel.map(function (r) {
-        return el('li', {}, [el('a', { href: 'post.html?p=' + encodeURIComponent(r.p.path), text: r.p.title })]);
+        return el('li', {}, [el('a', { href: postUrl(r.p.path), text: r.p.title })]);
       }))
     ]);
   }
@@ -1528,7 +1562,7 @@
       var pub = state.posts.filter(isListed);
       if (!pub.length) return;
       var p = pub[Math.floor(Math.random() * pub.length)];
-      window.location.href = 'post.html?p=' + encodeURIComponent(p.path);
+      window.location.href = postUrl(p.path);
     });
   }
 
@@ -1637,7 +1671,7 @@
           return el('li', {}, [
             el('div', { class: 'archive-item-title' }, [
               p.pinned ? el('span', { class: 'pin-badge', text: '置顶' }) : null,
-              el('a', { href: 'post.html?p=' + encodeURIComponent(p.path), text: p.title })
+              el('a', { href: postUrl(p.path), text: p.title })
             ]),
             el('div', { class: 'archive-item-meta' }, [
               el('time', { datetime: p.date, text: (p.date || '').slice(0, 10) }),
@@ -1673,7 +1707,7 @@
       return;
     }
     els.view.appendChild(el('div', { class: 'tags-cloud' }, keys.map(function (t) {
-      var href = 'index.html?q=' + encodeURIComponent(t);
+      var href = tagUrl(t);
       return el('a', {
         class: 'tag', href: href, text: t + ' · ' + counts[t],
         onClick: function (e) {
@@ -1685,6 +1719,7 @@
   }
 
   function render() {
+    if (state.pSlug && !state.p) resolvePostSlug();
     renderCats();
     updateTabBar();
     if (tocObserver) { tocObserver.disconnect(); tocObserver = null; }
@@ -1745,6 +1780,7 @@
         var snap = JSON.parse(snapEl.textContent);
         applyConfig(snap.config);
         state.posts = Array.isArray(snap.posts) ? snap.posts : [];
+        resolvePostSlug();
         render();
         snapshotRendered = true;
       } catch (e) {}
@@ -1759,16 +1795,17 @@
     }).then(function (index) {
       if (!index || !Array.isArray(index.posts)) {
         /* 拉取失败时不要用空索引覆盖已渲染的预渲染快照 */
-        if (snapshotRendered) return;
+        if (snapshotRendered || document.body.getAttribute('data-prerendered')) return;
         state.posts = [];
         render();
         return;
       }
       state.posts = index.posts;
+      resolvePostSlug();
       render();
     }).catch(function () {
       /* 已有预渲染内容时保留它，弱网/离线也能继续浏览首屏与分页 */
-      if (snapshotRendered) return;
+      if (snapshotRendered || document.body.getAttribute('data-prerendered')) return;
       els.view.textContent = '';
       els.view.appendChild(el('div', { class: 'notice notice-error' }, [
         '无法加载内容索引 content/index.json。请确认文件存在。'

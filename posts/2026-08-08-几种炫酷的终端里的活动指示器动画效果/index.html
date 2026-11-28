@@ -1,0 +1,578 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f2f2f7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Real Life Notes">
+  <meta name="robots" content="index, follow">
+  <link rel="alternate" type="application/rss+xml" title="Real Life Notes" href="content/rss.xml">
+  <meta name="description" content="模拟Windows 7 OOBE阶段黑屏的下方光斑的动画： https://chatgpt.com/share/6a75f8ef-3c4c-83ee-a67b-543479a0a3c8 https://chatgpt.com/share/6a75f910-2ed8-83e8-a833-dbfc9ad">
+  <meta name="referrer" content="no-referrer">
+  <meta property="og:site_name" content="Real Life Notes">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="几种炫酷的终端里的活动指示器动画效果 · Real Life Notes">
+  <meta property="og:description" content="模拟Windows 7 OOBE阶段黑屏的下方光斑的动画： https://chatgpt.com/share/6a75f8ef-3c4c-83ee-a67b-543479a0a3c8 https://chatgpt.com/share/6a75f910-2ed8-83e8-a833-dbfc9ad">
+  <meta property="og:url" content="http://localhost/posts/2026-08-08-%E5%87%A0%E7%A7%8D%E7%82%AB%E9%85%B7%E7%9A%84%E7%BB%88%E7%AB%AF%E9%87%8C%E7%9A%84%E6%B4%BB%E5%8A%A8%E6%8C%87%E7%A4%BA%E5%99%A8%E5%8A%A8%E7%94%BB%E6%95%88%E6%9E%9C/">
+  <meta property="og:image" content="http://localhost/posts/2026-08-08-%E5%87%A0%E7%A7%8D%E7%82%AB%E9%85%B7%E7%9A%84%E7%BB%88%E7%AB%AF%E9%87%8C%E7%9A%84%E6%B4%BB%E5%8A%A8%E6%8C%87%E7%A4%BA%E5%99%A8%E5%8A%A8%E7%94%BB%E6%95%88%E6%9E%9C/content/images/wp-2026-08-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="几种炫酷的终端里的活动指示器动画效果 · Real Life Notes">
+  <meta name="twitter:description" content="">
+  <meta name="twitter:image" content="http://localhost/posts/2026-08-08-%E5%87%A0%E7%A7%8D%E7%82%AB%E9%85%B7%E7%9A%84%E7%BB%88%E7%AB%AF%E9%87%8C%E7%9A%84%E6%B4%BB%E5%8A%A8%E6%8C%87%E7%A4%BA%E5%99%A8%E5%8A%A8%E7%94%BB%E6%95%88%E6%9E%9C/content/images/wp-2026-08-image.png">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.github.com; font-src 'self'; base-uri 'self'; form-action 'self'">
+  <title>几种炫酷的终端里的活动指示器动画效果 · Real Life Notes</title>
+  <link rel="icon" href="assets/icon.svg?v=2">
+  <link rel="preconnect" href="https://api.github.com" crossorigin="">
+  <link rel="stylesheet" href="assets/v1795846305/base.css">
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="assets/vendor/hljs/github.min.css" data-hljs="light" media="(prefers-color-scheme: light)">
+  <link rel="stylesheet" href="assets/vendor/hljs/github-dark.min.css" data-hljs="dark" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="assets/v1795846305/site.css">
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="content/rss.xml">
+  <script src="assets/v1795846305/theme.js"></script>
+<link rel="canonical" href="http://localhost/posts/2026-08-08-%E5%87%A0%E7%A7%8D%E7%82%AB%E9%85%B7%E7%9A%84%E7%BB%88%E7%AB%AF%E9%87%8C%E7%9A%84%E6%B4%BB%E5%8A%A8%E6%8C%87%E7%A4%BA%E5%99%A8%E5%8A%A8%E7%94%BB%E6%95%88%E6%9E%9C/"><script type="application/ld+json" id="jsonld">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost/posts/2026-08-08-%E5%87%A0%E7%A7%8D%E7%82%AB%E9%85%B7%E7%9A%84%E7%BB%88%E7%AB%AF%E9%87%8C%E7%9A%84%E6%B4%BB%E5%8A%A8%E6%8C%87%E7%A4%BA%E5%99%A8%E5%8A%A8%E7%94%BB%E6%95%88%E6%9E%9C/"},"headline":"几种炫酷的终端里的活动指示器动画效果","image":"http://localhost/posts/2026-08-08-%E5%87%A0%E7%A7%8D%E7%82%AB%E9%85%B7%E7%9A%84%E7%BB%88%E7%AB%AF%E9%87%8C%E7%9A%84%E6%B4%BB%E5%8A%A8%E6%8C%87%E7%A4%BA%E5%99%A8%E5%8A%A8%E7%94%BB%E6%95%88%E6%9E%9C/content/images/wp-2026-08-image.png","datePublished":"2026-08-08T07:25:04+08:00","dateModified":"2026-08-08T07:25:04+08:00","description":"模拟Windows 7 OOBE阶段黑屏的下方光斑的动画： https://chatgpt.com/share/6a75f8ef-3c4c-83ee-a67b-543479a0a3c8 https://chatgpt.com/share/6a75f910-2ed8-83e8-a833-dbfc9adc64be <!DOCTYPE html> <html> <head> <style> html,b","author":{"@type":"Person","name":"Real Life Notes"},"publisher":{"@type":"Organization","name":"Real Life Notes"}}</script><script type="application/ld+json" id="jsonld-breadcrumb">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"http://localhost/posts/2026-08-08-%E5%87%A0%E7%A7%8D%E7%82%AB%E9%85%B7%E7%9A%84%E7%BB%88%E7%AB%AF%E9%87%8C%E7%9A%84%E6%B4%BB%E5%8A%A8%E6%8C%87%E7%A4%BA%E5%99%A8%E5%8A%A8%E7%94%BB%E6%95%88%E6%9E%9C/index.html"},{"@type":"ListItem","position":2,"name":"笔记","item":"http://localhost/posts/2026-08-08-%E5%87%A0%E7%A7%8D%E7%82%AB%E9%85%B7%E7%9A%84%E7%BB%88%E7%AB%AF%E9%87%8C%E7%9A%84%E6%B4%BB%E5%8A%A8%E6%8C%87%E7%A4%BA%E5%99%A8%E5%8A%A8%E7%94%BB%E6%95%88%E6%9E%9C/cat/notes/"},{"@type":"ListItem","position":3,"name":"几种炫酷的终端里的活动指示器动画效果"}]}</script></head>
+<body data-prerendered="1">
+  <div id="readingProgress" class="reading-progress" aria-hidden="true" style="width: 0%;"></div>
+  <a class="skip-link" href="#view">跳到正文</a>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="index.html" aria-label="首页">
+        <img src="assets/icon.svg?v=2" alt="" class="brand-icon" aria-hidden="true">
+        <span id="siteTitle">Real Life Notes</span>
+      </a>
+      <nav class="cat-nav" id="catNav" aria-label="分类导航"><a class="active" href="index.html">全部</a><a class="" href="cat/notes/">笔记</a><a class="" href="cat/life/">生活</a><a class="" href="cat/work/">工作</a></nav>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="切换主题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"></path></svg></button>
+    </div>
+  </header>
+
+  <main class="container" id="view" tabindex="-1"><nav class="breadcrumb" aria-label="面包屑导航"><a href="index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="cat/notes/">笔记</a><span class="crumb-sep" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">几种炫酷的终端里的活动指示器动画效果</span></nav><div class="detail-head"><h1 class="detail-title">几种炫酷的终端里的活动指示器动画效果</h1><div class="detail-meta"><a class="cat-badge" href="cat/notes/">笔记</a><time datetime="2026-08-08T07:25:04+08:00">2026年8月8日</time><span>· 更新于 2026年8月8日 07:25</span><span>· 520 字 · 约 1 分钟</span><button type="button" class="read-ctl-btn" aria-label="调整字号" aria-expanded="false" title="调整字号"><span class="read-ctl-icon">Aa</span></button></div></div><div class="read-slider-row" hidden=""><button type="button" class="read-reset" aria-label="恢复默认字号" title="恢复默认字号">↺</button><input type="range" class="read-slider" min="0" max="250" step="1" value="50" aria-label="阅读字号"><span class="read-label">1.00×</span></div><article class="detail-body" style="font-size: 1em; line-height: 1.65;"><p>模拟Windows 7 OOBE阶段黑屏的下方光斑的动画：</p>
+<p><a href="https://chatgpt.com/share/6a75f8ef-3c4c-83ee-a67b-543479a0a3c8" target="_blank" rel="noopener noreferrer">https://chatgpt.com/share/6a75f8ef-3c4c-83ee-a67b-543479a0a3c8</a></p>
+<p><a href="https://chatgpt.com/share/6a75f910-2ed8-83e8-a833-dbfc9adc64be" target="_blank" rel="noopener noreferrer">https://chatgpt.com/share/6a75f910-2ed8-83e8-a833-dbfc9adc64be</a></p>
+<p><img alt="" src="content/images/wp-2026-08-image.png" loading="lazy" decoding="async"></p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">&lt;!DOCTYPE html&gt;
+</span><span class="cline">&lt;html&gt;
+</span><span class="cline">&lt;head&gt;
+</span><span class="cline">
+</span><span class="cline">&lt;style&gt;
+</span><span class="cline">
+</span><span class="cline">html,body{
+</span><span class="cline">    margin:0;
+</span><span class="cline">    height:100%;
+</span><span class="cline">    background:#000;
+</span><span class="cline">    display:flex;
+</span><span class="cline">    justify-content:center;
+</span><span class="cline">    align-items:center;
+</span><span class="cline">}
+</span><span class="cline">
+</span><span class="cline">#bar{
+</span><span class="cline">
+</span><span class="cline">    font-family:
+</span><span class="cline">    Consolas,
+</span><span class="cline">    "Cascadia Mono",
+</span><span class="cline">    monospace;
+</span><span class="cline">
+</span><span class="cline">    font-size:22px;
+</span><span class="cline">
+</span><span class="cline">    letter-spacing:1px;
+</span><span class="cline">
+</span><span class="cline">}
+</span><span class="cline">
+</span><span class="cline">span{
+</span><span class="cline">    display:inline-block;
+</span><span class="cline">}
+</span><span class="cline">
+</span><span class="cline">&lt;/style&gt;
+</span><span class="cline">
+</span><span class="cline">&lt;/head&gt;
+</span><span class="cline">
+</span><span class="cline">&lt;body&gt;
+</span><span class="cline">
+</span><span class="cline">&lt;div id="bar"&gt;&lt;/div&gt;
+</span><span class="cline">
+</span><span class="cline">&lt;script&gt;
+</span><span class="cline">
+</span><span class="cline">const bar=document.getElementById("bar");
+</span><span class="cline">
+</span><span class="cline">/*
+</span><span class="cline">    可调参数
+</span><span class="cline">
+</span><span class="cline">*/
+</span><span class="cline">
+</span><span class="cline">const chars=50;
+</span><span class="cline">
+</span><span class="cline">/*
+</span><span class="cline">    静态背景范围
+</span><span class="cline">
+</span><span class="cline">*/
+</span><span class="cline">
+</span><span class="cline">const backgroundStart=0.10;
+</span><span class="cline">const backgroundEnd=0.90;
+</span><span class="cline">
+</span><span class="cline">/*
+</span><span class="cline">    动画运行范围
+</span><span class="cline">
+</span><span class="cline">*/
+</span><span class="cline">
+</span><span class="cline">const animationStart=0.10;
+</span><span class="cline">const animationEnd=0.90;
+</span><span class="cline">
+</span><span class="cline">let cells=[];
+</span><span class="cline">
+</span><span class="cline">for(let i=0;i&lt;chars;i++){
+</span><span class="cline">
+</span><span class="cline">    let s=document.createElement("span");
+</span><span class="cline">
+</span><span class="cline">    s.textContent="█";
+</span><span class="cline">
+</span><span class="cline">    bar.appendChild(s);
+</span><span class="cline">
+</span><span class="cline">    cells.push(s);
+</span><span class="cline">
+</span><span class="cline">}
+</span><span class="cline">
+</span><span class="cline">let frame=0;
+</span><span class="cline">
+</span><span class="cline">function gaussian(x,c,w){
+</span><span class="cline">
+</span><span class="cline">    return Math.exp(
+</span><span class="cline">        -Math.pow(
+</span><span class="cline">            (x-c)/w,
+</span><span class="cline">            2
+</span><span class="cline">        )
+</span><span class="cline">    );
+</span><span class="cline">
+</span><span class="cline">}
+</span><span class="cline">
+</span><span class="cline">/*
+</span><span class="cline">    静态背景层
+</span><span class="cline">
+</span><span class="cline">*/
+</span><span class="cline">
+</span><span class="cline">function background(x){
+</span><span class="cline">
+</span><span class="cline">    if(
+</span><span class="cline">        x&lt;=backgroundStart ||
+</span><span class="cline">        x&gt;=backgroundEnd
+</span><span class="cline">    ){
+</span><span class="cline">
+</span><span class="cline">        return 0;
+</span><span class="cline">
+</span><span class="cline">    }
+</span><span class="cline">
+</span><span class="cline">    let t=
+</span><span class="cline">    (x-backgroundStart)/
+</span><span class="cline">    (backgroundEnd-backgroundStart);
+</span><span class="cline">
+</span><span class="cline">    return Math.pow(
+</span><span class="cline">        Math.sin(Math.PI*t),
+</span><span class="cline">        3
+</span><span class="cline">    )
+</span><span class="cline">    *
+</span><span class="cline">    0.18;
+</span><span class="cline">
+</span><span class="cline">}
+</span><span class="cline">
+</span><span class="cline">function render(){
+</span><span class="cline">
+</span><span class="cline">    let phase=
+</span><span class="cline">    (frame%300)/300;
+</span><span class="cline">
+</span><span class="cline">    /*
+</span><span class="cline">        动态光晕位置
+</span><span class="cline">
+</span><span class="cline">        映射到指定范围
+</span><span class="cline">
+</span><span class="cline">    */
+</span><span class="cline">
+</span><span class="cline">    let pos=
+</span><span class="cline">    animationStart+
+</span><span class="cline">    phase*
+</span><span class="cline">    (
+</span><span class="cline">        animationEnd-
+</span><span class="cline">        animationStart
+</span><span class="cline">    );
+</span><span class="cline">
+</span><span class="cline">    /*
+</span><span class="cline">        光晕生命周期
+</span><span class="cline">
+</span><span class="cline">    */
+</span><span class="cline">
+</span><span class="cline">    let life=
+</span><span class="cline">    Math.exp(
+</span><span class="cline">        -Math.pow(
+</span><span class="cline">            (phase-0.55)/0.22,
+</span><span class="cline">            2
+</span><span class="cline">        )
+</span><span class="cline">    );
+</span><span class="cline">
+</span><span class="cline">    for(let i=0;i&lt;chars;i++){
+</span><span class="cline">
+</span><span class="cline">        let x=
+</span><span class="cline">        i/(chars-1);
+</span><span class="cline">
+</span><span class="cline">        /*
+</span><span class="cline">            背景
+</span><span class="cline">
+</span><span class="cline">        */
+</span><span class="cline">
+</span><span class="cline">        let base=
+</span><span class="cline">        background(x);
+</span><span class="cline">
+</span><span class="cline">        /*
+</span><span class="cline">            移动光晕
+</span><span class="cline">
+</span><span class="cline">            宽度也是相对于整体
+</span><span class="cline">
+</span><span class="cline">        */
+</span><span class="cline">
+</span><span class="cline">        let halo=
+</span><span class="cline">        gaussian(
+</span><span class="cline">            x,
+</span><span class="cline">            pos,
+</span><span class="cline">            0.075
+</span><span class="cline">        )
+</span><span class="cline">        *
+</span><span class="cline">        life;
+</span><span class="cline">
+</span><span class="cline">        let light=
+</span><span class="cline">        base+
+</span><span class="cline">        halo;
+</span><span class="cline">
+</span><span class="cline">        light=Math.min(
+</span><span class="cline">            light,
+</span><span class="cline">            1
+</span><span class="cline">        );
+</span><span class="cline">
+</span><span class="cline">        let gray=
+</span><span class="cline">        Math.floor(
+</span><span class="cline">            light*255
+</span><span class="cline">        );
+</span><span class="cline">
+</span><span class="cline">        cells[i].style.color=
+</span><span class="cline">        `rgb(${gray},${gray},${gray})`;
+</span><span class="cline">
+</span><span class="cline">    }
+</span><span class="cline">
+</span><span class="cline">    frame++;
+</span><span class="cline">
+</span><span class="cline">    requestAnimationFrame(render);
+</span><span class="cline">
+</span><span class="cline">}
+</span><span class="cline">
+</span><span class="cline">render();
+</span><span class="cline">
+</span><span class="cline">&lt;/script&gt;
+</span><span class="cline">
+</span><span class="cline">&lt;/body&gt;
+</span><span class="cline">&lt;/html&gt;</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+<p>第二个，从左到右脉冲、发射效果的动画，适合收发数据的场景</p>
+<p><a href="https://chatgpt.com/share/6a75f8b2-b2cc-83e8-8125-748796dd2cc2" target="_blank" rel="noopener noreferrer">https://chatgpt.com/share/6a75f8b2-b2cc-83e8-8125-748796dd2cc2</a></p>
+<pre style="position: relative;" tabindex="0"><code><span class="cline">&lt;!DOCTYPE html&gt;
+</span><span class="cline">&lt;html&gt;
+</span><span class="cline">
+</span><span class="cline">&lt;head&gt;
+</span><span class="cline">
+</span><span class="cline">&lt;meta charset="UTF-8"&gt;
+</span><span class="cline">
+</span><span class="cline">&lt;style&gt;
+</span><span class="cline">
+</span><span class="cline">html,body{
+</span><span class="cline">
+</span><span class="cline">    margin:0;
+</span><span class="cline">    height:100%;
+</span><span class="cline">
+</span><span class="cline">    background:#000;
+</span><span class="cline">
+</span><span class="cline">    display:flex;
+</span><span class="cline">    justify-content:center;
+</span><span class="cline">    align-items:center;
+</span><span class="cline">
+</span><span class="cline">}
+</span><span class="cline">
+</span><span class="cline">#bar{
+</span><span class="cline">
+</span><span class="cline">    font-family:
+</span><span class="cline">    Consolas,
+</span><span class="cline">    "Cascadia Mono",
+</span><span class="cline">    monospace;
+</span><span class="cline">
+</span><span class="cline">    font-size:22px;
+</span><span class="cline">
+</span><span class="cline">    letter-spacing:1px;
+</span><span class="cline">
+</span><span class="cline">}
+</span><span class="cline">
+</span><span class="cline">span{
+</span><span class="cline">
+</span><span class="cline">    display:inline-block;
+</span><span class="cline">
+</span><span class="cline">}
+</span><span class="cline">
+</span><span class="cline">&lt;/style&gt;
+</span><span class="cline">
+</span><span class="cline">&lt;/head&gt;
+</span><span class="cline">
+</span><span class="cline">&lt;body&gt;
+</span><span class="cline">
+</span><span class="cline">&lt;div id="bar"&gt;&lt;/div&gt;
+</span><span class="cline">
+</span><span class="cline">&lt;script&gt;
+</span><span class="cline">
+</span><span class="cline">const chars = 60;
+</span><span class="cline">
+</span><span class="cline">const bar =
+</span><span class="cline">document.getElementById("bar");
+</span><span class="cline">
+</span><span class="cline">let cells=[];
+</span><span class="cline">
+</span><span class="cline">for(let i=0;i&lt;chars;i++){
+</span><span class="cline">
+</span><span class="cline">    let s=document.createElement("span");
+</span><span class="cline">
+</span><span class="cline">    s.textContent="█";
+</span><span class="cline">
+</span><span class="cline">    bar.appendChild(s);
+</span><span class="cline">
+</span><span class="cline">    cells.push(s);
+</span><span class="cline">
+</span><span class="cline">}
+</span><span class="cline">
+</span><span class="cline">// 数据包列表
+</span><span class="cline">
+</span><span class="cline">let packets=[];
+</span><span class="cline">
+</span><span class="cline">/*
+</span><span class="cline">    模拟数据到达
+</span><span class="cline">
+</span><span class="cline">    一个packet代表一次数据块
+</span><span class="cline">
+</span><span class="cline">*/
+</span><span class="cline">
+</span><span class="cline">setInterval(()=&gt;{
+</span><span class="cline">
+</span><span class="cline">    packets.push({
+</span><span class="cline">
+</span><span class="cline">        t:0,
+</span><span class="cline">
+</span><span class="cline">        // 初始速度 + 随机变化
+</span><span class="cline">
+</span><span class="cline">        speed:
+</span><span class="cline">        0.009+
+</span><span class="cline">        Math.random()*0.003,
+</span><span class="cline">
+</span><span class="cline">        power:
+</span><span class="cline">        0.8+
+</span><span class="cline">        Math.random()*0.2,
+</span><span class="cline">
+</span><span class="cline">        size:
+</span><span class="cline">        0.018+
+</span><span class="cline">        Math.random()*0.012
+</span><span class="cline">
+</span><span class="cline">    });
+</span><span class="cline">
+</span><span class="cline">},260);
+</span><span class="cline">
+</span><span class="cline">function gaussian(x,c,w){
+</span><span class="cline">
+</span><span class="cline">    return Math.exp(
+</span><span class="cline">
+</span><span class="cline">        -Math.pow(
+</span><span class="cline">            (x-c)/w,
+</span><span class="cline">            2
+</span><span class="cline">        )
+</span><span class="cline">
+</span><span class="cline">    );
+</span><span class="cline">
+</span><span class="cline">}
+</span><span class="cline">
+</span><span class="cline">/*
+</span><span class="cline">    非线性运动
+</span><span class="cline">
+</span><span class="cline">    初速度存在
+</span><span class="cline">    中后段加速
+</span><span class="cline">
+</span><span class="cline">*/
+</span><span class="cline">
+</span><span class="cline">function motion(t){
+</span><span class="cline">
+</span><span class="cline">    return (
+</span><span class="cline">        0.10*t+
+</span><span class="cline">        0.90*Math.pow(
+</span><span class="cline">            t,
+</span><span class="cline">            1.55
+</span><span class="cline">        )
+</span><span class="cline">    );
+</span><span class="cline">
+</span><span class="cline">}
+</span><span class="cline">
+</span><span class="cline">function render(){
+</span><span class="cline">
+</span><span class="cline">    let light=
+</span><span class="cline">    new Array(chars).fill(0);
+</span><span class="cline">
+</span><span class="cline">    for(let n=packets.length-1;n&gt;=0;n--){
+</span><span class="cline">
+</span><span class="cline">        let p=
+</span><span class="cline">        packets[n];
+</span><span class="cline">
+</span><span class="cline">        p.t += p.speed;
+</span><span class="cline">
+</span><span class="cline">        let t=p.t;
+</span><span class="cline">
+</span><span class="cline">        if(t&gt;=1){
+</span><span class="cline">
+</span><span class="cline">            packets.splice(n,1);
+</span><span class="cline">
+</span><span class="cline">            continue;
+</span><span class="cline">
+</span><span class="cline">        }
+</span><span class="cline">
+</span><span class="cline">        let pos=
+</span><span class="cline">        motion(t);
+</span><span class="cline">
+</span><span class="cline">        /*
+</span><span class="cline">            亮度
+</span><span class="cline">
+</span><span class="cline">            中间最亮
+</span><span class="cline">
+</span><span class="cline">        */
+</span><span class="cline">
+</span><span class="cline">        let energy=
+</span><span class="cline">        Math.sin(
+</span><span class="cline">            Math.PI*t
+</span><span class="cline">        );
+</span><span class="cline">
+</span><span class="cline">        energy=
+</span><span class="cline">        Math.max(
+</span><span class="cline">            0,
+</span><span class="cline">            energy
+</span><span class="cline">        );
+</span><span class="cline">
+</span><span class="cline">        for(let i=0;i&lt;chars;i++){
+</span><span class="cline">
+</span><span class="cline">            let x=
+</span><span class="cline">            i/(chars-1);
+</span><span class="cline">
+</span><span class="cline">            // 主数据包
+</span><span class="cline">
+</span><span class="cline">            light[i]+=
+</span><span class="cline">            gaussian(
+</span><span class="cline">                x,
+</span><span class="cline">                pos,
+</span><span class="cline">                p.size
+</span><span class="cline">            )
+</span><span class="cline">            *
+</span><span class="cline">            energy
+</span><span class="cline">            *
+</span><span class="cline">            p.power;
+</span><span class="cline">
+</span><span class="cline">            // 短尾迹
+</span><span class="cline">
+</span><span class="cline">            for(let k=1;k&lt;=5;k++){
+</span><span class="cline">
+</span><span class="cline">                let tail=
+</span><span class="cline">                pos-
+</span><span class="cline">                k*0.014;
+</span><span class="cline">
+</span><span class="cline">                if(tail&lt;=0)
+</span><span class="cline">                    continue;
+</span><span class="cline">
+</span><span class="cline">                light[i]+=
+</span><span class="cline">                gaussian(
+</span><span class="cline">                    x,
+</span><span class="cline">                    tail,
+</span><span class="cline">                    0.006+k*0.002
+</span><span class="cline">                )
+</span><span class="cline">                *
+</span><span class="cline">                energy
+</span><span class="cline">                *
+</span><span class="cline">                p.power
+</span><span class="cline">                *
+</span><span class="cline">                Math.pow(
+</span><span class="cline">                    0.35,
+</span><span class="cline">                    k
+</span><span class="cline">                );
+</span><span class="cline">
+</span><span class="cline">            }
+</span><span class="cline">
+</span><span class="cline">        }
+</span><span class="cline">
+</span><span class="cline">    }
+</span><span class="cline">
+</span><span class="cline">    for(let i=0;i&lt;chars;i++){
+</span><span class="cline">
+</span><span class="cline">        let value=
+</span><span class="cline">        Math.min(
+</span><span class="cline">            1,
+</span><span class="cline">            light[i]
+</span><span class="cline">        );
+</span><span class="cline">
+</span><span class="cline">        let gray=
+</span><span class="cline">        Math.floor(
+</span><span class="cline">            value*255
+</span><span class="cline">        );
+</span><span class="cline">
+</span><span class="cline">        cells[i].style.color=
+</span><span class="cline">        `rgb(${gray},${gray},${gray})`;
+</span><span class="cline">
+</span><span class="cline">    }
+</span><span class="cline">
+</span><span class="cline">    requestAnimationFrame(render);
+</span><span class="cline">
+</span><span class="cline">}
+</span><span class="cline">
+</span><span class="cline">render();
+</span><span class="cline">
+</span><span class="cline">&lt;/script&gt;
+</span><span class="cline">
+</span><span class="cline">&lt;/body&gt;
+</span><span class="cline">
+</span><span class="cline">&lt;/html&gt;</span></code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
+</article><nav class="detail-nav" aria-label="文章导航"><span class="nav-prev is-empty"></span><a class="nav-next" href="posts//"><span class="nav-dir">下一篇 →</span><span class="nav-title">Opencode 1.18.10 强行开启经典布局从而启用自动接受权限的方法</span></a></nav><div class="detail-foot"><a href="index.html">← 返回列表</a><div class="share-platforms" role="group" aria-label="分享到"><a class="share-platform share-weibo" href="https://service.weibo.com/share/share.php?url=http%3A%2F%2Flocalhost%2Fposts%2F2026-08-08-%25E5%2587%25A0%25E7%25A7%258D%25E7%2582%25AB%25E9%2585%25B7%25E7%259A%2584%25E7%25BB%2588%25E7%25AB%25AF%25E9%2587%258C%25E7%259A%2584%25E6%25B4%25BB%25E5%258A%25A8%25E6%258C%2587%25E7%25A4%25BA%25E5%2599%25A8%25E5%258A%25A8%25E7%2594%25BB%25E6%2595%2588%25E6%259E%259C%2F&amp;title=%E5%87%A0%E7%A7%8D%E7%82%AB%E9%85%B7%E7%9A%84%E7%BB%88%E7%AB%AF%E9%87%8C%E7%9A%84%E6%B4%BB%E5%8A%A8%E6%8C%87%E7%A4%BA%E5%99%A8%E5%8A%A8%E7%94%BB%E6%95%88%E6%9E%9C" target="_blank" rel="noopener">微博</a><a class="share-platform share-qq" href="https://connect.qq.com/widget/shareqq/index.html?url=http%3A%2F%2Flocalhost%2Fposts%2F2026-08-08-%25E5%2587%25A0%25E7%25A7%258D%25E7%2582%25AB%25E9%2585%25B7%25E7%259A%2584%25E7%25BB%2588%25E7%25AB%25AF%25E9%2587%258C%25E7%259A%2584%25E6%25B4%25BB%25E5%258A%25A8%25E6%258C%2587%25E7%25A4%25BA%25E5%2599%25A8%25E5%258A%25A8%25E7%2594%25BB%25E6%2595%2588%25E6%259E%259C%2F&amp;title=%E5%87%A0%E7%A7%8D%E7%82%AB%E9%85%B7%E7%9A%84%E7%BB%88%E7%AB%AF%E9%87%8C%E7%9A%84%E6%B4%BB%E5%8A%A8%E6%8C%87%E7%A4%BA%E5%99%A8%E5%8A%A8%E7%94%BB%E6%95%88%E6%9E%9C&amp;summary=%E5%87%A0%E7%A7%8D%E7%82%AB%E9%85%B7%E7%9A%84%E7%BB%88%E7%AB%AF%E9%87%8C%E7%9A%84%E6%B4%BB%E5%8A%A8%E6%8C%87%E7%A4%BA%E5%99%A8%E5%8A%A8%E7%94%BB%E6%95%88%E6%9E%9C" target="_blank" rel="noopener">QQ</a><a class="share-platform share-telegram" href="https://t.me/share/url?url=http%3A%2F%2Flocalhost%2Fposts%2F2026-08-08-%25E5%2587%25A0%25E7%25A7%258D%25E7%2582%25AB%25E9%2585%25B7%25E7%259A%2584%25E7%25BB%2588%25E7%25AB%25AF%25E9%2587%258C%25E7%259A%2584%25E6%25B4%25BB%25E5%258A%25A8%25E6%258C%2587%25E7%25A4%25BA%25E5%2599%25A8%25E5%258A%25A8%25E7%2594%25BB%25E6%2595%2588%25E6%259E%259C%2F&amp;text=%E5%87%A0%E7%A7%8D%E7%82%AB%E9%85%B7%E7%9A%84%E7%BB%88%E7%AB%AF%E9%87%8C%E7%9A%84%E6%B4%BB%E5%8A%A8%E6%8C%87%E7%A4%BA%E5%99%A8%E5%8A%A8%E7%94%BB%E6%95%88%E6%9E%9C" target="_blank" rel="noopener">Telegram</a><a class="share-platform share-x" href="https://twitter.com/intent/tweet?url=http%3A%2F%2Flocalhost%2Fposts%2F2026-08-08-%25E5%2587%25A0%25E7%25A7%258D%25E7%2582%25AB%25E9%2585%25B7%25E7%259A%2584%25E7%25BB%2588%25E7%25AB%25AF%25E9%2587%258C%25E7%259A%2584%25E6%25B4%25BB%25E5%258A%25A8%25E6%258C%2587%25E7%25A4%25BA%25E5%2599%25A8%25E5%258A%25A8%25E7%2594%25BB%25E6%2595%2588%25E6%259E%259C%2F&amp;text=%E5%87%A0%E7%A7%8D%E7%82%AB%E9%85%B7%E7%9A%84%E7%BB%88%E7%AB%AF%E9%87%8C%E7%9A%84%E6%B4%BB%E5%8A%A8%E6%8C%87%E7%A4%BA%E5%99%A8%E5%8A%A8%E7%94%BB%E6%95%88%E6%9E%9C" target="_blank" rel="noopener">X</a><a class="share-platform share-email" href="mailto:?subject=%E5%87%A0%E7%A7%8D%E7%82%AB%E9%85%B7%E7%9A%84%E7%BB%88%E7%AB%AF%E9%87%8C%E7%9A%84%E6%B4%BB%E5%8A%A8%E6%8C%87%E7%A4%BA%E5%99%A8%E5%8A%A8%E7%94%BB%E6%95%88%E6%9E%9C&amp;body=http%3A%2F%2Flocalhost%2Fposts%2F2026-08-08-%25E5%2587%25A0%25E7%25A7%258D%25E7%2582%25AB%25E9%2585%25B7%25E7%259A%2584%25E7%25BB%2588%25E7%25AB%25AF%25E9%2587%258C%25E7%259A%2584%25E6%25B4%25BB%25E5%258A%25A8%25E6%258C%2587%25E7%25A4%25BA%25E5%2599%25A8%25E5%258A%25A8%25E7%2594%25BB%25E6%2595%2588%25E6%259E%259C%2F" target="" rel="noopener">邮件</a></div><span class="detail-foot-actions"><button type="button" class="link-copy">分享</button><a href="http://localhost/posts/2026-08-08-%E5%87%A0%E7%A7%8D%E7%82%AB%E9%85%B7%E7%9A%84%E7%BB%88%E7%AB%AF%E9%87%8C%E7%9A%84%E6%B4%BB%E5%8A%A8%E6%8C%87%E7%A4%BA%E5%99%A8%E5%8A%A8%E7%94%BB%E6%95%88%E6%9E%9C/" class="link-copy">复制链接</a><button type="button" class="link-copy">复制原文</button><a href="https://github.com/idealisan/real-life-notes/blob/main/content/notes/2026-08-08-几种炫酷的终端里的活动指示器动画效果.md" target="_blank" rel="noopener">源文件</a></span></div><section class="post-comments" aria-label="评论"><h2 class="comments-title">评论</h2><div class="comments-status">评论加载失败：blocked</div><div class="comments-controls"><div class="comments-sort" role="group" aria-label="评论排序"><button type="button" class="sort-btn active" data-sort="desc">最新</button><button type="button" class="sort-btn" data-sort="asc">最早</button></div></div><div class="comment-issue-body"></div><div class="comments-list"></div><button type="button" class="comments-more" style="display: none;">加载更多评论</button></section></main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span id="footerText">Powered by Real Life Notes</span>
+      <span class="footer-sep">·</span>
+      <a href="content/rss.xml" rel="alternate">订阅 RSS</a>
+      <span class="footer-sep">·</span>
+      <a href="index.html?view=archive">归档</a>
+      <span class="footer-sep">·</span>
+      <a href="index.html?view=tags">标签</a>
+      <span class="footer-sep">·</span>
+      <a href="#" id="randomPost">随机一篇</a>
+      <span class="footer-sep">·</span>
+      <a href="admin/" rel="nofollow">管理</a>
+    </div>
+  </footer>
+
+  <noscript>首屏文章可直接浏览；搜索、筛选等交互需要启用 JavaScript。</noscript>
+
+  <button id="backTop" class="back-top" type="button" aria-label="回到顶部" hidden=""><span class="up-arrow">↑</span></button>
+
+  <nav class="tab-bar" aria-label="底部导航">
+    <a class="tab-bar-item is-active" data-tab="home" href="index.html">
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M9 22V12h6v10"></path></svg></span><span>首页</span>
+    </a>
+    <a class="tab-bar-item" data-tab="archive" href="index.html?view=archive">
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4"></rect><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"></path><path d="M10 12h4"></path></svg></span><span>归档</span>
+    </a>
+    <a class="tab-bar-item" data-tab="tags" href="index.html?view=tags">
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0l-7.2-7.2A2 2 0 0 1 3 12V5a2 2 0 0 1 2-2h7a2 2 0 0 1 1.4.6l7.2 7.2a2 2 0 0 1 0 2.6z"></path><circle cx="8.5" cy="8.5" r="1.5"></circle></svg></span><span>标签</span>
+    </a>
+    <a class="tab-bar-item" data-tab="admin" href="admin/" rel="nofollow">
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span><span>管理</span>
+    </a>
+  </nav>
+
+  <script src="assets/vendor/marked.min.js"></script>
+  <script src="assets/vendor/purify.min.js"></script>
+  <script src="assets/vendor/katex/katex.min.js"></script>
+  <script src="assets/vendor/hljs/highlight.min.js"></script>
+  <script src="assets/v1795846305/crypto.js"></script>
+  <script src="assets/v1795846305/md.js"></script>
+  <script src="assets/v1795846305/site.js"></script>
+
+
+</body></html>
