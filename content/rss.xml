@@ -5,7 +5,2004 @@
   <link>index.html</link>
   <description>记录生活中的各种事情</description>
   <atom:link href="content/rss.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Sat, 28 Nov 2026 04:20:06 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 28 Nov 2026 04:21:58 GMT</lastBuildDate>
+  <item>
+    <title>几种炫酷的终端里的活动指示器动画效果</title>
+    <link>post.html?p=content%2Fnotes%2F2026-08-08-%E5%87%A0%E7%A7%8D%E7%82%AB%E9%85%B7%E7%9A%84%E7%BB%88%E7%AB%AF%E9%87%8C%E7%9A%84%E6%B4%BB%E5%8A%A8%E6%8C%87%E7%A4%BA%E5%99%A8%E5%8A%A8%E7%94%BB%E6%95%88%E6%9E%9C.md</link>
+    <guid isPermaLink="false">content/notes/2026-08-08-几种炫酷的终端里的活动指示器动画效果.md@2026-08-08T07:25:04+08:00</guid>
+    <pubDate>Fri, 07 Aug 2026 23:25:04 GMT</pubDate>
+<category>笔记</category>
+    <description><![CDATA[<p>模拟Windows 7 OOBE阶段黑屏的下方光斑的动画：</p>
+<p><a href="https://chatgpt.com/share/6a75f8ef-3c4c-83ee-a67b-543479a0a3c8">https://chatgpt.com/share/6a75f8ef-3c4c-83ee-a67b-543479a0a3c8</a></p>
+<p><a href="https://chatgpt.com/share/6a75f910-2ed8-83e8-a833-dbfc9adc64be">https://chatgpt.com/share/6a75f910-2ed8-83e8-a833-dbfc9adc64be</a></p>
+<p><img src="content/images/wp-2026-08-image.png" alt=""></p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
 
+&lt;style&gt;
+
+html,body{
+    margin:0;
+    height:100%;
+    background:#000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+#bar{
+
+    font-family:
+    Consolas,
+    &quot;Cascadia Mono&quot;,
+    monospace;
+
+    font-size:22px;
+
+    letter-spacing:1px;
+
+}
+
+span{
+    display:inline-block;
+}
+
+&lt;/style&gt;
+
+&lt;/head&gt;
+
+&lt;body&gt;
+
+&lt;div id=&quot;bar&quot;&gt;&lt;/div&gt;
+
+&lt;script&gt;
+
+const bar=document.getElementById(&quot;bar&quot;);
+
+/*
+    可调参数
+
+*/
+
+const chars=50;
+
+/*
+    静态背景范围
+
+*/
+
+const backgroundStart=0.10;
+const backgroundEnd=0.90;
+
+/*
+    动画运行范围
+
+*/
+
+const animationStart=0.10;
+const animationEnd=0.90;
+
+let cells=[];
+
+for(let i=0;i&lt;chars;i++){
+
+    let s=document.createElement(&quot;span&quot;);
+
+    s.textContent=&quot;█&quot;;
+
+    bar.appendChild(s);
+
+    cells.push(s);
+
+}
+
+let frame=0;
+
+function gaussian(x,c,w){
+
+    return Math.exp(
+        -Math.pow(
+            (x-c)/w,
+            2
+        )
+    );
+
+}
+
+/*
+    静态背景层
+
+*/
+
+function background(x){
+
+    if(
+        x&lt;=backgroundStart ||
+        x&gt;=backgroundEnd
+    ){
+
+        return 0;
+
+    }
+
+    let t=
+    (x-backgroundStart)/
+    (backgroundEnd-backgroundStart);
+
+    return Math.pow(
+        Math.sin(Math.PI*t),
+        3
+    )
+    *
+    0.18;
+
+}
+
+function render(){
+
+    let phase=
+    (frame%300)/300;
+
+    /*
+        动态光晕位置
+
+        映射到指定范围
+
+    */
+
+    let pos=
+    animationStart+
+    phase*
+    (
+        animationEnd-
+        animationStart
+    );
+
+    /*
+        光晕生命周期
+
+    */
+
+    let life=
+    Math.exp(
+        -Math.pow(
+            (phase-0.55)/0.22,
+            2
+        )
+    );
+
+    for(let i=0;i&lt;chars;i++){
+
+        let x=
+        i/(chars-1);
+
+        /*
+            背景
+
+        */
+
+        let base=
+        background(x);
+
+        /*
+            移动光晕
+
+            宽度也是相对于整体
+
+        */
+
+        let halo=
+        gaussian(
+            x,
+            pos,
+            0.075
+        )
+        *
+        life;
+
+        let light=
+        base+
+        halo;
+
+        light=Math.min(
+            light,
+            1
+        );
+
+        let gray=
+        Math.floor(
+            light*255
+        );
+
+        cells[i].style.color=
+        `rgb(${gray},${gray},${gray})`;
+
+    }
+
+    frame++;
+
+    requestAnimationFrame(render);
+
+}
+
+render();
+
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>第二个，从左到右脉冲、发射效果的动画，适合收发数据的场景</p>
+<p><a href="https://chatgpt.com/share/6a75f8b2-b2cc-83e8-8125-748796dd2cc2">https://chatgpt.com/share/6a75f8b2-b2cc-83e8-8125-748796dd2cc2</a></p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+
+&lt;head&gt;
+
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+
+&lt;style&gt;
+
+html,body{
+
+    margin:0;
+    height:100%;
+
+    background:#000;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+}
+
+#bar{
+
+    font-family:
+    Consolas,
+    &quot;Cascadia Mono&quot;,
+    monospace;
+
+    font-size:22px;
+
+    letter-spacing:1px;
+
+}
+
+span{
+
+    display:inline-block;
+
+}
+
+&lt;/style&gt;
+
+&lt;/head&gt;
+
+&lt;body&gt;
+
+&lt;div id=&quot;bar&quot;&gt;&lt;/div&gt;
+
+&lt;script&gt;
+
+const chars = 60;
+
+const bar =
+document.getElementById(&quot;bar&quot;);
+
+let cells=[];
+
+for(let i=0;i&lt;chars;i++){
+
+    let s=document.createElement(&quot;span&quot;);
+
+    s.textContent=&quot;█&quot;;
+
+    bar.appendChild(s);
+
+    cells.push(s);
+
+}
+
+// 数据包列表
+
+let packets=[];
+
+/*
+    模拟数据到达
+
+    一个packet代表一次数据块
+
+*/
+
+setInterval(()=&gt;{
+
+    packets.push({
+
+        t:0,
+
+        // 初始速度 + 随机变化
+
+        speed:
+        0.009+
+        Math.random()*0.003,
+
+        power:
+        0.8+
+        Math.random()*0.2,
+
+        size:
+        0.018+
+        Math.random()*0.012
+
+    });
+
+},260);
+
+function gaussian(x,c,w){
+
+    return Math.exp(
+
+        -Math.pow(
+            (x-c)/w,
+            2
+        )
+
+    );
+
+}
+
+/*
+    非线性运动
+
+    初速度存在
+    中后段加速
+
+*/
+
+function motion(t){
+
+    return (
+        0.10*t+
+        0.90*Math.pow(
+            t,
+            1.55
+        )
+    );
+
+}
+
+function render(){
+
+    let light=
+    new Array(chars).fill(0);
+
+    for(let n=packets.length-1;n&gt;=0;n--){
+
+        let p=
+        packets[n];
+
+        p.t += p.speed;
+
+        let t=p.t;
+
+        if(t&gt;=1){
+
+            packets.splice(n,1);
+
+            continue;
+
+        }
+
+        let pos=
+        motion(t);
+
+        /*
+            亮度
+
+            中间最亮
+
+        */
+
+        let energy=
+        Math.sin(
+            Math.PI*t
+        );
+
+        energy=
+        Math.max(
+            0,
+            energy
+        );
+
+        for(let i=0;i&lt;chars;i++){
+
+            let x=
+            i/(chars-1);
+
+            // 主数据包
+
+            light[i]+=
+            gaussian(
+                x,
+                pos,
+                p.size
+            )
+            *
+            energy
+            *
+            p.power;
+
+            // 短尾迹
+
+            for(let k=1;k&lt;=5;k++){
+
+                let tail=
+                pos-
+                k*0.014;
+
+                if(tail&lt;=0)
+                    continue;
+
+                light[i]+=
+                gaussian(
+                    x,
+                    tail,
+                    0.006+k*0.002
+                )
+                *
+                energy
+                *
+                p.power
+                *
+                Math.pow(
+                    0.35,
+                    k
+                );
+
+            }
+
+        }
+
+    }
+
+    for(let i=0;i&lt;chars;i++){
+
+        let value=
+        Math.min(
+            1,
+            light[i]
+        );
+
+        let gray=
+        Math.floor(
+            value*255
+        );
+
+        cells[i].style.color=
+        `rgb(${gray},${gray},${gray})`;
+
+    }
+
+    requestAnimationFrame(render);
+
+}
+
+render();
+
+&lt;/script&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;
+</code></pre>
+]]></description>
+  </item>
+  <item>
+    <title>Opencode 1.18.10 强行开启经典布局从而启用自动接受权限的方法</title>
+    <link>post.html?p=content%2Fnotes%2F2026-08-02-opencode-1-18-10-%E5%BC%BA%E8%A1%8C%E5%BC%80%E5%90%AF%E7%BB%8F%E5%85%B8%E5%B8%83%E5%B1%80%E4%BB%8E%E8%80%8C%E5%90%AF%E7%94%A8%E8%87%AA%E5%8A%A8%E6%8E%A5%E5%8F%97%E6%9D%83%E9%99%90%E7%9A%84%E6%96%B9.md</link>
+    <guid isPermaLink="false">content/notes/2026-08-02-opencode-1-18-10-强行开启经典布局从而启用自动接受权限的方.md@2026-08-02T19:02:35+08:00</guid>
+    <pubDate>Sun, 02 Aug 2026 11:02:35 GMT</pubDate>
+<category>笔记</category>
+<category>agent</category>
+<category>opencode</category>
+    <description><![CDATA[<p>在Opencode 1.18.10中，默认web界面使用新版布局，并且隐藏了开启经典布局的选项，可以通过下面的命令在浏览器控制台中强行开启经典布局：</p>
+<pre><code>const d = JSON.parse(localStorage.getItem(&quot;settings.v3&quot;) || &quot;{}&quot;)
+d.general = d.general || {}
+d.general.newLayoutDesigns = false
+d.general.layoutTransitionEligible = true
+localStorage.setItem(&quot;settings.v3&quot;, JSON.stringify(d))
+location.reload()
+</code></pre>
+<p>然后就可以在经典布局的设置中开启自动接受权限了。</p>
+]]></description>
+  </item>
+  <item>
+    <title>Telegram Mac Swift 原生客户端编译流程记录</title>
+    <link>post.html?p=content%2Fnotes%2F2026-07-27-telegram-mac-swift-%E5%8E%9F%E7%94%9F%E5%AE%A2%E6%88%B7%E7%AB%AF%E7%BC%96%E8%AF%91%E6%B5%81%E7%A8%8B%E8%AE%B0%E5%BD%95.md</link>
+    <guid isPermaLink="false">content/notes/2026-07-27-telegram-mac-swift-原生客户端编译流程记录.md@2026-07-27T05:56:02+08:00</guid>
+    <pubDate>Sun, 26 Jul 2026 21:56:02 GMT</pubDate>
+<category>笔记</category>
+    <description><![CDATA[<p>时间：2026 年 7 月 26 日<br>目标：在 Intel Mac（黑苹果，macOS 26）上编译 Telegram Swift（Telegram macOS 原生客户端）</p>
+<p>环境：</p>
+<ul>
+<li><p>macOS 26</p>
+</li>
+<li><p>Intel x86_64 Hackintosh</p>
+</li>
+<li><p>Xcode（命令行构建）</p>
+</li>
+<li><p>目标架构：</p>
+<ul>
+<li><p>arm64</p>
+</li>
+<li><p>x86_64（Universal Binary）</p>
+</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h1 id="1-获取源码">1. 获取源码</h1>
+<p>首先 clone TelegramSwift：</p>
+<pre><code>git clone https://github.com/TelegramMessenger/Telegram-iOS.git
+</code></pre>
+<p>（实际仓库以 TelegramSwift 主仓库为准）</p>
+<p>尝试：</p>
+<pre><code>git checkout master
+</code></pre>
+<p>但是 master 分支无法成功编译。</p>
+<p>因此切换到 release：</p>
+<pre><code>git checkout release
+</code></pre>
+<p>当前使用版本：</p>
+<ul>
+<li>release 分支最后 commit：<ul>
+<li>2025-08-01 06:16 左右</li>
+</ul>
+</li>
+</ul>
+<p>后续全部基于该版本。</p>
+<hr>
+<h1 id="2-intel-mac-下-flatbuffers-工具问题">2. Intel Mac 下 FlatBuffers 工具问题</h1>
+<h2 id="问题">问题</h2>
+<p>仓库：</p>
+<pre><code>scripts/
+</code></pre>
+<p>目录中自带：</p>
+<pre><code>flatc
+</code></pre>
+<p>这是 Google FlatBuffers 的编译工具。</p>
+<p>但是仓库里的版本是：</p>
+<pre><code>ARM64 Mach-O binary
+</code></pre>
+<p>因此 Intel Mac 执行脚本时：</p>
+<pre><code>Bad CPU type in executable
+</code></pre>
+<hr>
+<h2 id="解决">解决</h2>
+<p>从 Google FlatBuffers 官方 release 下载 Intel Mac 版本。</p>
+<p>使用版本：</p>
+<pre><code>v25.12.19-2026-02-06-03fffb2
+</code></pre>
+<p>对应源码 commit：</p>
+<pre><code>03fffb2
+</code></pre>
+<p>替换：</p>
+<pre><code>scripts/flatc
+</code></pre>
+<p>确保：</p>
+<pre><code>file scripts/flatc
+</code></pre>
+<p>显示：</p>
+<pre><code>Mach-O 64-bit executable x86_64
+</code></pre>
+<hr>
+<h1 id="3-修改-rebuild-配置">3. 修改 rebuild 配置</h1>
+<p>根据 Telegram 编译文档要求：</p>
+<p>找到：</p>
+<pre><code>rebuild
+</code></pre>
+<p>相关配置。</p>
+<p>将：</p>
+<pre><code>no
+</code></pre>
+<p>修改为：</p>
+<pre><code>yes
+</code></pre>
+<p>否则不会重新生成需要的内容。</p>
+<hr>
+<h1 id="4-修复-mozjpeg-cmake-版本问题">4. 修复 mozjpeg CMake 版本问题</h1>
+<p>路径：</p>
+<pre><code>submodules/
+ telegram-ios/
+  submodules/
+   third-party/
+    mozjpeg/
+     CMakeLists.txt
+</code></pre>
+<p>第一行：</p>
+<p>原：</p>
+<pre><code>cmake_minimum_required(VERSION 2.8.12)
+</code></pre>
+<p>新版 CMake 已经不接受这么低的版本。</p>
+<p>尝试删除：</p>
+<p>失败。</p>
+<p>最终修改：</p>
+<pre><code>cmake_minimum_required(VERSION 4.2)
+</code></pre>
+<p>然后重新执行。</p>
+<hr>
+<h1 id="5-configure_frameworks-增量编译技巧">5. configure_frameworks 增量编译技巧</h1>
+<p>脚本：</p>
+<pre><code>configure_frameworks.sh
+</code></pre>
+<p>里面有：</p>
+<pre><code>libs=(...)
+libname=(...)
+</code></pre>
+<p>编译流程：</p>
+<pre><code>OpenH264
+OpenSSL
+libopus
+libvpx
+mozjpeg
+libwebp
+dav1d
+ffmpeg
+webrtc
+tde2e
+</code></pre>
+<hr>
+<p>因为 mozjpeg 失败之前：</p>
+<p>前面的库已经成功。</p>
+<p>所以为了避免重复编译：</p>
+<p>删除：</p>
+<pre><code>libs
+libname
+</code></pre>
+<p>数组前面已经完成的项目。</p>
+<p>例如：</p>
+<p>从：</p>
+<pre><code>OpenH264
+OpenSSL
+libopus
+libvpx
+</code></pre>
+<p>开始删除。</p>
+<p>这样重新执行：</p>
+<pre><code>./configure_frameworks.sh
+</code></pre>
+<p>会跳过已经完成的库。</p>
+<hr>
+<h1 id="6-ffmpeg-编译失败">6. FFmpeg 编译失败</h1>
+<h2 id="错误">错误</h2>
+<p>路径：</p>
+<pre><code>TelegramSwift/
+ core-xprojects/
+  ffmpeg/
+</code></pre>
+<p>寻找源码失败。</p>
+<p>实际源码：</p>
+<pre><code>submodules/
+ telegram-ios/
+  submodules/
+   ffmpeg/
+    sources/
+     ffmpeg/
+      ffmpeg-7.1.1
+</code></pre>
+<p>但是脚本寻找：</p>
+<pre><code>ffmpeg-7.1
+</code></pre>
+<hr>
+<h2 id="修复">修复</h2>
+<p>直接改目录名：</p>
+<pre><code>mv ffmpeg-7.1.1 ffmpeg-7.1
+</code></pre>
+<p>然后继续：</p>
+<pre><code>./configure_frameworks.sh
+</code></pre>
+<hr>
+<p>同样：</p>
+<p>由于 FFmpeg 前面的库已经成功：</p>
+<p>继续修改：</p>
+<pre><code>configure_frameworks.sh
+</code></pre>
+<p>跳过：</p>
+<pre><code>OpenH264
+OpenSSL
+libopus
+libvpx
+mozjpeg
+libwebp
+dav1d
+</code></pre>
+<p>避免重复编译。</p>
+<hr>
+<h1 id="7-最大问题：tde2e-intel-mac-构建失败">7. 最大问题：tde2e Intel Mac 构建失败</h1>
+<p>最后一个库：</p>
+<pre><code>tde2e
+</code></pre>
+<p>出现架构问题。</p>
+<p>现象：</p>
+<p>生成：</p>
+<pre><code>arm64
+native tools
+</code></pre>
+<p>但是：</p>
+<p>没有：</p>
+<pre><code>x86_64
+</code></pre>
+<p>同时后续步骤直接调用：</p>
+<pre><code>arm64 binary
+</code></pre>
+<p>导致：</p>
+<p>Intel Mac 无法运行。</p>
+<hr>
+<h2 id="原因判断">原因判断</h2>
+<p>Telegram 当前 release 分支：</p>
+<p>tde2e 构建流程已经默认：</p>
+<blockquote>
+<p>Apple Silicon Mac 环境</p>
+</blockquote>
+<p>而不是 Intel Mac。</p>
+<p>因此需要手动告诉 CMake：</p>
+<p>当前：</p>
+<p>Host:</p>
+<pre><code>x86_64
+</code></pre>
+<p>Target:</p>
+<pre><code>arm64
+</code></pre>
+<p>属于交叉编译。</p>
+<hr>
+<h1 id="8-修改-tde2ebuildsh">8. 修改 tde2e/build.sh</h1>
+<p>路径：</p>
+<pre><code>core-xprojects/tde2e/build.sh
+</code></pre>
+<p>找到：</p>
+<pre><code>Build for arm64
+</code></pre>
+<p>部分。</p>
+<p>原：</p>
+<pre><code>cmake &quot;$SOURCE_DIR&quot; \
+    -DCMAKE_OSX_ARCHITECTURES=arm64 \
+</code></pre>
+<p>修改：</p>
+<pre><code>cmake &quot;$SOURCE_DIR&quot; \
+    -DCMAKE_OSX_ARCHITECTURES=arm64 \
+    -DCMAKE_SYSTEM_NAME=Darwin \
+    -DCMAKE_HOST_SYSTEM_PROCESSOR=x86_64 \
+</code></pre>
+<p>然后继续原来的 options。</p>
+<hr>
+<h2 id="注意">注意</h2>
+<p>Shell 续行：</p>
+<p>错误：</p>
+<pre><code>-DCMAKE_SYSTEM_NAME=Darwin \          # comment
+</code></pre>
+<p>因为：</p>
+<p><code>\</code> 后面不能有任何字符。</p>
+<p>正确：</p>
+<pre><code>-DCMAKE_SYSTEM_NAME=Darwin \
+</code></pre>
+<p>否则 shell 会认为续行失败。</p>
+<hr>
+<p>重新执行：</p>
+<pre><code>./configure_frameworks.sh
+</code></pre>
+<p>最终：</p>
+<pre><code>configure_frameworks
+</code></pre>
+<p>成功完成。</p>
+<hr>
+<h1 id="9-修改-telegram-api-配置">9. 修改 Telegram API 配置</h1>
+<p>编译主程序前，需要修改：</p>
+<h2 id="api-id">API ID</h2>
+<h2 id="api-hash">API Hash</h2>
+<h2 id="bundle-identifier">Bundle Identifier</h2>
+<p>建议使用PyCharm全局替换。找到对应位置替换：</p>
+<pre><code>api_id
+api_hash
+bundle id
+</code></pre>
+<hr>
+<h1 id="10-修改-apple-team-id">10. 修改 Apple Team ID</h1>
+<p>查找 Mac 已存在开发者 Team ID：</p>
+<p>例如：</p>
+<pre><code>security find-identity -v -p codesigning
+</code></pre>
+<p>输出：</p>
+<pre><code>1) XXXXXXXX &quot;Apple Development: YYYY&quot;
+</code></pre>
+<p>其中：</p>
+<pre><code>YYYY
+</code></pre>
+<p>就是 Team ID。</p>
+<p>然后全局替换项目中的：</p>
+<pre><code>TEAM_ID
+</code></pre>
+<p>或者：</p>
+<pre><code>DEVELOPMENT_TEAM
+</code></pre>
+<hr>
+<h1 id="11-命令行编译-telegram-mac">11. 命令行编译 Telegram Mac</h1>
+<p>避免 Xcode GUI 打开工程导致配置污染。</p>
+<p>使用：</p>
+<pre><code>xcodebuild \
+-workspace TelegramMac.xcworkspace \
+-scheme TelegramConfigurationRelease \
+-derivedDataPath ./build \
+build
+</code></pre>
+<p>目标：</p>
+<p>生成 Universal Binary：</p>
+<pre><code>arm64 + x86_64
+</code></pre>
+<hr>
+<h1 id="12-总结：intel-mac-编译关键修改点">12. 总结：Intel Mac 编译关键修改点</h1>
+<p>Intel Mac 编译 Telegram Swift release：</p>
+<p>必须处理：</p>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>解决</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>flatc ARM64</td>
+<td>替换 Intel x86_64 flatc</td>
+</tr>
+<tr>
+<td>rebuild disabled</td>
+<td>改 yes</td>
+</tr>
+<tr>
+<td>mozjpeg CMake 版本</td>
+<td>2.8.12 → 4.2</td>
+</tr>
+<tr>
+<td>framework 重编译慢</td>
+<td>修改 configure_frameworks.sh 跳过已完成库</td>
+</tr>
+<tr>
+<td>ffmpeg-7.1.1 找不到</td>
+<td>目录改名 ffmpeg-7.1</td>
+</tr>
+<tr>
+<td>tde2e 默认 Apple Silicon</td>
+<td>增加 CMake cross compile 参数</td>
+</tr>
+<tr>
+<td>Shell 续行失败</td>
+<td><code>\</code> 后不能有空格</td>
+</tr>
+<tr>
+<td>签名失败</td>
+<td>替换 Team ID</td>
+</tr>
+<tr>
+<td>Telegram API 配置</td>
+<td>替换 API ID/API Hash/Bundle ID</td>
+</tr>
+</tbody></table>
+<hr>
+<h1 id="当前结论">当前结论</h1>
+<p>Telegram Swift 当前 release 分支已经明显偏向 Apple Silicon 开发环境。</p>
+<p>在 Intel Mac 上：</p>
+<ul>
+<li><p>主工程 Xcode 编译没有理论问题；</p>
+</li>
+<li><p>最大障碍是第三方 framework 构建阶段；</p>
+</li>
+<li><p>tde2e 是关键，需要手动补充 cross compile 配置；</p>
+</li>
+<li><p>完成 framework 后，剩余就是标准 Xcode build + signing 流程。</p>
+</li>
+</ul>
+<p>最终可以通过命令行生成 Intel + Apple Silicon 双架构 Telegram macOS 客户端。</p>
+]]></description>
+  </item>
+  <item>
+    <title>Telegram macOS 复制/保存内容限制机制分析</title>
+    <link>post.html?p=content%2Fnotes%2F2026-07-26-telegram-macos-%E5%A4%8D%E5%88%B6-%E4%BF%9D%E5%AD%98%E5%86%85%E5%AE%B9%E9%99%90%E5%88%B6%E6%9C%BA%E5%88%B6%E5%88%86%E6%9E%90.md</link>
+    <guid isPermaLink="false">content/notes/2026-07-26-telegram-macos-复制-保存内容限制机制分析.md@2026-07-26T03:03:24+08:00</guid>
+    <pubDate>Sat, 25 Jul 2026 19:03:24 GMT</pubDate>
+<category>笔记</category>
+    <description><![CDATA[<h2 id="数据来源：服务端标记">数据来源：服务端标记</h2>
+<p>限制信息通过 MTProto 协议同步到客户端，分为两个层面：</p>
+<h3 id="1-消息级标记-copyprotected">1. 消息级标记 <code>CopyProtected</code></h3>
+<ul>
+<li><p><strong>定义</strong>: <code>MessageFlags.CopyProtected = MessageFlags(rawValue: 512)</code> (bit 512)</p>
+<ul>
+<li><p><code>submodules/Postbox/Sources/Message.swift:495</code></p>
+</li>
+<li><p><code>submodules/Postbox/Sources/Message.swift:866</code> (StoreMessageFlags)</p>
+</li>
+</ul>
+</li>
+<li><p><strong>解析来源</strong>: MTProto 消息 flag 第 26 位</p>
+<ul>
+<li><code>submodules/TelegramCore/Sources/ApiUtils/StoreMessage_Telegram.swift:1044-1046,1201-1203</code></li>
+</ul>
+</li>
+</ul>
+<h3 id="2-对话级标记-copyprotectionenabled">2. 对话级标记 <code>copyProtectionEnabled</code></h3>
+<ul>
+<li><p><strong>频道</strong>: <code>TelegramChannelFlags.copyProtectionEnabled</code> (bit 8)</p>
+<ul>
+<li><p><code>submodules/TelegramCore/Sources/SyncCore/SyncCore_TelegramChannel.swift:181</code></p>
+</li>
+<li><p>从 MTProto 第 27 位解析: <code>submodules/TelegramCore/Sources/ApiUtils/ApiGroupOrChannel.swift:125-126</code></p>
+</li>
+</ul>
+</li>
+<li><p><strong>群组</strong>: <code>TelegramGroupFlags.copyProtectionEnabled</code> (bit 4)</p>
+<ul>
+<li><p><code>submodules/TelegramCore/Sources/SyncCore/SyncCore_TelegramGroup.swift:122</code></p>
+</li>
+<li><p>从 MTProto 第 25 位解析: <code>submodules/TelegramCore/Sources/ApiUtils/ApiGroupOrChannel.swift:56-57</code></p>
+</li>
+</ul>
+</li>
+</ul>
+<h3 id="3-服务端切换-api">3. 服务端切换 API</h3>
+<ul>
+<li><p><code>submodules/TelegramCore/Sources/TelegramEngine/Peers/CopyProtection.swift:7-17</code></p>
+</li>
+<li><p>调用 <code>messages.toggleNoForwards</code> 接口</p>
+</li>
+</ul>
+<hr>
+<h2 id="核心判断逻辑">核心判断逻辑</h2>
+<h3 id="通用判断-messageiscopyprotected">通用判断 <code>Message.isCopyProtected()</code></h3>
+<p><code>submodules/TelegramCore/Sources/Utils/MessageUtils.swift:382-392</code></p>
+<pre><code>func isCopyProtected() -&gt; Bool {    if self.flags.contains(.CopyProtected) { return true }          // 消息级标记    if group.flags.contains(.copyProtectionEnabled) { return true } // 群组级标记    if channel.flags.contains(.copyProtectionEnabled) { return true } // 频道级标记    return false}
+</code></pre>
+<h3 id="peer-级判断-peeriscopyprotectionenabled">Peer 级判断 <code>Peer.isCopyProtectionEnabled</code></h3>
+<p><code>submodules/TelegramCore/Sources/Utils/PeerUtils.swift:236-245</code></p>
+<pre><code>var isCopyProtectionEnabled: Bool {    switch self {    case let group as TelegramGroup:  return group.flags.contains(.copyProtectionEnabled)    case let channel as TelegramChannel: return channel.flags.contains(.copyProtectionEnabled)    default: return false    }}
+</code></pre>
+<h3 id="macos-特有判断-peeriscopyprotected（对群主管理员豁免）">macOS 特有判断 <code>Peer.isCopyProtected</code>（对群主/管理员豁免）</h3>
+<p><code>Telegram-Mac/CoreExtension.swift:3810-3818</code></p>
+<pre><code>var isCopyProtected: Bool {    if let peer = self as? TelegramGroup {        return peer.flags.contains(.copyProtectionEnabled) &amp;&amp; !peer.groupAccess.isCreator    } else if let peer = self as? TelegramChannel {        return peer.flags.contains(.copyProtectionEnabled) &amp;&amp; !(peer.adminRights != nil || peer.groupAccess.isCreator)    } else {        return false    }}
+</code></pre>
+<hr>
+<h2 id="macos-层执行点">macOS 层执行点</h2>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>文件</th>
+<th>位置</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Cmd+C 复制文本</strong></td>
+<td><code>ChatSelectText.swift</code></td>
+<td>L110-115</td>
+<td>拦截复制、弹 alert</td>
+</tr>
+<tr>
+<td><strong>右键菜单-复制文本</strong></td>
+<td><code>ChatMessageMenuItems.swift</code></td>
+<td>L690</td>
+<td>不添加菜单项</td>
+</tr>
+<tr>
+<td><strong>右键菜单-复制链接</strong></td>
+<td><code>ChatMessageMenuItems.swift</code></td>
+<td>L701</td>
+<td>不添加菜单项</td>
+</tr>
+<tr>
+<td><strong>转发到其他聊天</strong></td>
+<td><code>ChatInputAccessory.swift</code></td>
+<td>L297, L328</td>
+<td>不添加菜单项</td>
+</tr>
+<tr>
+<td><strong>转发能力</strong></td>
+<td><code>ChatRowItem.swift</code></td>
+<td>L1076-1078</td>
+<td><code>canForward</code> 返回 false</td>
+</tr>
+<tr>
+<td><strong>Gallery 保存按钮</strong></td>
+<td><code>GalleryModernControls.swift</code></td>
+<td>L190-220</td>
+<td><code>fastSaveControl.isHidden = true</code></td>
+</tr>
+<tr>
+<td><strong>Gallery 右键-另存为</strong></td>
+<td><code>GalleryViewer.swift</code></td>
+<td>L1362-1369</td>
+<td>不添加菜单项</td>
+</tr>
+<tr>
+<td><strong>Gallery 分享</strong></td>
+<td><code>GalleryViewer.swift</code></td>
+<td>L377-384</td>
+<td><code>canShare</code> 返回 false</td>
+</tr>
+<tr>
+<td><strong>MGalleryItem 分享</strong></td>
+<td><code>MGalleryItem.swift</code></td>
+<td>L156</td>
+<td><code>canShare</code> 返回 false</td>
+</tr>
+<tr>
+<td><strong>MGalleryItem 保存</strong></td>
+<td><code>MGalleryItem.swift</code></td>
+<td>L326</td>
+<td><code>canSave</code> 返回 false</td>
+</tr>
+<tr>
+<td><strong>Gallery 文本识别</strong></td>
+<td><code>GalleryRecognition.swift</code></td>
+<td>L27</td>
+<td>跳过 OCR 识别</td>
+</tr>
+<tr>
+<td><strong>列表缩略图防截屏</strong></td>
+<td><code>ChatListRowView.swift</code></td>
+<td>L702</td>
+<td><code>preventsCapture = true</code></td>
+</tr>
+<tr>
+<td><strong>管理员开关 UI</strong></td>
+<td><code>ChannelVisibilityController.swift</code></td>
+<td>L719-730</td>
+<td><code>Restrict Copying</code> 开关</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="ios-层关键执行点（供参考）">iOS 层关键执行点（供参考）</h2>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>文件</th>
+<th>位置</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>文本选择复制</strong></td>
+<td><code>ChatMessageTextBubbleContentNode.swift</code></td>
+<td>L1408-1409</td>
+<td><code>textSelectionNode.enableCopy = false</code></td>
+</tr>
+<tr>
+<td><strong>上下文菜单复制</strong></td>
+<td><code>ChatInterfaceStateContextMenus.swift</code></td>
+<td>L1259-1263</td>
+<td>Copy 菜单项不添加</td>
+</tr>
+<tr>
+<td><strong>上下文菜单保存到文件</strong></td>
+<td><code>ChatInterfaceStateContextMenus.swift</code></td>
+<td>L1369</td>
+<td>不添加菜单项</td>
+</tr>
+<tr>
+<td><strong>选中面板-转发/分享</strong></td>
+<td><code>ChatMessageSelectionInputPanelNode.swift</code></td>
+<td>L218-233</td>
+<td>弹 <code>copyProtectionTip</code></td>
+</tr>
+<tr>
+<td><strong>另一聊天回复</strong></td>
+<td><code>ChatMessageActionOptions.swift</code></td>
+<td>L424-425</td>
+<td><code>canReplyInAnotherChat = false</code></td>
+</tr>
+<tr>
+<td><strong>Gallery 分享/编辑</strong></td>
+<td><code>ChatItemGalleryFooterContentNode.swift</code></td>
+<td>L943-946</td>
+<td><code>canShare=false</code>, <code>canEdit=false</code></td>
+</tr>
+<tr>
+<td><strong>Gallery 防截屏</strong></td>
+<td><code>ChatImageGalleryItem.swift</code></td>
+<td>L456</td>
+<td><code>setLayerDisableScreenshots</code></td>
+</tr>
+<tr>
+<td><strong>Sticker 分享</strong></td>
+<td><code>ChatMessageStickerItemNode.swift</code></td>
+<td>L566</td>
+<td><code>needsShareButton = false</code></td>
+</tr>
+<tr>
+<td><strong>动画 Sticker 分享</strong></td>
+<td><code>ChatMessageAnimatedStickerItemNode.swift</code></td>
+<td>L945</td>
+<td><code>needsShareButton = false</code></td>
+</tr>
+<tr>
+<td><strong>视频消息分享</strong></td>
+<td><code>ChatMessageInstantVideoItemNode.swift</code></td>
+<td>L384</td>
+<td><code>needsShareButton = false</code></td>
+</tr>
+<tr>
+<td><strong>Bubble 分享</strong></td>
+<td><code>ChatMessageBubbleItemNode.swift</code></td>
+<td>L1783</td>
+<td><code>needsShareButton = false</code></td>
+</tr>
+<tr>
+<td><strong>Video captureProtect</strong></td>
+<td><code>NativeVideoContent.swift</code></td>
+<td>L431-432</td>
+<td><code>captureProtected = true</code></td>
+</tr>
+<tr>
+<td><strong>PeerInfo 防截屏</strong></td>
+<td><code>PeerInfoScreen.swift</code></td>
+<td>L5378-5382</td>
+<td><code>setLayerDisableScreenshots</code></td>
+</tr>
+<tr>
+<td><strong>Story 防截屏</strong></td>
+<td><code>StoryItemImageView.swift</code></td>
+<td>L48-56</td>
+<td><code>UITextField.secureTextEntry</code> 方式</td>
+</tr>
+<tr>
+<td><strong>防截屏底层实现</strong></td>
+<td><code>UIKitRuntimeUtils/UIKitUtils.m</code></td>
+<td>L247-269</td>
+<td><code>setLayerDisableScreenshots()</code></td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="架构流程图">架构流程图</h2>
+<pre><code>服务端 (MTProto)  │  ▼Parsing Layer  ├── StoreMessage_Telegram.swift         → MessageFlags.CopyProtected (bit 512)  └── ApiGroupOrChannel.swift             → TelegramChannelFlags / TelegramGroupFlags .copyProtectionEnabled  │  ▼Data Model Layer  ├── Message.swift                       → flags.contains(.CopyProtected)  ├── SyncCore_TelegramChannel.swift      → channel.flags.contains(.copyProtectionEnabled)  └── SyncCore_TelegramGroup.swift        → group.flags.contains(.copyProtectionEnabled)  │  ▼Business Logic Layer  ├── MessageUtils.swift (isCopyProtected)  → 三者 OR 判断  ├── PeerUtils.swift (isCopyProtectionEnabled) → peer 级判断  └── CoreExtension.swift (macOS Peer.isCopyProtected) → 对管理员豁免  │  ▼UI Enforcement Layer  ├── ChatSelectText.swift                → Cmd+C 拦截  ├── ChatMessageMenuItems.swift          → 右键菜单项控制  ├── GalleryModernControls.swift         → 保存按钮隐藏  ├── GalleryViewer.swift                 → 分享/另存为控制  ├── ChatInputAccessory.swift            → 转发菜单控制  ├── ChatRowItem.swift                   → 转发能力控制  ├── ChatListRowView.swift               → 防截屏  └── GalleryRecognition.swift            → 文本识别
+</code></pre>
+]]></description>
+  </item>
+  <item>
+    <title>iPhone电池饿死的几个解决方法</title>
+    <link>post.html?p=content%2Fnotes%2F2026-06-07-iphone%E7%94%B5%E6%B1%A0%E9%A5%BF%E6%AD%BB%E7%9A%84%E5%87%A0%E4%B8%AA%E8%A7%A3%E5%86%B3%E6%96%B9%E6%B3%95.md</link>
+    <guid isPermaLink="false">content/notes/2026-06-07-iphone电池饿死的几个解决方法.md@2026-06-07T21:09:51+08:00</guid>
+    <pubDate>Sun, 07 Jun 2026 13:09:51 GMT</pubDate>
+<category>笔记</category>
+    <description><![CDATA[<p>经历过两次电池饿死了，用过两种方法：</p>
+<p>1.用充电宝充电，而不要用充电头。这个方法在第一次遇到电池饿死的时候成功了。</p>
+<p>2.用大功率充电头，也就是iPad 18W的充电头，或者充电宝，并且不断反复充电5-10秒，然后拔掉，再重新冲几秒。第二次用充电宝也不能恢复，用这个成功了，怀疑是因为刚连接的时候功率比较大，容易激活电池。</p>
+]]></description>
+  </item>
+  <item>
+    <title>坚果Pro上使用PostmarketOS作为homelab踩坑</title>
+    <link>post.html?p=content%2Fnotes%2F2026-06-07-%E5%9D%9A%E6%9E%9Cpro%E4%B8%8A%E4%BD%BF%E7%94%A8postmarketos%E4%BD%9C%E4%B8%BAhomelab%E8%B8%A9%E5%9D%91.md</link>
+    <guid isPermaLink="false">content/notes/2026-06-07-坚果pro上使用postmarketos作为homelab踩坑.md@2026-06-07T05:15:59+08:00</guid>
+    <pubDate>Sat, 06 Jun 2026 21:15:59 GMT</pubDate>
+<category>笔记</category>
+    <description><![CDATA[<h2 id="docker的containerd服务的systemd文件路径错误，去掉路径中的local才是正确的路径。修改完">docker的containerd服务的systemd文件路径错误，去掉路径中的**local/**才是正确的路径。修改完</h2>
+<pre><code>sudo nano /usr/lib/systemd/system/containerd.service
+sudo systemctl daemon-reload
+sudo systemctl restart containerd
+</code></pre>
+<pre><code>[Unit]
+Description=containerd container runtime
+Documentation=https://containerd.io
+After=network.target dbus.service
+
+[Service]
+ExecStartPre=-/sbin/modprobe overlay
+ExecStart=/usr/local/bin/containerd
+
+Type=notify
+Delegate=yes
+KillMode=process
+Restart=always
+RestartSec=5
+</code></pre>
+<h2 id="screen和tmux不能用">screen和tmux不能用</h2>
+<p>需要修改systemd的logind.conf，明确指定<strong>KillUserProcesses=no</strong>才行</p>
+<pre><code>u2pro:~$ cat /etc/systemd/logind.conf 
+# This file is provided by postmarketos-base. See logind.conf(5) for details.
+
+[Login]
+#NAutoVTs=6
+#ReserveVT=6
+KillUserProcesses=no
+#KillOnlyUsers=
+#KillExcludeUsers=root
+#InhibitDelayMaxSec=5
+#UserStopDelaySec=10
+HandlePowerKey=ignore
+#HandlePowerKeyLongPress=ignore
+#HandleRebootKey=reboot
+#HandleRebootKeyLongPress=poweroff
+#HandleSuspendKey=suspend
+#HandleSuspendKeyLongPress=hibernate
+#HandleHibernateKey=hibernate
+#HandleHibernateKeyLongPress=ignore
+#HandleLidSwitch=suspend
+#HandleLidSwitchExternalPower=suspend
+#HandleLidSwitchDocked=ignore
+#PowerKeyIgnoreInhibited=no
+#SuspendKeyIgnoreInhibited=no
+#HibernateKeyIgnoreInhibited=no
+#LidSwitchIgnoreInhibited=yes
+#RebootKeyIgnoreInhibited=no
+#HoldoffTimeoutSec=30s
+#IdleAction=ignore
+#IdleActionSec=30min
+#RuntimeDirectorySize=10%
+#RuntimeDirectoryInodesMax=
+#RemoveIPC=yes
+#InhibitorsMax=8192
+#SessionsMax=8192
+#StopIdleSessionSec=infinity
+u2pro:~$ 
+</code></pre>
+]]></description>
+  </item>
+  <item>
+    <title>在 ARM64 Linux 上编译 Telegram Desktop 6.8.3 Beta（Qt 版本）记录</title>
+    <link>post.html?p=content%2Fnotes%2F2026-05-27-%E5%9C%A8-arm64-linux-%E4%B8%8A%E7%BC%96%E8%AF%91-telegram-desktop-6-8-3-beta%EF%BC%88qt-%E7%89%88%E6%9C%AC%EF%BC%89%E8%AE%B0%E5%BD%95.md</link>
+    <guid isPermaLink="false">content/notes/2026-05-27-在-arm64-linux-上编译-telegram-desktop-6-8-3-beta（qt-版本）记录.md@2026-05-27T05:22:32+08:00</guid>
+    <pubDate>Tue, 26 May 2026 21:22:32 GMT</pubDate>
+<category>笔记</category>
+    <description><![CDATA[<p>本文记录一次在 ARM64 Linux 环境下编译最新版 Beta 版 Telegram Desktop（Qt 版本）的过程与踩坑情况。<br>编译日期为 2026 年 5 月 24 日，目标平台为 ARM64 Debian Linux，目标产物为可独立运行的 Telegram Desktop 二进制。</p>
+<p>编译版本为：</p>
+<ul>
+<li><p>Telegram Desktop</p>
+</li>
+<li><p>Qt 桌面版本</p>
+</li>
+<li><p>ARM64 / AArch64 Linux</p>
+</li>
+<li><p>编译目标：Debian Linux</p>
+</li>
+<li><p>最终运行环境测试：postmarketOS 中的 Debian Docker 桌面环境</p>
+</li>
+</ul>
+<hr>
+<h1 id="一、实际使用的硬件配置">一、实际使用的硬件配置</h1>
+<p>本次编译使用的是 ARM64 云服务器，具体配置如下：</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>配置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CPU</td>
+<td>4 核 ARM64</td>
+</tr>
+<tr>
+<td>RAM</td>
+<td>16GB</td>
+</tr>
+<tr>
+<td>磁盘</td>
+<td>100GB</td>
+</tr>
+<tr>
+<td>Swap</td>
+<td>额外 6GB</td>
+</tr>
+<tr>
+<td>系统</td>
+<td>Debian Linux</td>
+</tr>
+</tbody></table>
+<p>虽然最终成功完成编译，但整体资源其实比较紧张。</p>
+<p>其中最主要的问题来自：</p>
+<ul>
+<li><p>内存不足</p>
+</li>
+<li><p>磁盘空间不足</p>
+</li>
+</ul>
+<hr>
+<h1 id="二、编译过程中遇到的资源问题">二、编译过程中遇到的资源问题</h1>
+<h2 id="1-ram-不足">1. RAM 不足</h2>
+<p>16GB RAM 实际上只能算“勉强够用”。</p>
+<p>为了避免：</p>
+<ul>
+<li><p>Docker 编译阶段 OOM</p>
+</li>
+<li><p>链接阶段崩溃</p>
+</li>
+<li><p>prepare 阶段内存耗尽</p>
+</li>
+</ul>
+<p>最终额外开启了约 6GB 的交换内存（Swap）。</p>
+<p>整体上：</p>
+<ul>
+<li><p>16GB RAM + 6GB Swap 可以完成编译</p>
+</li>
+<li><p>但已经属于“边缘成功”</p>
+</li>
+</ul>
+<p>如果不增加 Swap，很容易在编译后期失败。</p>
+<hr>
+<h2 id="2-磁盘空间不足">2. 磁盘空间不足</h2>
+<p>磁盘空间压力比预期更大。</p>
+<p>在：</p>
+<ul>
+<li><p>操作系统</p>
+</li>
+<li><p>Docker 镜像</p>
+</li>
+<li><p>编译缓存</p>
+</li>
+<li><p>源代码</p>
+</li>
+<li><p>中间构建产物</p>
+</li>
+<li><p>Swap 文件</p>
+</li>
+</ul>
+<p>全部占用之后，100GB 磁盘几乎被吃满。</p>
+<p>期间还额外进行了：</p>
+<ul>
+<li>Docker 构建缓存清理</li>
+</ul>
+<p>释放了大约 8GB 以上空间。</p>
+<p>即便如此，在编译峰值阶段，磁盘剩余空间依然只有约 5GB。</p>
+<p>因此：</p>
+<blockquote>
+<p>100GB 虽然理论上能完成，但已经非常极限。</p>
+</blockquote>
+<hr>
+<h1 id="三、推荐硬件配置">三、推荐硬件配置</h1>
+<p>结合这次实际经验，更推荐如下配置。</p>
+<h2 id="最低可用配置（成本优先）">最低可用配置（成本优先）</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>推荐</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CPU</td>
+<td>4 核 ARM64</td>
+</tr>
+<tr>
+<td>RAM</td>
+<td>16GB</td>
+</tr>
+<tr>
+<td>Swap</td>
+<td>5～10GB</td>
+</tr>
+<tr>
+<td>磁盘</td>
+<td>≥120GB</td>
+</tr>
+</tbody></table>
+<p>这是“可以稳定完成编译”的最低推荐方案。</p>
+<p>但前提是：</p>
+<ul>
+<li><p>关闭 LTO</p>
+</li>
+<li><p>注意缓存清理</p>
+</li>
+<li><p>避免后台额外占用资源</p>
+</li>
+</ul>
+<hr>
+<h2 id="更理想的配置（推荐）">更理想的配置（推荐）</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>推荐</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CPU</td>
+<td>4～8 核 ARM64</td>
+</tr>
+<tr>
+<td>RAM</td>
+<td>24GB 或更高</td>
+</tr>
+<tr>
+<td>磁盘</td>
+<td>200GB</td>
+</tr>
+</tbody></table>
+<p>这种配置下：</p>
+<ul>
+<li><p>不需要频繁清理缓存</p>
+</li>
+<li><p>可以保留 LTO</p>
+</li>
+<li><p>Docker 空间压力明显降低</p>
+</li>
+<li><p>链接阶段更稳定</p>
+</li>
+</ul>
+<p>整体体验会好很多。</p>
+<hr>
+<h1 id="四、编译耗时">四、编译耗时</h1>
+<h2 id="prepare-阶段">prepare 阶段</h2>
+<p>prepare 脚本阶段耗时较长。</p>
+<p>主要是：</p>
+<ul>
+<li><p>拉取依赖</p>
+</li>
+<li><p>编译第三方库</p>
+</li>
+<li><p>Docker 构建环境准备</p>
+</li>
+</ul>
+<p>大约需要：</p>
+<ul>
+<li>1 小时以上</li>
+</ul>
+<hr>
+<h2 id="telegram-本体编译阶段">Telegram 本体编译阶段</h2>
+<p>后续 Docker 内真正编译 Telegram Desktop：</p>
+<ul>
+<li>也需要约 1 小时以上</li>
+</ul>
+<p>因此整体耗时：</p>
+<ul>
+<li>大约 2～3 小时</li>
+</ul>
+<p>相比之前编译：</p>
+<ul>
+<li><p>Windows x86 版本</p>
+</li>
+<li><p>macOS 版本</p>
+</li>
+</ul>
+<p>这次 ARM64 Linux 的编译速度反而略快一些。</p>
+<hr>
+<h1 id="五、做过的源码与编译配置调整">五、做过的源码与编译配置调整</h1>
+<p>本次实际上只修改了两处内容。</p>
+<hr>
+<h2 id="1-关闭-lto">1. 关闭 LTO</h2>
+<p>为了节约：</p>
+<ul>
+<li><p>磁盘空间</p>
+</li>
+<li><p>链接阶段资源消耗</p>
+</li>
+</ul>
+<p>关闭了：</p>
+<ul>
+<li>LTO（Link Time Optimization）</li>
+</ul>
+<p>这是这次能够在 100GB 磁盘内成功完成编译的重要原因之一。</p>
+<p>如果开启 LTO：</p>
+<ul>
+<li><p>磁盘占用会进一步增加</p>
+</li>
+<li><p>链接阶段 RAM 压力也会更高</p>
+</li>
+</ul>
+<p>因此在资源有限时，关闭 LTO 是比较现实的方案。</p>
+<p>当然：</p>
+<blockquote>
+<p>如果硬件资源充足，仍然推荐开启 LTO。</p>
+</blockquote>
+<hr>
+<h2 id="2-修复-rnnoise-在-arm-上的编译问题">2. 修复 RNNoise 在 ARM 上的编译问题</h2>
+<p>编译过程中唯一真正涉及源码的问题，是：</p>
+<ul>
+<li><p>RNNoise 库默认 checkout 的版本</p>
+</li>
+<li><p>在 ARM64 上无法正常编译</p>
+</li>
+</ul>
+<p>默认脚本会 checkout 到一个固定 tag（印象中类似：</p>
+<ul>
+<li><p>v0.2</p>
+</li>
+<li><p>或 v2.x</p>
+</li>
+</ul>
+<p>具体版本号已经记不太清）。</p>
+<p>但该版本在 ARM 平台上存在问题。</p>
+<p>最终处理方式是：</p>
+<ul>
+<li><p>去掉 checkout 的 tag/版本限制</p>
+</li>
+<li><p>直接使用主分支（master/main）</p>
+</li>
+</ul>
+<p>之后即可正常完成编译。</p>
+<p>除了这一处之外：</p>
+<ul>
+<li><p>Telegram 本身源码</p>
+</li>
+<li><p>编译配置</p>
+</li>
+</ul>
+<p>都没有出现明显问题。</p>
+<p>后续遇到的失败基本全部来自：</p>
+<ul>
+<li><p>RAM 不足</p>
+</li>
+<li><p>磁盘不足</p>
+</li>
+</ul>
+<p>而不是代码本身的问题。</p>
+<hr>
+<h1 id="六、最终编译产物">六、最终编译产物</h1>
+<p>最终成功生成 ARM64 Linux 下的 Telegram Desktop 二进制。</p>
+<p>通过 <code>file</code> 命令查看：</p>
+<ul>
+<li><p>为 ARM64 ELF 可执行文件</p>
+</li>
+<li><p>动态链接</p>
+</li>
+<li><p>AArch64 架构</p>
+</li>
+</ul>
+<p>初始生成的二进制体积约：</p>
+<ul>
+<li>6GB+</li>
+</ul>
+<p>这是因为：</p>
+<ul>
+<li>保留了完整 debug 信息</li>
+</ul>
+<p>之后通过：</p>
+<ul>
+<li><code>strip</code></li>
+</ul>
+<p>去除无用调试信息后：</p>
+<ul>
+<li>最终大小约为 100MB～150MB</li>
+</ul>
+<p>这个体积就比较正常了。</p>
+<hr>
+<h1 id="七、运行测试结果">七、运行测试结果</h1>
+<p>最终产物已经测试运行于：</p>
+<ul>
+<li><p>postmarketOS</p>
+</li>
+<li><p>Debian Docker 桌面环境</p>
+</li>
+</ul>
+<p>运行情况良好。</p>
+<p>目前观察到：</p>
+<ul>
+<li><p>启动正常</p>
+</li>
+<li><p>UI 正常</p>
+</li>
+<li><p>功能正常</p>
+</li>
+<li><p>未发现明显 ARM64 兼容性问题</p>
+</li>
+</ul>
+<p>整体运行效果相当不错。</p>
+<hr>
+<h1 id="八、总结">八、总结</h1>
+<p>这次 ARM64 Linux 编译 Telegram Desktop 的过程整体上比预期顺利。</p>
+<p>真正困难的部分并不是：</p>
+<ul>
+<li><p>源代码</p>
+</li>
+<li><p>编译系统</p>
+</li>
+</ul>
+<p>而是：</p>
+<ul>
+<li><p>内存</p>
+</li>
+<li><p>磁盘空间</p>
+</li>
+</ul>
+<p>在关闭 LTO、增加 Swap、清理 Docker 缓存之后：</p>
+<ul>
+<li><p>16GB RAM</p>
+</li>
+<li><p>100GB 磁盘</p>
+</li>
+</ul>
+<p>也可以勉强完成编译。</p>
+<p>但如果想获得更稳定、更轻松的体验：</p>
+<ul>
+<li><p>24GB+ RAM</p>
+</li>
+<li><p>200GB 磁盘</p>
+</li>
+</ul>
+<p>依然是更加推荐的配置。</p>
+]]></description>
+  </item>
+  <item>
+    <title>坚果 Pro 手机 9008 模式救砖 + 原厂恢复 + 刷入 TWRP 完整教程文档</title>
+    <link>post.html?p=content%2Fnotes%2F2026-05-10-%E5%9D%9A%E6%9E%9C-pro-%E6%89%8B%E6%9C%BA-9008-%E6%A8%A1%E5%BC%8F%E6%95%91%E7%A0%96-%E5%8E%9F%E5%8E%82%E6%81%A2%E5%A4%8D-%E5%88%B7%E5%85%A5-twrp-%E5%AE%8C%E6%95%B4%E6%95%99%E7%A8%8B%E6%96%87.md</link>
+    <guid isPermaLink="false">content/notes/2026-05-10-坚果-pro-手机-9008-模式救砖-原厂恢复-刷入-twrp-完整教程文.md@2026-05-10T20:12:02+08:00</guid>
+    <pubDate>Sun, 10 May 2026 12:12:02 GMT</pubDate>
+<category>笔记</category>
+    <description><![CDATA[<h2 id="一、前情提要">一、前情提要</h2>
+<p>机型：坚果 Pro（骁龙 625 / 骁龙 626 版本）</p>
+<p>故障状态：</p>
+<ol>
+<li><p>因前期不规范刷机，手机可正常进入第三方 TWRP Recovery、官方 3.x 版本系统；</p>
+</li>
+<li><p><strong>Fastboot 分区彻底丢失</strong>；</p>
+</li>
+<li><p>现有 Recovery 无法执行清除数据、卡刷刷机包、刷入其他 Recovery 等任何操作；</p>
+</li>
+<li><p>常规刷机方式全部失效，仅剩余<strong>高通 9008 深度刷机模式</strong>可救砖。</p>
+</li>
+</ol>
+<p>补充硬件情况：手机后盖早已碎裂并拆除，原本可通过后盖内部触点短接进入 9008 模式，但触点配合多按键操作繁琐、记忆步骤模糊，后续购置<strong>带物理按键的高通刷机专用线</strong>，操作更便捷。</p>
+<h2 id="二、电脑准备环境">二、电脑准备环境</h2>
+<ol>
+<li><p>系统版本：Windows 10 LTSC 2019（版本号 1809）</p>
+</li>
+<li><p>必备软件驱动：高通 9008 专用驱动、QFIL 高通线刷工具</p>
+</li>
+<li><p>必备工具：带按键的高通刷机专用线、坚果 Pro 官方 4.x 完整线刷包（1G + 大小，非精简几百兆版本）、坚果 Pro 适配版 TWRP 刷机包</p>
+</li>
+</ol>
+<h2 id="三、坚果-pro-进入-9008-模式标准操作步骤（关键必按顺序）">三、坚果 Pro 进入 9008 模式标准操作步骤（关键必按顺序）</h2>
+<ol>
+<li><p>手机完全关机，保持关机状态；</p>
+</li>
+<li><p>用<strong>带按键的刷机专用线</strong>连接手机与电脑，手机会进入充电状态，出现充电图标<strong>切勿开机</strong>；</p>
+</li>
+<li><p>按住刷机线上的物理按键不松手，同时依次按下手机<strong>音量加 + 音量减 + 开机键 + Home 键</strong>，四键同时按住；</p>
+</li>
+<li><p>保持按键状态等待约 5 秒，电脑响起设备接入提示音，手机左上角呼吸灯<strong>红灯闪烁</strong>；</p>
+</li>
+<li><p>按顺序松手：先松开手机音量加、音量减、开机键、Home 键，最后松开刷机线上的按键；</p>
+</li>
+<li><p>校验识别：打开电脑设备管理器，查看端口设备，显示<strong>Qualcomm HS-USB QD Loader 9008</strong>，无黄色感叹号即为成功进入标准 9008 模式；</p>
+</li>
+<li><p>重要提示：仅设备管理器无感叹号还不够，<strong>必须按以上完整按键顺序触发</strong>，后续 QFIL 才能正常刷机。</p>
+</li>
+</ol>
+<h2 id="四、qfil-工具刷入官方-4x-原厂系统教程">四、QFIL 工具刷入官方 4.x 原厂系统教程</h2>
+<ol>
+<li><p>打开 QFIL 软件，点击顶部菜单栏 <code>Configuration</code>；</p>
+</li>
+<li><p>在弹出设置窗口中，勾选<strong>eMMC 格式</strong>、勾选<strong>Verbose（啰嗦日志模式）</strong>，点击 OK 确认；</p>
+</li>
+<li><p>端口选择：软件首页若显示 <code>no port available</code>，点击右侧 <code>select port</code>，手动选中电脑识别到的 9008 对应 COM 端口；</p>
+</li>
+<li><p>刷机类型配置：<code>select boot type</code> 选择 <strong>FLAT build</strong>；</p>
+</li>
+<li><p>加载底层文件：点击 <code>Select Programmer</code> - Browse，选中坚果 Pro 官方 4.x 完整线刷包内对应的 Programmer 文件；</p>
+</li>
+<li><p>加载刷机脚本：点击 <code>Select FLAT build</code> 下方 <code>load XML</code>，先选中第一个刷机 XML 文件，弹窗自动跳出第二个选择框，再选中对应的 patch 补丁文件；</p>
+</li>
+<li><p>开始刷机：点击界面下方蓝色 <code>Download</code> 按钮；</p>
+</li>
+<li><p>刷机过程：状态栏会输出详细日志，每一步均显示 success 即为正常进度；</p>
+</li>
+<li><p>刷机完成：刷入完毕手机<strong>不会自动重启</strong>，此时已恢复官方原厂 Recovery、4.x 官方系统、修复丢失的 Fastboot 分区；</p>
+</li>
+<li><p>开机激活：拔掉数据线（不拔也可），长按手机开机键开机，进入官方初始化引导。</p>
+</li>
+</ol>
+<h2 id="五、官方系统激活跳过与正常激活说明">五、官方系统激活跳过与正常激活说明</h2>
+<ol>
+<li><p>旧版 3.x 系统：锤子官方已关停 3.x 版本激活服务器，必须通过输入法漏洞打开浏览器，下载快捷方式工具、拉起 Activity 绕过激活步骤；</p>
+</li>
+<li><p>4.x 官方系统：官方激活服务器仍正常运行，直接连接 WiFi，按官方流程即可正常激活使用。</p>
+</li>
+</ol>
+<p>补充特性：坚果 Pro 3.x、4.x 原版系统<strong>支持视频拍摄 4K 分辨率</strong>；升级至 6.x 系统后，官方直接砍掉 4K 录像功能。</p>
+<h2 id="六、前期准备：官方系统解锁-oem">六、前期准备：官方系统解锁 OEM</h2>
+<ol>
+<li><p>激活进入 4.x 官方系统后，开启开发者选项；</p>
+</li>
+<li><p>打开开发者选项内 <strong>USB 调试</strong>；</p>
+</li>
+<li><p>电脑通过 ADB 命令进入 Fastboot 模式；</p>
+</li>
+<li><p>执行 Fastboot 命令完成 <strong>OEM 解锁</strong>（不确定不解锁是否影响 TWRP 刷入，救砖流程建议提前解锁）。</p>
+</li>
+</ol>
+<h2 id="七、qfil-刷入坚果-pro-twrp-recovery-教程">七、QFIL 刷入坚果 Pro TWRP Recovery 教程</h2>
+<ol>
+<li><p>下载坚果 Pro 专用 TWRP 压缩包并解压；</p>
+</li>
+<li><p>按前文<strong>标准步骤重新让手机进入 9008 模式</strong>；</p>
+</li>
+<li><p>照常打开 QFIL，配置不变、端口不变；</p>
+</li>
+<li><p><code>select boot type</code> 依旧选择 FLAT build；</p>
+</li>
+<li><p><code>Select Programmer</code> 选中 TWRP 解压包内的对应底层文件；</p>
+</li>
+<li><p>点击 <code>load XML</code> 选中 TWRP 的 XML 刷机文件；</p>
+</li>
+<li><p>弹窗提示选择 patch 文件时，因 TWRP 刷机包无 patch0 文件，<strong>直接点击取消</strong>；</p>
+</li>
+<li><p>点击蓝色 Download 按钮，开始刷入 TWRP；</p>
+</li>
+<li><p>刷机完成后，手机需通过专用按键或命令方式，才能正确进入 TWRP Recovery。</p>
+</li>
+</ol>
+<h2 id="八、刷入-twrp-后正确进入-recovery-的两种方法">八、刷入 TWRP 后正确进入 Recovery 的两种方法</h2>
+<h3 id="方法一：adb-命令进入（需已开启-usb-调试）">方法一：ADB 命令进入（需已开启 USB 调试）</h3>
+<p>手机正常进入官方系统并联网、开启 USB 调试，连接电脑后，在命令行输入：</p>
+<pre><code>adb reboot recovery
+</code></pre>
+<p>回车即可直接重启进入 TWRP Recovery。</p>
+<h3 id="方法二：纯按键手动进入（无需电脑）">方法二：纯按键手动进入（无需电脑）</h3>
+<ol>
+<li><p>关机状态下，同时长按 <strong>音量加 + 音量减 + 电源键 + Home 键</strong> 全部按键不松手；</p>
+</li>
+<li><p>手机开机亮起<strong>锤子 Logo 瞬间</strong>，<strong>立刻松开电源键</strong>，音量加、音量减、Home 键继续保持按住不松；</p>
+</li>
+<li><p>等待屏幕进入 TWRP Recovery 界面后，再松开剩余所有按键，即可正常进入第三方 REC。</p>
+</li>
+</ol>
+<p>补充说明：若在开机正常亮机状态下长按全部四颗按键，手机会直接强制重启，需把握时机按上述 Logo 松手操作进入 TWRP。</p>
+<h2 id="九、最终救砖成果">九、最终救砖成果</h2>
+<ol>
+<li><p>手机完整恢复<strong>官方正常 Fastboot 分区</strong>；</p>
+</li>
+<li><p>共存两套恢复分区：官方原厂 Recovery + 第三方 TWRP Recovery，均可正常启动；</p>
+</li>
+<li><p>主系统为坚果 Pro 4.x 官方原版系统，可正常联网激活、日常使用、保留 4K 录像功能；</p>
+</li>
+<li><p>可通过 ADB 命令或专属按键方式，随时正常进入 TWRP；</p>
+</li>
+<li><p>后续可通过 TWRP 自由卡刷刷机、备份分区、修改系统，手机完全救活且所有功能全部恢复。</p>
+</li>
+</ol>
+]]></description>
+  </item>
+  <item>
+    <title>X86，ARM，RISC-V，屠龙者终成恶龙的故事</title>
+    <link>post.html?p=content%2Fnotes%2F2026-03-25-x86%EF%BC%8Carm%EF%BC%8Crisc-v%EF%BC%8C%E5%B1%A0%E9%BE%99%E8%80%85%E7%BB%88%E6%88%90%E6%81%B6%E9%BE%99%E7%9A%84%E6%95%85%E4%BA%8B.md</link>
+    <guid isPermaLink="false">content/notes/2026-03-25-x86，arm，risc-v，屠龙者终成恶龙的故事.md@2026-03-25T17:47:18+08:00</guid>
+    <pubDate>Wed, 25 Mar 2026 09:47:18 GMT</pubDate>
+<category>笔记</category>
+    <description><![CDATA[<p>看到阿里巴巴发布了玄铁C950新品，基于RISC-V的CPU，我在想除了政治原因，过几家政治和企业之间的“政治”，到底有什么理由其开发多种架构和芯片。眼看着X86因为历史包袱原因在能效方面被ARM击败，然后似乎RISC-V架构只是新的ARM，没有了一些ARM的历史包袱，但是可以预见的是如果拥有了广泛的用途，那么历史包袱也必然增加，如此玄幻就成了屠龙者终成恶龙的故事。RISC的一个特点是开放，然而开放和高效、成功并不是等价的，mySQL并不是因为开放成为了比Oracle和SQLServer更好的数据库，只是因为免费的里边他是最好的。并且因为开放反而可能出现九龙治水的困难。芯片显然既是一个需要精英的科学问题，也是一个庞大的工程问题，无论哪一个都不是开放社区擅长的。如今典型的成功的开放项目几乎都是由一个核心精英主导的。那么除了开放，RISC-V似乎真的从宏观来看就是另一个ARM罢了。</p>
+<p>模块化和广泛兼容性从本质上就是不兼容的目标，这是一种愿景，但是从事实上是不可靠的。PC行业已经受到这种不可调和的矛盾的阻碍了。为了兼容不同的硬件，PC系统内置了大量在单一机器上根本用不到的驱动，为了提供其他人可能用的功能，每台电脑都装了大量可能这个用户一辈子不会用的软件。说起来这些都是模块化的，然而只是没有启用，并不是真的对用户没有影响。从市场，某种意义上的政治，来看，PC无疑是成功的，但是从纯粹的技术发展和用户体验上，显然这不是最好的。我还记得当年买了新电脑回家，看到说明书上的蓝牙、无线网、触摸屏的介绍，然而后来却发现我的型号不支持，那种难过的心情。按照RISC-V的发展来看，要么以后变成这个领域的异构计算的芯片，要么变成什么都有的大杂烩就像X86一样，中间派是不讨好的。没有人希望程序在这台机器上能跑，到了另一台声称一样架构的机器上却不能跑，然后需要用户自己去确认许多细节，了解许多差异去解释这一切。</p>
+]]></description>
+  </item>
+  <item>
+    <title>未命名文章</title>
+    <link>post.html?p=content%2Fnotes%2F2026-03-25-1727.md</link>
+    <guid isPermaLink="false">content/notes/2026-03-25-1727.md@2026-03-25T17:23:39+08:00</guid>
+    <pubDate>Wed, 25 Mar 2026 09:23:39 GMT</pubDate>
+<category>笔记</category>
+<category>养老</category>
+<category>家庭</category>
+<category>教育</category>
+<category>财产</category>
+    <description><![CDATA[<p>我在看到一些老年人某种程度上叫做乱花钱的行为，比如抖音上某个老年博主买一些稀奇古怪的居家用品，常常是没有用的，有些甚至是上千元的废物。虽然花的确实是他们自己的钱，这也常常是他的说法“花你的钱啦咋地”，但是看到这些事事情的时候，我总感觉有一点怪。</p>
+<p>其实我想，因为老年人到后续肯定会有需要生病住院用到大笔钱的地方。除非说他确实非常的富有，是个富豪，那我觉得无所谓，那看起来真的一点怪异的感觉都没有。但是对于普通家庭来讲，我觉得看到这种事情总感觉不舒服。因为即便他们花的是自己的钱买的东西，但是等他们再老一点生病住院需要花大笔的钱的时候，一定会导致子女的生活也受到影响。</p>
+<p>如果说这个社会不要求子女在老人的生活和健康方面付出的话，那我觉得老人花自己的钱买些废物是可以的。但是既然这个社会会要求子女在老人健康方面付出，必然导致子女为他以后的经济压力承担一些责任。那么老人自己的乱花钱的行为就有一些难以接受了。子女的责任不是说老人自己随口说没花子女的钱，或者声称以后生病了也不需要子女支持就可以释放的。老人自己说了其实是不算的，因为这是社会给子女的压力。就算老人自己说不需要子女的帮助，但是子女也必须帮助，否则这个社会会给子女压力。这不是家庭内部的问题，这是整个社会的现有规则。在这种情况下，老人乱花钱，让我感觉到有些不舒服。</p>
+<p>这种怪异感觉是一种不公平的感觉，原因是在社会规则方面老人与子女从来都没有真正做到财产的分离。即便子女已结婚，即便老人在说没有花孩子的钱，我们的社会永远是默认并且强制让老人与子女的财产在重大事项面前，尤其是在健康方面是共同承担经济压力。在已知人总是会在生命末期需要在健康方面付出大量钱的情况下，那么事实上老人浪费钱就是在花与子女共同的钱。</p>
+<p>另一个次要原因是，家长常常教育子女不要乱花钱，而到了他们自己身上乱花钱自然让人感觉不公平和言行不一，导致怪异。一些家长在年轻时候就言行不一，而另一些可能像抖音上的老人一样到了晚年开始违背曾经的说法。</p>
+]]></description>
+  </item>
+  <item>
+    <title>黑苹果遇到vmware fusion错误pipe connection has been broken的解决办法</title>
+    <link>post.html?p=content%2Fnotes%2F2026-03-21-%E9%BB%91%E8%8B%B9%E6%9E%9C%E9%81%87%E5%88%B0vmware-fusion%E9%94%99%E8%AF%AFpipe-connection-has-been-broken%E7%9A%84%E8%A7%A3%E5%86%B3%E5%8A%9E%E6%B3%95.md</link>
+    <guid isPermaLink="false">content/notes/2026-03-21-黑苹果遇到vmware-fusion错误pipe-connection-has-been-broken的解决办法.md@2026-03-21T20:19:16+08:00</guid>
+    <pubDate>Sat, 21 Mar 2026 12:19:16 GMT</pubDate>
+<category>笔记</category>
+    <description><![CDATA[<p>其实是某次更换了EFI后出现了问题，全网几乎没有人讨论，最终在CSDN论坛上看到2025年的讨论，解决办法是把EFI里边的config.plist立的boot-arg下面的AMFI：80这一条删掉就好了。</p>
+]]></description>
+  </item>
+  <item>
+    <title>坚果pro刷机资料汇总</title>
+    <link>post.html?p=content%2Fnotes%2F2026-03-08-%E5%9D%9A%E6%9E%9Cpro%E5%88%B7%E6%9C%BA%E8%B5%84%E6%96%99%E6%B1%87%E6%80%BB.md</link>
+    <guid isPermaLink="false">content/notes/2026-03-08-坚果pro刷机资料汇总.md@2026-03-08T20:24:53+08:00</guid>
+    <pubDate>Sun, 08 Mar 2026 12:24:53 GMT</pubDate>
+<category>笔记</category>
+    <description><![CDATA[<p><a href="https://file.marisa.ml/api/raw/?path=/%E5%9D%9A%E6%9E%9CPro/Magisk-v19.3(19300).ziphttps://file.marisa.ml/api/raw/?path=/%E5%9D%9A%E6%9E%9CPro/Magisk-v22.0.ziphttps://file.marisa.ml/api/raw/?path=/%E5%9D%9A%E6%9E%9CPro/md5.txthttps://file.marisa.ml/api/raw/?path=/%E5%9D%9A%E6%9E%9CPro/MK100.0-odin-202005081324-NIGHTLY.ziphttps://file.marisa.ml/api/raw/?path=/%E5%9D%9A%E6%9E%9CPro/Odin%5C_Flyme%207.9.1.22%5C_Art%5C_Chen%5C_Public%201.ziphttps://file.marisa.ml/api/raw/?path=/%E5%9D%9A%E6%9E%9CPro/Odin%5C_Flyme%207.9.1.22%5C_Art%5C_Chen%5C_Public.ziphttps://file.marisa.ml/api/raw/?path=/%E5%9D%9A%E6%9E%9CPro/RADIO-odin-20190613094023(1).ziphttps://file.marisa.ml/api/raw/?path=/%E5%9D%9A%E6%9E%9CPro/RADIO-odin-20190613094023.ziphttps://file.marisa.ml/api/raw/?path=/%E5%9D%9A%E6%9E%9CPro/Skyhawk%5C_Recovery%5C_Project%5C_1.1%5C_odin.ziphttps://file.marisa.ml/api/raw/?path=/%E5%9D%9A%E6%9E%9CPro/Smartisan%20U2%20Pro%20Odin%20Miui10%20%E8%93%9D%E7%89%99%E4%BF%AE(%E5%A4%87%E9%80%89).ziphttps://file.marisa.ml/api/raw/?path=/%E5%9D%9A%E6%9E%9CPro/SmartisanU2Pro%5C_MIUI10.3.3.0%5C_ZiLan.ziphttps://file.marisa.ml/api/raw/?path=/%E5%9D%9A%E6%9E%9CPro/SmartisanU2Pro%5C_MIUI11.9.9.28%5C_7.1.2%5C_ZiLan.ziphttps://file.marisa.ml/api/raw/?path=/%E5%9D%9A%E6%9E%9CPro/U2Pro%5C_Flyme%5C_8.9.9.4%5C_Public%5C_by%5C_Art%5C_Chen.ziphttps://file.marisa.ml/api/raw/?path=/%E5%9D%9A%E6%9E%9CPro/%E5%9D%9A%E6%9E%9Cpro%5C_SmartisanU2%5C_Odin%5C_miui10%E8%93%9D%E7%89%99%E4%BF%AE%E5%A4%8D%E8%A1%A5%E4%B8%81.ziphttps://file.marisa.ml/api/raw/?path=/%E5%9D%9A%E6%9E%9CPro/%E5%9D%9A%E6%9E%9Cpro2%E5%AE%8C%E7%BE%8E%E9%99%8D%E5%9B%9E6.0.3%E5%8D%A1%E5%88%B7%E5%8C%85%20%E5%AE%8C%E7%BE%8E%E6%81%A2%E5%A4%8D%E6%96%B9%E6%B3%95%5C_xcntime%E7%9A%84%E5%8D%9A%E5%AE%A2-CSDN%E5%8D%9A%E5%AE%A2%5C_%E5%9D%9A%E6%9E%9Cpro2%E5%88%B7%E6%9C%BA%E5%8C%85%20(29%5C_1%5C_2023%20%E4%B8%8B%E5%8D%887%5C_09%5C_07).htmlhttps://file.marisa.ml/api/raw/?path=/%E5%9D%9A%E6%9E%9CPro/%E5%9D%9A%E6%9E%9C%E6%89%8B%E6%9C%BA%20Pro%202%EF%BC%88OS103)%20%E7%89%B9%E5%88%AB%E7%89%88%E9%AD%94%E8%B6%A3%E5%88%B7%E5%85%A5%E6%95%99%E7%A8%8B%20-%20%E7%9F%A5%E4%B9%8E%20(27%5C_1%5C_2023%20%E4%B8%8B%E5%8D%888%5C_14%5C_31).htmlhttps://file.marisa.ml/api/raw/?path=/%E5%9D%9A%E6%9E%9CPro/%E6%96%B0%E7%89%88%E8%B4%9F%E4%B8%80%E5%B1%8F.apkhttps://file.marisa.ml/api/raw/?path=/%E5%9D%9A%E6%9E%9CPro/%E9%94%A4%E5%AD%90%E7%A7%91%E6%8A%80%202017%20%E5%9D%9A%E6%9E%9C%20Pro%20%E6%89%8B%E6%9C%BA%E5%8F%91%E5%B8%83%E4%BC%9A%E3%80%90%E8%B6%85%E6%B8%85%E7%89%88%E3%80%91%20.mp4">https://file.marisa.ml/api/raw/?path=/%E5%9D%9A%E6%9E%9CPro/Magisk-v19.3(19300).ziphttps://file.marisa.ml/api/raw/?path=/%E5%9D%9A%E6%9E%9CPro/Magisk-v22.0.ziphttps://file.marisa.ml/api/raw/?path=/%E5%9D%9A%E6%9E%9CPro/md5.txthttps://file.marisa.ml/api/raw/?path=/%E5%9D%9A%E6%9E%9CPro/MK100.0-odin-202005081324-NIGHTLY.ziphttps://file.marisa.ml/api/raw/?path=/%E5%9D%9A%E6%9E%9CPro/Odin\_Flyme%207.9.1.22\_Art\_Chen\_Public%201.ziphttps://file.marisa.ml/api/raw/?path=/%E5%9D%9A%E6%9E%9CPro/Odin\_Flyme%207.9.1.22\_Art\_Chen\_Public.ziphttps://file.marisa.ml/api/raw/?path=/%E5%9D%9A%E6%9E%9CPro/RADIO-odin-20190613094023(1).ziphttps://file.marisa.ml/api/raw/?path=/%E5%9D%9A%E6%9E%9CPro/RADIO-odin-20190613094023.ziphttps://file.marisa.ml/api/raw/?path=/%E5%9D%9A%E6%9E%9CPro/Skyhawk\_Recovery\_Project\_1.1\_odin.ziphttps://file.marisa.ml/api/raw/?path=/%E5%9D%9A%E6%9E%9CPro/Smartisan%20U2%20Pro%20Odin%20Miui10%20%E8%93%9D%E7%89%99%E4%BF%AE(%E5%A4%87%E9%80%89).ziphttps://file.marisa.ml/api/raw/?path=/%E5%9D%9A%E6%9E%9CPro/SmartisanU2Pro\_MIUI10.3.3.0\_ZiLan.ziphttps://file.marisa.ml/api/raw/?path=/%E5%9D%9A%E6%9E%9CPro/SmartisanU2Pro\_MIUI11.9.9.28\_7.1.2\_ZiLan.ziphttps://file.marisa.ml/api/raw/?path=/%E5%9D%9A%E6%9E%9CPro/U2Pro\_Flyme\_8.9.9.4\_Public\_by\_Art\_Chen.ziphttps://file.marisa.ml/api/raw/?path=/%E5%9D%9A%E6%9E%9CPro/%E5%9D%9A%E6%9E%9Cpro\_SmartisanU2\_Odin\_miui10%E8%93%9D%E7%89%99%E4%BF%AE%E5%A4%8D%E8%A1%A5%E4%B8%81.ziphttps://file.marisa.ml/api/raw/?path=/%E5%9D%9A%E6%9E%9CPro/%E5%9D%9A%E6%9E%9Cpro2%E5%AE%8C%E7%BE%8E%E9%99%8D%E5%9B%9E6.0.3%E5%8D%A1%E5%88%B7%E5%8C%85%20%E5%AE%8C%E7%BE%8E%E6%81%A2%E5%A4%8D%E6%96%B9%E6%B3%95\_xcntime%E7%9A%84%E5%8D%9A%E5%AE%A2-CSDN%E5%8D%9A%E5%AE%A2\_%E5%9D%9A%E6%9E%9Cpro2%E5%88%B7%E6%9C%BA%E5%8C%85%20(29\_1\_2023%20%E4%B8%8B%E5%8D%887\_09\_07).htmlhttps://file.marisa.ml/api/raw/?path=/%E5%9D%9A%E6%9E%9CPro/%E5%9D%9A%E6%9E%9C%E6%89%8B%E6%9C%BA%20Pro%202%EF%BC%88OS103)%20%E7%89%B9%E5%88%AB%E7%89%88%E9%AD%94%E8%B6%A3%E5%88%B7%E5%85%A5%E6%95%99%E7%A8%8B%20-%20%E7%9F%A5%E4%B9%8E%20(27\_1\_2023%20%E4%B8%8B%E5%8D%888\_14\_31).htmlhttps://file.marisa.ml/api/raw/?path=/%E5%9D%9A%E6%9E%9CPro/%E6%96%B0%E7%89%88%E8%B4%9F%E4%B8%80%E5%B1%8F.apkhttps://file.marisa.ml/api/raw/?path=/%E5%9D%9A%E6%9E%9CPro/%E9%94%A4%E5%AD%90%E7%A7%91%E6%8A%80%202017%20%E5%9D%9A%E6%9E%9C%20Pro%20%E6%89%8B%E6%9C%BA%E5%8F%91%E5%B8%83%E4%BC%9A%E3%80%90%E8%B6%85%E6%B8%85%E7%89%88%E3%80%91%20.mp4</a></p>
+]]></description>
+  </item>
+  <item>
+    <title>记录华为悦盒EC6108V9_8G配置</title>
+    <link>post.html?p=content%2Fnotes%2F2026-01-24-%E8%AE%B0%E5%BD%95%E5%8D%8E%E4%B8%BA%E6%82%A6%E7%9B%92ec680v9_8g%E9%85%8D%E7%BD%AE.md</link>
+    <guid isPermaLink="false">content/notes/2026-01-24-记录华为悦盒ec680v9_8g配置.md@2026-01-24T16:53:12+08:00</guid>
+    <pubDate>Sat, 24 Jan 2026 08:53:12 GMT</pubDate>
+<category>笔记</category>
+    <description><![CDATA[<p>型号：EC6108V9_8G</p>
+<p>芯片：Hi3798M</p>
+<p>RAM：1GB</p>
+<p>ROM：8GB</p>
+<p>连接：2个USB-A，1个micro-SD卡槽，1个RJ45以太网口，Wi-Fi 支持5GHz</p>
+]]></description>
+  </item>
+  <item>
+    <title>Windows上使用powershell脚本快速合并视频</title>
+    <link>post.html?p=content%2Fnotes%2F2026-01-17-windows%E4%B8%8A%E4%BD%BF%E7%94%A8powershell%E8%84%9A%E6%9C%AC%E5%BF%AB%E9%80%9F%E5%90%88%E5%B9%B6%E8%A7%86%E9%A2%91.md</link>
+    <guid isPermaLink="false">content/notes/2026-01-17-windows上使用powershell脚本快速合并视频.md@2026-01-17T04:33:50+08:00</guid>
+    <pubDate>Fri, 16 Jan 2026 20:33:50 GMT</pubDate>
+<category>笔记</category>
+    <description><![CDATA[<p>一个powershell脚本，调用ffmpeg命令，把当前文件夹中的所有mp4视频按照文件名字符串排序通过复制流的方式拼接起来，从而快速合并视频文件</p>
+<pre><code># 1. 获取当前目录下所有的 mp4 文件，并按文件名排序
+$files = Get-ChildItem -Filter *.mp4 | Sort-Object Name
+
+if ($files.Count -lt 2) {
+    Write-Host &quot;未发现足够的 mp4 文件进行合并（至少需要2个文件）。&quot; -ForegroundColor Yellow
+    return
+}
+
+# 2. 构造输出文件名：第一个文件名 + 最后一个文件名
+# 使用 .BaseName 获取不带后缀的文件名
+$firstName = $files[0].BaseName
+$lastName = $files[-1].BaseName
+$outputFile = &quot;${firstName}_to_${lastName}.mp4&quot;
+$tempList = &quot;file_list_temp.txt&quot;
+
+# 排除可能已经存在的同名输出文件，防止循环包含
+$files = $files | Where-Object { $_.Name -ne $outputFile }
+
+Write-Host &quot;待合并文件范围: &quot; -ForegroundColor Cyan
+Write-Host &quot;从: $($files[0].Name)&quot;
+Write-Host &quot;到: $($files[-1].Name)&quot;
+Write-Host &quot;输出文件名将为: $outputFile&quot; -ForegroundColor Green
+
+# 3. 生成 FFmpeg 要求的列表文件
+# 处理文件名中的单引号以防 FFmpeg 报错
+$fileContent = $files | ForEach-Object { &quot;file &#39;$($_.Name -replace &quot;&#39;&quot;, &quot;&#39;&#39;&quot;)&#39;&quot; }
+[System.IO.File]::WriteAllLines(&quot;$pwd\$tempList&quot;, $fileContent)
+
+# 4. 调用 FFmpeg 进行合并
+# -n: 如果输出文件已存在，直接覆盖（或可改为 -y）
+Write-Host &quot;`n正在快速合并...&quot; -ForegroundColor Green
+ffmpeg -f concat -safe 0 -i $tempList -c copy &quot;$outputFile&quot;
+
+# 5. 清理临时文件
+if (Test-Path $tempList) {
+    Remove-Item $tempList
+}
+
+if (Test-Path $outputFile) {
+    Write-Host &quot;`n合并成功！&quot; -ForegroundColor Green
+    Write-Host &quot;文件保存在: $outputFile&quot;
+}
+</code></pre>
+]]></description>
+  </item>
+  <item>
+    <title>自建RTMP服务器</title>
+    <link>post.html?p=content%2Fnotes%2F2025-11-15-%E8%87%AA%E5%BB%BArtmp%E6%9C%8D%E5%8A%A1%E5%99%A8.md</link>
+    <guid isPermaLink="false">content/notes/2025-11-15-自建rtmp服务器.md@2025-11-15T08:04:00+08:00</guid>
+    <pubDate>Sat, 15 Nov 2025 00:04:00 GMT</pubDate>
+<category>笔记</category>
+    <description><![CDATA[<p>使用monaserver</p>
+]]></description>
+  </item>
+  <item>
+    <title>再吃一堑，阿里拍卖踩坑亏损</title>
+    <link>post.html?p=content%2Fnotes%2F2025-10-28-%E5%86%8D%E5%90%83%E4%B8%80%E5%A0%91%EF%BC%8C%E9%98%BF%E9%87%8C%E6%8B%8D%E5%8D%96%E8%B8%A9%E5%9D%91%E4%BA%8F%E6%8D%9F.md</link>
+    <guid isPermaLink="false">content/notes/2025-10-28-再吃一堑，阿里拍卖踩坑亏损.md@2025-10-28T18:39:53+08:00</guid>
+    <pubDate>Tue, 28 Oct 2025 10:39:53 GMT</pubDate>
+<category>笔记</category>
+<category>MacBook</category>
+<category>拍卖</category>
+<category>损失</category>
+<category>淘宝</category>
+<category>阿里</category>
+<category>日记</category>
+    <description><![CDATA[<p>今年8月下旬，我再淘宝的阿里拍卖上以一个不明智的价格拍到了一台2016年带有touchbar的15英寸屏幕的MacBook Pro，日版。然而到手之后我几乎立马发现自己被坑了。</p>
+<p>首先让我无法接受的是日办法的键盘布局。不想中国版、美国版、英国版的键潘只是有细微差别，日版的键盘有巨大差别。首先是按键上印刷了假名符号，这让键盘看起来有些眼花，不过这其实不是影响打字的原因。真正让人难以在上边打字的是上方数字区域的标点符号、键盘右侧的括号和标点符号与常见的键盘大幅差异，这意味着哪怕是输入邮箱、代码里的&amp;符号、星号、括号都难以打出。一种解决方案是使用外接键盘，然而这并不舒适，不能在床上或者其他地方方便地使用这台笔记本电脑。另外，系统已经被标记为日本区域，导致一些细节上仍然是别扭的体验。</p>
+<p>其次是屏幕问题。一开始没有发现屏幕有异常，知道我安装了bootcamp Windows系统，然后使用Windows系统启动的时候发现屏幕有横条纹显示异常。直到我进入macOS依然存在横条纹问题。后来我发现这可能是Windows的高负载让显示芯片或者什么组件不稳定了。虽然不使用Windows或者低负载使用的时候没有问题，但是留着这么一个隐患，总感觉极其不舒服。</p>
+<p>如果是普通中国版本或者美国版本，没有显示问题，我想我会很愿意使用它，然而目前我只想尽快摆脱，哪怕亏一些钱也尽快脱手。可是闲鱼上这样的问题机器难以出售，而据说日版键盘在回收机构眼里会按照键盘损坏来回收。我想我接下来会标注上屏幕和键盘的问题，挂在闲鱼上一段时间，看是否有人回收，如果没有就找转转或者爱回收折价出手吧。</p>
+<p>阿里拍卖没有那么多便宜好货。我的一个亲戚曾拍卖购买到了一套房子，然而由于纠纷难以真正购买到手，反而惹了政府麻烦，从政的亲戚帮不上忙，搞得与从政的亲戚也不愉快。而笔记本拍卖方面，阿里拍卖的成交价格并不划算，甚至许多时候高于闲鱼的市场价。并且拍卖总是“as it is”的出售，部队质量有保证，不接受售后拖货退款。如果我能出手，这次我会损失几百块，也算是吃一堑了。</p>
+]]></description>
+  </item>
+  <item>
+    <title>Windows 7 embedded standard 重新激活的步骤</title>
+    <link>post.html?p=content%2Fnotes%2F2025-08-10-windows-7-embedded-standard-%E9%87%8D%E6%96%B0%E6%BF%80%E6%B4%BB%E7%9A%84%E6%AD%A5%E9%AA%A4.md</link>
+    <guid isPermaLink="false">content/notes/2025-08-10-windows-7-embedded-standard-重新激活的步骤.md@2025-08-10T22:28:10+08:00</guid>
+    <pubDate>Sun, 10 Aug 2025 14:28:10 GMT</pubDate>
+<category>笔记</category>
+    <description><![CDATA[<p>我在网上找到了一个<a href="https://archive.org/details/WES7SP1CHS">Windows7嵌入标准版的系统镜像</a>，这个镜像我非常喜欢，因为它内容比较精简，占用资源非常低，同时功能上相对而言比较完整，普通的软件基本都能安装。所以我经常用它给一些旧的电脑还有虚拟机来使用，但是偶尔的会出现它自带的激活状态变成了未激活的情况。今天我找到了办法来将它重新激活，我们要注意的是，这个系统默认的组件当中缺少了管理许可证的工具，也就是从控制面板的系统属性当中无法改变序列号，或者尝试重新激活需要使用命令，接下来就是需要用到的命令了。</p>
+<p>下面使用的key是网上随便找的一个，直接就能激活，很棒。</p>
+<pre><code>slmgr /ipk XGY72-BRBBT-FF8MH-2GG8H-W7KCW
+slmgr /ato
+</code></pre>
+<p>然后会看到一个已经激活的提示，就完成了。</p>
+]]></description>
+  </item>
+  <item>
+    <title>在新版本 macOS Sequoia 上使用 InstallMacOSX.dmg 制作 Yosemite ISO 启动镜像</title>
+    <link>post.html?p=content%2Fnotes%2F2025-06-02-%E5%9C%A8%E6%96%B0%E7%89%88%E6%9C%AC-macos-sequoia-%E4%B8%8A%E4%BD%BF%E7%94%A8-installmacosx-dmg-%E5%88%B6%E4%BD%9C-yosemite-iso-%E5%90%AF%E5%8A%A8%E9%95%9C%E5%83%8F.md</link>
+    <guid isPermaLink="false">content/notes/2025-06-02-在新版本-macos-sequoia-上使用-installmacosx-dmg-制作-yosemite-iso-启动镜像.md@2025-06-02T22:37:38+08:00</guid>
+    <pubDate>Mon, 02 Jun 2025 14:37:38 GMT</pubDate>
+<category>笔记</category>
+    <description><![CDATA[<blockquote>
+<p>本文介绍如何在现代 macOS 系统中使用 Apple 官方提供的 <code>InstallMacOSX.dmg</code> 来制作 macOS Yosemite 的 ISO 镜像，并在 VMware Fusion 中成功启动。此流程适用于无法直接运行旧版 <code>.pkg</code> 安装器的情况。</p>
+</blockquote>
+<p>第一步：下载官方 Yosemite 安装器</p>
+<p>Apple 提供的旧版 macOS 安装器封装在一个 <code>.dmg</code> 文件中，内部包含 <code>.pkg</code> 安装器。</p>
+<p>官方下载地址如下（2025年仍有效）：<a href="http://updates-http.cdn-apple.com/2019/cert/061-41343-20191023-02465f92-3ab5-4c92-bfe2-b725447a070d/InstallMacOSX.dmg">http://updates-http.cdn-apple.com/2019/cert/061-41343-20191023-02465f92-3ab5-4c92-bfe2-b725447a070d/InstallMacOSX.dmg  
+</a></p>
+<p>下载后你会得到一个大约 5.5GB 的<code>InstallMacOSX.dmg   </code></p>
+<p>第二步：提取 InstallESD.dmg</p>
+<p>双击 <code>InstallMacOSX.dmg</code> 挂载后，里面有一个安装包<code>InstallMacOSX.pkg   </code></p>
+<p>注意：如果你是在 macOS Ventura 或更高版本上，运行这个 <code>.pkg</code> 安装器可能会失败或无响应。这是因为新系统已禁用旧版安装器的执行权限。</p>
+<p>但是，我们可以手动提取其中的关键文件 —— <code>InstallESD.dmg</code>：</p>
+<pre><code># 展开 InstallMacOSX.pkg
+mkdir ~/InstallerExtract
+cd ~/InstallerExtract
+pkgutil --expand ~/Downloads/InstallMacOSX.pkg ./expanded
+
+展开后会看到：
+</code></pre>
+<pre><code>expanded/
+├── InstallESD.dmg  ✅（我们需要的）
+├── Payload
+├── Scripts/
+...
+</code></pre>
+<p>把 <code>InstallESD.dmg</code> 拷贝到一个方便的地方，比如 <code>~/Downloads/InstallESD.dmg</code></p>
+<p>第三步：制作 Yosemite 可引导 ISO 镜像</p>
+<p>以下是在终端中一步步构建 ISO 的完整命令：</p>
+<pre><code># 1. 创建一个空白镜像
+hdiutil create -o /tmp/Yosemite.cdr -size 8000m -layout SPUD -fs HFS+J
+
+# 2. 挂载这个空镜像
+hdiutil attach /tmp/Yosemite.cdr.dmg -noverify -mountpoint /Volumes/install_build
+
+# 3. 挂载 InstallESD.dmg
+hdiutil attach ~/Downloads/InstallESD.dmg -noverify -mountpoint /Volumes/install_esd
+
+# 4. 恢复 BaseSystem.dmg 到空镜像
+asr restore -source /Volumes/install_esd/BaseSystem.dmg -target /Volumes/install_build -noprompt -noverify -erase
+
+# 5. 重新挂载 install_build（因为 asr 会自动卸载它）
+hdiutil detach /Volumes/OS\ X\ Base\ System
+hdiutil attach /tmp/Yosemite.cdr.dmg -noverify -mountpoint /Volumes/install_build
+
+# 6. 替换 Packages 链接为实际文件夹
+rm /Volumes/install_build/System/Installation/Packages
+cp -R /Volumes/install_esd/Packages /Volumes/install_build/System/Installation/
+
+# 7. 拷贝额外资源
+cp -R /Volumes/install_esd/BaseSystem.* /Volumes/install_build/
+
+# 8. 卸载所有挂载点
+hdiutil detach /Volumes/install_build
+hdiutil detach /Volumes/install_esd
+
+# 9. 转换为 ISO 镜像格式
+hdiutil convert /tmp/Yosemite.cdr.dmg -format UDTO -o ~/Desktop/Yosemite.iso
+mv ~/Desktop/Yosemite.iso.cdr ~/Desktop/Yosemite.iso
+</code></pre>
+<p>执行完毕后，你将在桌面看到<code>Yosemite.iso   </code></p>
+<p>这是可引导镜像，可直接用在虚拟机中！</p>
+]]></description>
+  </item>
+  <item>
+    <title>如何找到无审查的AI模型</title>
+    <link>post.html?p=content%2Fnotes%2F2025-05-26-%E5%A6%82%E4%BD%95%E6%89%BE%E5%88%B0%E6%97%A0%E5%AE%A1%E6%9F%A5%E7%9A%84ai%E6%A8%A1%E5%9E%8B.md</link>
+    <guid isPermaLink="false">content/notes/2025-05-26-如何找到无审查的ai模型.md@2025-05-26T01:10:39+08:00</guid>
+    <pubDate>Sun, 25 May 2025 17:10:39 GMT</pubDate>
+<category>笔记</category>
+    <description><![CDATA[<p>本文来记录一些原始的未经审查的或者是经过破解的AI模型，不仅限于语言模型。自从2020年末chatgpt3和3.5开始，人们逐渐开始意识到自然语言处理领域大型的语言模型的强大能力。而这两年随着模型的不断发展，其实用性已经非常的强了。不过。市面上的公司，他们在发布自己的服务的时候，自然要遵循着最合法以及最干净、遵守道德的方式去提供服务。所以你很难找到一些。不经过政治话题过滤以及不经过色情、暴力等方面过滤的语言模型。同期图像生成模型以及多模态模型也突飞猛进地发展。</p>
+<p>一个关键词是abliterated，带有这一关键词的语言模型时经过破解的，可以产生政治话题和色情暴力等内容。另一个关键词是NSFW，不要小看了人类在原始欲望上的动力。</p>
+]]></description>
+  </item>
+  <item>
+    <title>应用程序多开应该由软件开发商实现而不是操作系统</title>
+    <link>post.html?p=content%2Fnotes%2F2025-05-24-%E5%BA%94%E7%94%A8%E7%A8%8B%E5%BA%8F%E5%A4%9A%E5%BC%80%E5%BA%94%E8%AF%A5%E7%94%B1%E8%BD%AF%E4%BB%B6%E5%BC%80%E5%8F%91%E5%95%86%E5%AE%9E%E7%8E%B0%E8%80%8C%E4%B8%8D%E6%98%AF%E6%93%8D%E4%BD%9C%E7%B3%BB.md</link>
+    <guid isPermaLink="false">content/notes/2025-05-24-应用程序多开应该由软件开发商实现而不是操作系.md@2025-05-24T07:12:05+08:00</guid>
+    <pubDate>Fri, 23 May 2025 23:12:05 GMT</pubDate>
+<category>笔记</category>
+    <description><![CDATA[<blockquote>
+<p>iPhone 为什么还不支持应用双开呀</p>
+<p><a href="https://www.v2ex.com/t/1133859#reply20">https://www.v2ex.com/t/1133859#reply20</a></p>
+</blockquote>
+<p>从另一个角度来看，和m1 mac把应用是否能在上边运行的选择权交给应用开发商一样，是否支持把一部手机当作多部手机用也应当交给软件开发商决定。比如抖音，至少我知道有三个到四个几乎相同功能的软件实现了多账号登录，抖音，抖音极速版（功能其实与原版一样），聊天的躲闪（只是把聊天作为默认开的页面），也许还有火山版、精选版也都算。如果软件开发商不愿意，比如微信以前对某些基于“多开大师”等方案的多开回踩去封控策略。</p>
+]]></description>
+  </item>
 </channel>
 </rss>
