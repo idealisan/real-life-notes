@@ -537,6 +537,20 @@
         }
       });
     }
+    function ellipsis() {
+      return el('span', { class: 'pager-ellipsis', 'aria-hidden': 'true', text: '…' });
+    }
+    var RADIUS = 2;
+    var start = Math.max(1, current - RADIUS);
+    var end = Math.min(pages, current + RADIUS);
+    /* 靠近首尾时扩展另一侧，保持可见按钮数量稳定 */
+    if (current - start < RADIUS) end = Math.min(pages, end + (RADIUS - (current - start)));
+    if (end - current < RADIUS) start = Math.max(1, start - (RADIUS - (end - current)));
+
+    var nums = [];
+    for (var i = 1; i <= pages; i++) {
+      if (i === 1 || i === pages || (i >= start && i <= end)) nums.push(i);
+    }
     var links = [];
     if (current > 1) {
       links.push(el('a', {
@@ -544,7 +558,10 @@
         onClick: function (e) { e.preventDefault(); state.page = current - 1; render(); }
       }));
     }
-    for (var i = 1; i <= pages; i++) links.push(goLink(i));
+    nums.forEach(function (n, idx) {
+      if (idx > 0 && n - nums[idx - 1] > 1) links.push(ellipsis());
+      links.push(goLink(n));
+    });
     if (current < pages) {
       links.push(el('a', {
         class: 'pager-next', href: buildListUrl(current + 1), text: '下一页 →',
