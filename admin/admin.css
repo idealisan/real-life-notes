@@ -173,6 +173,8 @@ html { overflow-y: scroll; }
   color: var(--text);
 }
 .connect-logo { font-size: 1.35em; line-height: 1; }
+.connect-logo svg { width: 1.35em; height: 1.35em; }
+.panel-title .brand-icon { margin-right: 8px; vertical-align: -0.15em; }
 .connect-title { font-size: 1.05em; }
 .connect-form {
   display: flex;
@@ -337,6 +339,7 @@ html { overflow-y: scroll; }
   pointer-events: none;
   z-index: 1;
 }
+.search-bar-icon svg { width: 18px; height: 18px; display: block; }
 .search-bar input[type="search"] {
   background: var(--bg-card);
   border: 1px solid var(--border-soft);
@@ -488,6 +491,7 @@ html { overflow-y: scroll; }
 .cat-list .cat-cell + .cat-cell { border-top: 0.5px solid var(--border-soft); }
 .cat-list .cell-main { display: flex; align-items: center; gap: var(--space-3); cursor: pointer; }
 .cat-list .cat-icon { font-size: 1.5em; line-height: 1; flex: 0 0 auto; }
+.cat-icon svg { width: 1.25em; height: 1.25em; display: block; }
 .cat-list .cell-main-text { min-width: 0; flex: 1 1 auto; }
 .cat-list .cell-sub code {
   font-size: 0.82em;
@@ -779,6 +783,7 @@ html { overflow-y: scroll; }
   margin-bottom: var(--space-2);
 }
 .cat-detail-head .cat-icon { font-size: 2em; line-height: 1; flex: 0 0 auto; }
+.cat-detail-head .cat-icon svg { width: 1.5em; height: 1.5em; }
 .cat-detail-head .token-title { margin: 0; }
 
 /* iOS 开关（UISwitch 风格） */
@@ -1255,6 +1260,7 @@ html { overflow-y: scroll; }
     gap: var(--space-3);
   }
   .cat-row .cat-icon { grid-row: auto; }
+  .cat-row .cat-icon svg { width: 1.1em; height: 1.1em; }
   .cat-row .cat-label-c { grid-row: auto; }
   .cat-row .cat-count { text-align: center; grid-row: auto; }
   .cat-row .cat-desc { grid-column: auto; grid-row: auto; }

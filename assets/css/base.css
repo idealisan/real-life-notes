@@ -286,6 +286,11 @@ button:disabled, .btn:disabled {
   justify-content: center;
 }
 .theme-toggle:hover { background: var(--bg-soft); color: var(--text); }
+.theme-toggle svg { width: 22px; height: 22px; display: block; }
+
+/* 内联 SVG 图标：统一由 currentColor 上色，尺寸跟随文字，避免 Emoji 的平台字体差异 */
+.icon, .brand-icon, .connect-logo { display: inline-flex; align-items: center; justify-content: center; }
+.icon svg, .brand-icon svg, .connect-logo svg { width: 1.2em; height: 1.2em; display: block; }
 
 .btn-primary {
   color: var(--accent-text);

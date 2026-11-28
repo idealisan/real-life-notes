@@ -40,9 +40,9 @@ content/rss.xml / content/sitemap.xml / content/robots.txt  — 派生的 RSS/�
     "branch": "main"
   },
   "categories": {
-    "notes": { "label": "笔记", "icon": "📝", "description": "技术、学习笔记" },
-    "life":  { "label": "生活", "icon": "🌱", "description": "日常点滴" },
-    "work":  { "label": "工作", "icon": "💼", "description": "工作相关" }
+    "notes": { "label": "笔记", "icon": "doc", "description": "技术、学习笔记" },
+    "life":  { "label": "生活", "icon": "leaf", "description": "日常点滴" },
+    "work":  { "label": "工作", "icon": "briefcase", "description": "工作相关" }
   }
 }
 ```
@@ -63,7 +63,7 @@ content/rss.xml / content/sitemap.xml / content/robots.txt  — 派生的 RSS/�
 
 分类条目（value）：
 - `label`（必填）：显示名
-- `icon`（可选）：emoji 或短文本，≤ 8 字符
+- `icon`（可选）：内联 SVG 图标名（`doc` / `leaf` / `briefcase` / `folder` 等），≤ 20 字符；未知值回退 `folder`。旧数据中的 Emoji 字符串会被代码按分类 id 映射为对应图标，不会显示彩色 Emoji
 - `description`（可选）：≤ 100 字符
 
 > **分类 id 命名规则**：小写字母、数字、`-`、`_`；长度 2~32。作为目录名使用，因此禁止 `/`、空格等非法字符。
