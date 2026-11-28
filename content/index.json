@@ -10,7 +10,7 @@
       "date": "2026-08-07T13:04:00+08:00",
       "updated": "2026-08-07T13:09:10+08:00",
       "excerpt": "后台界面大幅改进，体验好多了 iss068e027836 orig.jpg",
-      "draft": false,
+      "draft": true,
       "pinned": false,
       "content": "后台界面大幅改进，体验好多了\n![iss068e027836~orig.jpg](content/images/20260807-47kb21.jpg)\n"
     },
@@ -23,7 +23,7 @@
       "date": "2026-08-07T10:11:00+08:00",
       "updated": null,
       "excerpt": "测试2， as-ssd-bench Realtek RTL9210 2026.4.15 11-07-32.png",
-      "draft": false,
+      "draft": true,
       "pinned": false,
       "content": "测试2，\n![as-ssd-bench Realtek RTL9210  2026.4.15 11-07-32.png](content/images/20260807-szi5eg.png)\n"
     },
@@ -36,7 +36,7 @@
       "date": "2026-08-07T09:43:00+08:00",
       "updated": null,
       "excerpt": "测试， 粗体 上传图片失败，似乎没有权限，待会试一下。发现没有给token添加这个仓库权限，改了，再试试。 as-ssd-bench SAMSUNG MZVL2512 2026.3.27 9-17-56.png",
-      "draft": false,
+      "draft": true,
       "pinned": false,
       "content": "测试，**粗体**\n上传图片失败，似乎没有权限，待会试一下。发现没有给token添加这个仓库权限，改了，再试试。\n![as-ssd-bench SAMSUNG MZVL2512 2026.3.27 9-17-56.png](content/images/20260807-2u4wct.png)\n"
     },
@@ -53,7 +53,7 @@
       "date": "2026-07-31T14:00:00.000Z",
       "updated": null,
       "excerpt": "这是一篇**示例文章**，用来展示本站的渲染能力。点右上角「管理」登录后即可写自己的内容。",
-      "draft": false
+      "draft": true
     }
   ]
 }
