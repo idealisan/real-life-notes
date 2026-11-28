@@ -24,13 +24,13 @@
   <title>600MEA关闭IPv6防火墙的命令 · Real Life Notes</title>
   <link rel="icon" href="../../assets/icon.svg?v=2">
   <link rel="preconnect" href="https://api.github.com" crossorigin="">
-  <link rel="stylesheet" href="../../assets/v1795852473/base.css">
+  <link rel="stylesheet" href="../../assets/v1795875179/base.css">
   <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
   <link rel="stylesheet" href="../../assets/vendor/hljs/github.min.css" data-hljs="light" media="(prefers-color-scheme: light)">
   <link rel="stylesheet" href="../../assets/vendor/hljs/github-dark.min.css" data-hljs="dark" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="../../assets/v1795852473/site.css">
+  <link rel="stylesheet" href="../../assets/v1795875179/site.css">
   <link rel="alternate" type="application/rss+xml" title="RSS" href="../../content/rss.xml">
-  <script src="../../assets/v1795852473/theme.js"></script>
+  <script src="../../assets/v1795875179/theme.js"></script>
 <link rel="canonical" href="http://localhost/posts/2021-01-02-600mea%E5%85%B3%E9%97%ADipv6%E9%98%B2%E7%81%AB%E5%A2%99%E7%9A%84%E5%91%BD%E4%BB%A4/"><script type="application/ld+json" id="jsonld">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost/posts/2021-01-02-600mea%E5%85%B3%E9%97%ADipv6%E9%98%B2%E7%81%AB%E5%A2%99%E7%9A%84%E5%91%BD%E4%BB%A4/"},"headline":"600MEA关闭IPv6防火墙的命令","datePublished":"2021-01-02T22:42:38+08:00","dateModified":"2021-01-02T22:42:38+08:00","description":"使用telnet和sh登录到光猫的shell，然后使用以下命令可以临时的（重启失效）关闭IPv6防火墙，让家里的电脑可以创建IPv6的服务器。 ip6tables -F ip6tables -X ip6tables -P INPUT ACCEPT ip6tables -P OUTPUT ACCEPT ip6tables -P FORWARD ACCEPT 暂时没找到重启不失效的方法，这个光猫好像不","author":{"@type":"Person","name":"Real Life Notes"},"publisher":{"@type":"Organization","name":"Real Life Notes"}}</script><script type="application/ld+json" id="jsonld-breadcrumb">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"http://localhost/posts/2021-01-02-600mea%E5%85%B3%E9%97%ADipv6%E9%98%B2%E7%81%AB%E5%A2%99%E7%9A%84%E5%91%BD%E4%BB%A4/index.html"},{"@type":"ListItem","position":2,"name":"笔记","item":"http://localhost/posts/2021-01-02-600mea%E5%85%B3%E9%97%ADipv6%E9%98%B2%E7%81%AB%E5%A2%99%E7%9A%84%E5%91%BD%E4%BB%A4/cat/notes/"},{"@type":"ListItem","position":3,"name":"600MEA关闭IPv6防火墙的命令"}]}</script></head>
 <body data-prerendered="1">
   <div id="readingProgress" class="reading-progress" aria-hidden="true" style="width: 0%;"></div>
@@ -46,7 +46,7 @@
     </div>
   </header>
 
-  <main class="container" id="view" tabindex="-1"><nav class="breadcrumb" aria-label="面包屑导航"><a href="../../index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="../../cat/notes/">笔记</a><span class="crumb-sep" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">600MEA关闭IPv6防火墙的命令</span></nav><div class="detail-head"><h1 class="detail-title">600MEA关闭IPv6防火墙的命令</h1><div class="detail-meta"><a class="cat-badge" href="../../cat/notes/">笔记</a><time datetime="2021-01-02T22:42:38+08:00">2021年1月2日</time><span>· 更新于 2021年1月2日 14:42</span><span>· 96 字 · 约 1 分钟</span><button type="button" class="read-ctl-btn" aria-label="调整字号" aria-expanded="false" title="调整字号"><span class="read-ctl-icon">Aa</span></button></div></div><div class="read-slider-row" hidden=""><button type="button" class="read-reset" aria-label="恢复默认字号" title="恢复默认字号">↺</button><input type="range" class="read-slider" min="0" max="250" step="1" value="50" aria-label="阅读字号"><span class="read-label">1.00×</span></div><article class="detail-body" style="font-size: 1em; line-height: 1.65;"><p>使用telnet和sh登录到光猫的shell，然后使用以下命令可以临时的（重启失效）关闭IPv6防火墙，让家里的电脑可以创建IPv6的服务器。</p>
+  <main class="container" id="view" tabindex="-1"><nav class="breadcrumb" aria-label="面包屑导航"><a href="../../index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="../../cat/notes/">笔记</a><span class="crumb-sep" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">600MEA关闭IPv6防火墙的命令</span></nav><div class="detail-head"><h1 class="detail-title">600MEA关闭IPv6防火墙的命令</h1><div class="detail-meta"><a class="cat-badge" href="../../cat/notes/">笔记</a><time datetime="2021-01-02T22:42:38+08:00">2021年1月2日</time><span>· 更新于 2021年1月2日 22:42</span><span>· 96 字 · 约 1 分钟</span><button type="button" class="read-ctl-btn" aria-label="调整字号" aria-expanded="false" title="调整字号"><span class="read-ctl-icon">Aa</span></button></div></div><div class="read-slider-row" hidden=""><button type="button" class="read-reset" aria-label="恢复默认字号" title="恢复默认字号">↺</button><input type="range" class="read-slider" min="0" max="250" step="1" value="50" aria-label="阅读字号"><span class="read-label">1.00×</span></div><article class="detail-body" style="font-size: 1em; line-height: 1.65;"><p>使用telnet和sh登录到光猫的shell，然后使用以下命令可以临时的（重启失效）关闭IPv6防火墙，让家里的电脑可以创建IPv6的服务器。</p>
 <pre style="position: relative;" tabindex="0"><code><span class="cline">ip6tables -F
 </span><span class="cline">ip6tables -X
 </span><span class="cline">ip6tables -P INPUT ACCEPT
@@ -90,13 +90,6 @@
     </a>
   </nav>
 
-  <script src="../../assets/vendor/marked.min.js"></script>
-  <script src="../../assets/vendor/purify.min.js"></script>
-  <script src="../../assets/vendor/katex/katex.min.js"></script>
-  <script src="../../assets/vendor/hljs/highlight.min.js"></script>
-  <script src="../../assets/v1795852473/crypto.js"></script>
-  <script src="../../assets/v1795852473/md.js"></script>
-  <script src="../../assets/v1795852473/site.js"></script>
 
 
 </body></html>

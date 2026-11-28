@@ -24,13 +24,13 @@
   <title>WSL2占用大量内存的快速解决办法 · Real Life Notes</title>
   <link rel="icon" href="../../assets/icon.svg?v=2">
   <link rel="preconnect" href="https://api.github.com" crossorigin="">
-  <link rel="stylesheet" href="../../assets/v1795852473/base.css">
+  <link rel="stylesheet" href="../../assets/v1795875179/base.css">
   <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
   <link rel="stylesheet" href="../../assets/vendor/hljs/github.min.css" data-hljs="light" media="(prefers-color-scheme: light)">
   <link rel="stylesheet" href="../../assets/vendor/hljs/github-dark.min.css" data-hljs="dark" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="../../assets/v1795852473/site.css">
+  <link rel="stylesheet" href="../../assets/v1795875179/site.css">
   <link rel="alternate" type="application/rss+xml" title="RSS" href="../../content/rss.xml">
-  <script src="../../assets/v1795852473/theme.js"></script>
+  <script src="../../assets/v1795875179/theme.js"></script>
 <link rel="canonical" href="http://localhost/posts/2023-04-15-wsl2%E5%8D%A0%E7%94%A8%E5%A4%A7%E9%87%8F%E5%86%85%E5%AD%98%E7%9A%84%E5%BF%AB%E9%80%9F%E8%A7%A3%E5%86%B3%E5%8A%9E%E6%B3%95/"><script type="application/ld+json" id="jsonld">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost/posts/2023-04-15-wsl2%E5%8D%A0%E7%94%A8%E5%A4%A7%E9%87%8F%E5%86%85%E5%AD%98%E7%9A%84%E5%BF%AB%E9%80%9F%E8%A7%A3%E5%86%B3%E5%8A%9E%E6%B3%95/"},"headline":"WSL2占用大量内存的快速解决办法","datePublished":"2023-04-15T20:37:45+08:00","dateModified":"2023-04-15T20:37:45+08:00","description":"最近使用WSL2安装CUDA环境，安装包的时候再Windows的任务管理器里看到WSL占用的内存越来越多，最终到达12GB左右，而此时Windows系统的内存已经用了超过90%，这是不好的现象。 目前WSL2没有优化内存占用，而网上流传的方法是限制WSL2的可用内存大小，比如使用配置文件将其限制为4GB。我认为这是不合适的，我就是会遇到偶尔要占用大内存的情况，不适合固定为一个更小的数值。 使用WS","author":{"@type":"Person","name":"Real Life Notes"},"publisher":{"@type":"Organization","name":"Real Life Notes"}}</script><script type="application/ld+json" id="jsonld-breadcrumb">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"http://localhost/posts/2023-04-15-wsl2%E5%8D%A0%E7%94%A8%E5%A4%A7%E9%87%8F%E5%86%85%E5%AD%98%E7%9A%84%E5%BF%AB%E9%80%9F%E8%A7%A3%E5%86%B3%E5%8A%9E%E6%B3%95/index.html"},{"@type":"ListItem","position":2,"name":"笔记","item":"http://localhost/posts/2023-04-15-wsl2%E5%8D%A0%E7%94%A8%E5%A4%A7%E9%87%8F%E5%86%85%E5%AD%98%E7%9A%84%E5%BF%AB%E9%80%9F%E8%A7%A3%E5%86%B3%E5%8A%9E%E6%B3%95/cat/notes/"},{"@type":"ListItem","position":3,"name":"WSL2占用大量内存的快速解决办法"}]}</script></head>
 <body data-prerendered="1">
   <div id="readingProgress" class="reading-progress" aria-hidden="true" style="width: 0%;"></div>
@@ -46,7 +46,7 @@
     </div>
   </header>
 
-  <main class="container" id="view" tabindex="-1"><nav class="breadcrumb" aria-label="面包屑导航"><a href="../../index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="../../cat/notes/">笔记</a><span class="crumb-sep" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">WSL2占用大量内存的快速解决办法</span></nav><div class="detail-head"><h1 class="detail-title">WSL2占用大量内存的快速解决办法</h1><div class="detail-meta"><a class="cat-badge" href="../../cat/notes/">笔记</a><time datetime="2023-04-15T20:37:45+08:00">2023年4月15日</time><span>· 更新于 2023年4月15日 12:37</span><span>· 241 字 · 约 1 分钟</span><button type="button" class="read-ctl-btn" aria-label="调整字号" aria-expanded="false" title="调整字号"><span class="read-ctl-icon">Aa</span></button></div></div><div class="read-slider-row" hidden=""><button type="button" class="read-reset" aria-label="恢复默认字号" title="恢复默认字号">↺</button><input type="range" class="read-slider" min="0" max="250" step="1" value="50" aria-label="阅读字号"><span class="read-label">1.00×</span></div><article class="detail-body" style="font-size: 1em; line-height: 1.65;"><p>最近使用WSL2安装CUDA环境，安装包的时候再Windows的任务管理器里看到WSL占用的内存越来越多，最终到达12GB左右，而此时Windows系统的内存已经用了超过90%，这是不好的现象。</p>
+  <main class="container" id="view" tabindex="-1"><nav class="breadcrumb" aria-label="面包屑导航"><a href="../../index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="../../cat/notes/">笔记</a><span class="crumb-sep" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">WSL2占用大量内存的快速解决办法</span></nav><div class="detail-head"><h1 class="detail-title">WSL2占用大量内存的快速解决办法</h1><div class="detail-meta"><a class="cat-badge" href="../../cat/notes/">笔记</a><time datetime="2023-04-15T20:37:45+08:00">2023年4月15日</time><span>· 更新于 2023年4月15日 20:37</span><span>· 241 字 · 约 1 分钟</span><button type="button" class="read-ctl-btn" aria-label="调整字号" aria-expanded="false" title="调整字号"><span class="read-ctl-icon">Aa</span></button></div></div><div class="read-slider-row" hidden=""><button type="button" class="read-reset" aria-label="恢复默认字号" title="恢复默认字号">↺</button><input type="range" class="read-slider" min="0" max="250" step="1" value="50" aria-label="阅读字号"><span class="read-label">1.00×</span></div><article class="detail-body" style="font-size: 1em; line-height: 1.65;"><p>最近使用WSL2安装CUDA环境，安装包的时候再Windows的任务管理器里看到WSL占用的内存越来越多，最终到达12GB左右，而此时Windows系统的内存已经用了超过90%，这是不好的现象。</p>
 <p>目前WSL2没有优化内存占用，而网上流传的方法是限制WSL2的可用内存大小，比如使用配置文件将其限制为4GB。我认为这是不合适的，我就是会遇到偶尔要占用大内存的情况，不适合固定为一个更小的数值。</p>
 <p>使用WSL中的top命令检查资源占用，发现实际上内存是被用于linux缓存了。那么我想应该只需要清理掉缓存即可。清理缓存的命令网上一搜就有，再root账户中允许下面的命令即可：</p>
 <p>sync; echo 3 &gt; /proc/sys/vm/drop_caches</p>
@@ -87,13 +87,6 @@
     </a>
   </nav>
 
-  <script src="../../assets/vendor/marked.min.js"></script>
-  <script src="../../assets/vendor/purify.min.js"></script>
-  <script src="../../assets/vendor/katex/katex.min.js"></script>
-  <script src="../../assets/vendor/hljs/highlight.min.js"></script>
-  <script src="../../assets/v1795852473/crypto.js"></script>
-  <script src="../../assets/v1795852473/md.js"></script>
-  <script src="../../assets/v1795852473/site.js"></script>
 
 
 </body></html>

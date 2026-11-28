@@ -1813,7 +1813,8 @@
        刷新前台仍可能拿到 CDN/浏览器缓存的旧配置。加时间戳查询参强制每次取最新。 */
     var nocache = '?_=' + Date.now();
     fetchJSON(SITE_ROOT + 'content/config.json' + nocache, null).then(function (cfg) {
-      applyConfig(cfg);
+      /* 拉取失败返回 null 时不能套用默认空配置，否则会把已渲染的分类导航清空 */
+      if (cfg) applyConfig(cfg);
       return fetchJSON(SITE_ROOT + 'content/index.json' + nocache, null);
     }).then(function (index) {
       if (!index || !Array.isArray(index.posts)) {
