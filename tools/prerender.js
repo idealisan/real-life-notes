@@ -100,6 +100,8 @@ async function renderOne(route, tpl) {
     const s = String(u);
     if (s.indexOf('config.json') >= 0) return json(config);
     if (s.indexOf('index.json') >= 0) return json(index);
+    /* 评论走 GitHub Issues API：预渲染时返回空列表，避免把加载失败写进静态 HTML */
+    if (/api\.github\.com/.test(s)) return json([]);
     return Promise.reject(new Error('blocked'));
   };
   for (const f of ['marked.min.js', 'purify.min.js', 'hljs/highlight.min.js', 'katex/katex.min.js']) w.eval(vendor(f));
