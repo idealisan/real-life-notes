@@ -289,7 +289,7 @@ body { padding-bottom: calc(64px + var(--safe-bottom)); }
   vertical-align: middle;
 }
 .post-card-title-text { vertical-align: middle; }
-.archive-list .pin-badge { margin-right: 0; margin-left: var(--space-1); }
+.archive-list .pin-badge { margin-right: var(--space-1); margin-left: 0; flex: 0 0 auto; }
 .post-card-excerpt {
   color: var(--text-soft);
   font-size: 0.92em;
@@ -336,28 +336,34 @@ mark.hl, .hl {
 }
 .archive-list { list-style: none; margin: 0; padding: 0; }
 .archive-list li {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-3);
-  padding: 8px 0;
+  display: block;
+  padding: 10px 0;
   border-bottom: 1px solid var(--border-soft);
 }
-.archive-list time {
+/* 标题独占第一行，日期与摘要换行放在第二行，窄屏自然折行 */
+.archive-item-title {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+.archive-item-title a {
+  text-decoration: none;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.archive-item-title a:hover { color: var(--accent); text-decoration: none; }
+.archive-item-meta {
+  margin-top: 4px;
   color: var(--text-faint);
   font-size: 0.85em;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.archive-list time {
   font-family: var(--font-mono);
-  min-width: 6.5em;
 }
-.archive-list a { text-decoration: none; }
-.archive-list a:hover { color: var(--accent); text-decoration: none; }
-.archive-excerpt {
-  color: var(--text-faint);
-  font-size: 0.9em;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  max-width: 40em;
-}
+.archive-excerpt { color: var(--text-faint); }
 
 .cat-badge {
   background: var(--accent-soft);

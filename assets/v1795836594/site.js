@@ -1618,10 +1618,14 @@
         el('h2', { class: 'archive-month-title', text: m.slice(0, 4) + ' 年 ' + parseInt(m.slice(5), 10) + ' 月 · ' + group.length + ' 篇' }),
         el('ul', { class: 'archive-list' }, group.map(function (p) {
           return el('li', {}, [
-            el('time', { datetime: p.date, text: (p.date || '').slice(0, 10) }),
-            p.pinned ? el('span', { class: 'pin-badge', text: '置顶' }) : null,
-            el('a', { href: 'post.html?p=' + encodeURIComponent(p.path), text: p.title }),
-            p.excerpt ? el('span', { class: 'archive-excerpt', text: ' · ' + p.excerpt }) : null
+            el('div', { class: 'archive-item-title' }, [
+              p.pinned ? el('span', { class: 'pin-badge', text: '置顶' }) : null,
+              el('a', { href: 'post.html?p=' + encodeURIComponent(p.path), text: p.title })
+            ]),
+            el('div', { class: 'archive-item-meta' }, [
+              el('time', { datetime: p.date, text: (p.date || '').slice(0, 10) }),
+              p.excerpt ? el('span', { class: 'archive-excerpt', text: ' · ' + p.excerpt }) : null
+            ])
           ]);
         }))
       ]));
