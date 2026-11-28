@@ -24,13 +24,13 @@
   <title>使用x11vnc和lightdm建立ubuntu 20上的vnc server · Real Life Notes</title>
   <link rel="icon" href="../../assets/icon.svg?v=2">
   <link rel="preconnect" href="https://api.github.com" crossorigin="">
-  <link rel="stylesheet" href="../../assets/v1795852266/base.css">
+  <link rel="stylesheet" href="../../assets/v1795852473/base.css">
   <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
   <link rel="stylesheet" href="../../assets/vendor/hljs/github.min.css" data-hljs="light" media="(prefers-color-scheme: light)">
   <link rel="stylesheet" href="../../assets/vendor/hljs/github-dark.min.css" data-hljs="dark" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="../../assets/v1795852266/site.css">
+  <link rel="stylesheet" href="../../assets/v1795852473/site.css">
   <link rel="alternate" type="application/rss+xml" title="RSS" href="../../content/rss.xml">
-  <script src="../../assets/v1795852266/theme.js"></script>
+  <script src="../../assets/v1795852473/theme.js"></script>
 <link rel="canonical" href="http://localhost/posts/2021-11-10-%E4%BD%BF%E7%94%A8x11vnc%E5%92%8Clightdm%E5%BB%BA%E7%AB%8Bubuntu-20%E4%B8%8A%E7%9A%84vnc-server/"><script type="application/ld+json" id="jsonld">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost/posts/2021-11-10-%E4%BD%BF%E7%94%A8x11vnc%E5%92%8Clightdm%E5%BB%BA%E7%AB%8Bubuntu-20%E4%B8%8A%E7%9A%84vnc-server/"},"headline":"使用x11vnc和lightdm建立ubuntu 20上的vnc server","datePublished":"2021-11-10T03:45:18+08:00","dateModified":"2021-11-10T03:45:18+08:00","description":"一直以来感觉linux上配置vnc server好麻烦，安装一堆软件包同时还要编辑配置文件，主要是linux下配置文件编写起来很复杂，没有统一的格式。 这里是用的是ubuntu 20.04.3 LTS desktop。安装好ubuntu后，需要安装lightdm，取代系统自带的gdm3（gnome desktop manager 3），这并不会给桌面体验带来差别，只是自带的gdm3不能配合x11v","author":{"@type":"Person","name":"Real Life Notes"},"publisher":{"@type":"Organization","name":"Real Life Notes"}}</script><script type="application/ld+json" id="jsonld-breadcrumb">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"http://localhost/posts/2021-11-10-%E4%BD%BF%E7%94%A8x11vnc%E5%92%8Clightdm%E5%BB%BA%E7%AB%8Bubuntu-20%E4%B8%8A%E7%9A%84vnc-server/index.html"},{"@type":"ListItem","position":2,"name":"笔记","item":"http://localhost/posts/2021-11-10-%E4%BD%BF%E7%94%A8x11vnc%E5%92%8Clightdm%E5%BB%BA%E7%AB%8Bubuntu-20%E4%B8%8A%E7%9A%84vnc-server/cat/notes/"},{"@type":"ListItem","position":3,"name":"使用x11vnc和lightdm建立ubuntu 20上的vnc server"}]}</script></head>
 <body data-prerendered="1">
   <div id="readingProgress" class="reading-progress" aria-hidden="true" style="width: 0%;"></div>
@@ -46,7 +46,7 @@
     </div>
   </header>
 
-  <main class="container" id="view" tabindex="-1"><nav class="breadcrumb" aria-label="面包屑导航"><a href="../../index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="../../cat/notes/">笔记</a><span class="crumb-sep" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">使用x11vnc和lightdm建立ubuntu 20上的vnc server</span></nav><div class="detail-head"><h1 class="detail-title">使用x11vnc和lightdm建立ubuntu 20上的vnc server</h1><div class="detail-meta"><a class="cat-badge" href="../../cat/notes/">笔记</a><time datetime="2021-11-10T03:45:18+08:00">2021年11月10日</time><span>· 更新于 2021年11月10日 03:45</span><span>· 479 字 · 约 1 分钟</span><button type="button" class="read-ctl-btn" aria-label="调整字号" aria-expanded="false" title="调整字号"><span class="read-ctl-icon">Aa</span></button></div></div><div class="read-slider-row" hidden=""><button type="button" class="read-reset" aria-label="恢复默认字号" title="恢复默认字号">↺</button><input type="range" class="read-slider" min="0" max="250" step="1" value="50" aria-label="阅读字号"><span class="read-label">1.00×</span></div><article class="detail-body" style="font-size: 1em; line-height: 1.65;"><p>一直以来感觉linux上配置vnc server好麻烦，安装一堆软件包同时还要编辑配置文件，主要是linux下配置文件编写起来很复杂，没有统一的格式。</p>
+  <main class="container" id="view" tabindex="-1"><nav class="breadcrumb" aria-label="面包屑导航"><a href="../../index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="../../cat/notes/">笔记</a><span class="crumb-sep" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">使用x11vnc和lightdm建立ubuntu 20上的vnc server</span></nav><div class="detail-head"><h1 class="detail-title">使用x11vnc和lightdm建立ubuntu 20上的vnc server</h1><div class="detail-meta"><a class="cat-badge" href="../../cat/notes/">笔记</a><time datetime="2021-11-10T03:45:18+08:00">2021年11月9日</time><span>· 更新于 2021年11月9日 19:45</span><span>· 479 字 · 约 1 分钟</span><button type="button" class="read-ctl-btn" aria-label="调整字号" aria-expanded="false" title="调整字号"><span class="read-ctl-icon">Aa</span></button></div></div><div class="read-slider-row" hidden=""><button type="button" class="read-reset" aria-label="恢复默认字号" title="恢复默认字号">↺</button><input type="range" class="read-slider" min="0" max="250" step="1" value="50" aria-label="阅读字号"><span class="read-label">1.00×</span></div><article class="detail-body" style="font-size: 1em; line-height: 1.65;"><p>一直以来感觉linux上配置vnc server好麻烦，安装一堆软件包同时还要编辑配置文件，主要是linux下配置文件编写起来很复杂，没有统一的格式。</p>
 <p>这里是用的是ubuntu 20.04.3 LTS desktop。安装好ubuntu后，需要安装lightdm，取代系统自带的gdm3（gnome desktop manager 3），这并不会给桌面体验带来差别，只是自带的gdm3不能配合x11vnc轻易建立服务，所以采用lightdm。</p>
 <p>使用如下的命令安装这两个软件包。</p>
 <pre style="position: relative;" tabindex="0"><code>sudo apt install -y x11vnc lightdm
@@ -111,9 +111,9 @@
   <script src="../../assets/vendor/purify.min.js"></script>
   <script src="../../assets/vendor/katex/katex.min.js"></script>
   <script src="../../assets/vendor/hljs/highlight.min.js"></script>
-  <script src="../../assets/v1795852266/crypto.js"></script>
-  <script src="../../assets/v1795852266/md.js"></script>
-  <script src="../../assets/v1795852266/site.js"></script>
+  <script src="../../assets/v1795852473/crypto.js"></script>
+  <script src="../../assets/v1795852473/md.js"></script>
+  <script src="../../assets/v1795852473/site.js"></script>
 
 
 </body></html>

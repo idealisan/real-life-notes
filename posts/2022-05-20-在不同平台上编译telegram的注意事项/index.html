@@ -24,13 +24,13 @@
   <title>在不同平台上编译Telegram的注意事项 · Real Life Notes</title>
   <link rel="icon" href="../../assets/icon.svg?v=2">
   <link rel="preconnect" href="https://api.github.com" crossorigin="">
-  <link rel="stylesheet" href="../../assets/v1795852266/base.css">
+  <link rel="stylesheet" href="../../assets/v1795852473/base.css">
   <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
   <link rel="stylesheet" href="../../assets/vendor/hljs/github.min.css" data-hljs="light" media="(prefers-color-scheme: light)">
   <link rel="stylesheet" href="../../assets/vendor/hljs/github-dark.min.css" data-hljs="dark" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="../../assets/v1795852266/site.css">
+  <link rel="stylesheet" href="../../assets/v1795852473/site.css">
   <link rel="alternate" type="application/rss+xml" title="RSS" href="../../content/rss.xml">
-  <script src="../../assets/v1795852266/theme.js"></script>
+  <script src="../../assets/v1795852473/theme.js"></script>
 <link rel="canonical" href="http://localhost/posts/2022-05-20-%E5%9C%A8%E4%B8%8D%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%8A%E7%BC%96%E8%AF%91telegram%E7%9A%84%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9/"><script type="application/ld+json" id="jsonld">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost/posts/2022-05-20-%E5%9C%A8%E4%B8%8D%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%8A%E7%BC%96%E8%AF%91telegram%E7%9A%84%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9/"},"headline":"在不同平台上编译Telegram的注意事项","datePublished":"2022-05-20T23:54:12+08:00","dateModified":"2022-05-20T23:54:12+08:00","description":"编译安卓客户端 基本没有什么坑，严格安装SDK版本、tools版本等工具，填写APPID、APPID_HASH即可。 编译Windows客户端 务必使用Windows 10新版本，因为要求使用Visual Studio 2022，在旧版本系统上可能不能安装了，至少windows7是不能安装的，我使用LTSC2019，相当于1809版本，安装VS 2022的community版本，安装了C++桌面开","author":{"@type":"Person","name":"Real Life Notes"},"publisher":{"@type":"Organization","name":"Real Life Notes"}}</script><script type="application/ld+json" id="jsonld-breadcrumb">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"http://localhost/posts/2022-05-20-%E5%9C%A8%E4%B8%8D%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%8A%E7%BC%96%E8%AF%91telegram%E7%9A%84%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9/index.html"},{"@type":"ListItem","position":2,"name":"笔记","item":"http://localhost/posts/2022-05-20-%E5%9C%A8%E4%B8%8D%E5%90%8C%E5%B9%B3%E5%8F%B0%E4%B8%8A%E7%BC%96%E8%AF%91telegram%E7%9A%84%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9/cat/notes/"},{"@type":"ListItem","position":3,"name":"在不同平台上编译Telegram的注意事项"}]}</script></head>
 <body data-prerendered="1">
   <div id="readingProgress" class="reading-progress" aria-hidden="true" style="width: 0%;"></div>
@@ -46,7 +46,7 @@
     </div>
   </header>
 
-  <main class="container" id="view" tabindex="-1"><nav class="breadcrumb" aria-label="面包屑导航"><a href="../../index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="../../cat/notes/">笔记</a><span class="crumb-sep" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">在不同平台上编译Telegram的注意事项</span></nav><div class="detail-head"><h1 class="detail-title">在不同平台上编译Telegram的注意事项</h1><div class="detail-meta"><a class="cat-badge" href="../../cat/notes/">笔记</a><time datetime="2022-05-20T23:54:12+08:00">2022年5月20日</time><span>· 更新于 2022年5月20日 23:54</span><span>· 535 字 · 约 1 分钟</span><button type="button" class="read-ctl-btn" aria-label="调整字号" aria-expanded="false" title="调整字号"><span class="read-ctl-icon">Aa</span></button></div></div><div class="read-slider-row" hidden=""><button type="button" class="read-reset" aria-label="恢复默认字号" title="恢复默认字号">↺</button><input type="range" class="read-slider" min="0" max="250" step="1" value="50" aria-label="阅读字号"><span class="read-label">1.00×</span></div><article class="detail-body" style="font-size: 1em; line-height: 1.65;"><details class="toc"><summary>目录</summary><ol><li class="toc-h2"><a href="#编译安卓客户端">编译安卓客户端</a></li><li class="toc-h2"><a href="#编译windows客户端">编译Windows客户端</a></li><li class="toc-h2"><a href="#编译macos-swift客户端">编译macOS Swift客户端</a></li></ol></details><h2 id="编译安卓客户端">编译安卓客户端</h2>
+  <main class="container" id="view" tabindex="-1"><nav class="breadcrumb" aria-label="面包屑导航"><a href="../../index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="../../cat/notes/">笔记</a><span class="crumb-sep" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">在不同平台上编译Telegram的注意事项</span></nav><div class="detail-head"><h1 class="detail-title">在不同平台上编译Telegram的注意事项</h1><div class="detail-meta"><a class="cat-badge" href="../../cat/notes/">笔记</a><time datetime="2022-05-20T23:54:12+08:00">2022年5月20日</time><span>· 更新于 2022年5月20日 15:54</span><span>· 535 字 · 约 1 分钟</span><button type="button" class="read-ctl-btn" aria-label="调整字号" aria-expanded="false" title="调整字号"><span class="read-ctl-icon">Aa</span></button></div></div><div class="read-slider-row" hidden=""><button type="button" class="read-reset" aria-label="恢复默认字号" title="恢复默认字号">↺</button><input type="range" class="read-slider" min="0" max="250" step="1" value="50" aria-label="阅读字号"><span class="read-label">1.00×</span></div><article class="detail-body" style="font-size: 1em; line-height: 1.65;"><details class="toc"><summary>目录</summary><ol><li class="toc-h2"><a href="#编译安卓客户端">编译安卓客户端</a></li><li class="toc-h2"><a href="#编译windows客户端">编译Windows客户端</a></li><li class="toc-h2"><a href="#编译macos-swift客户端">编译macOS Swift客户端</a></li></ol></details><h2 id="编译安卓客户端">编译安卓客户端</h2>
 <p>基本没有什么坑，严格安装SDK版本、tools版本等工具，填写APPID、APPID_HASH即可。</p>
 <h2 id="编译windows客户端">编译Windows客户端</h2>
 <p>务必使用Windows 10新版本，因为要求使用Visual Studio 2022，在旧版本系统上可能不能安装了，至少windows7是不能安装的，我使用LTSC2019，相当于1809版本，安装VS 2022的community版本，安装了C++桌面开发的部分组件和要求的Windows 10SDK，没有安装VS的Qt插件。</p>
@@ -100,9 +100,9 @@
   <script src="../../assets/vendor/purify.min.js"></script>
   <script src="../../assets/vendor/katex/katex.min.js"></script>
   <script src="../../assets/vendor/hljs/highlight.min.js"></script>
-  <script src="../../assets/v1795852266/crypto.js"></script>
-  <script src="../../assets/v1795852266/md.js"></script>
-  <script src="../../assets/v1795852266/site.js"></script>
+  <script src="../../assets/v1795852473/crypto.js"></script>
+  <script src="../../assets/v1795852473/md.js"></script>
+  <script src="../../assets/v1795852473/site.js"></script>
 
 
 </body></html>
