@@ -289,8 +289,10 @@ button:disabled, .btn:disabled {
 .theme-toggle svg { width: 22px; height: 22px; display: block; }
 
 /* 内联 SVG 图标：统一由 currentColor 上色，尺寸跟随文字，避免 Emoji 的平台字体差异 */
-.icon, .brand-icon, .connect-logo { display: inline-flex; align-items: center; justify-content: center; }
-.icon svg, .brand-icon svg, .connect-logo svg { width: 1.2em; height: 1.2em; display: block; }
+.icon { display: inline-flex; align-items: center; justify-content: center; }
+.icon svg { width: 1.2em; height: 1.2em; display: block; }
+/* 站点 Logo 使用独立 SVG 文件（标签页 favicon 与页内共用），避免浏览器缓存旧 Emoji favicon */
+.brand-icon, .connect-logo { display: inline-block; width: 1.2em; height: 1.2em; object-fit: contain; vertical-align: -0.2em; }
 
 .btn-primary {
   color: var(--accent-text);

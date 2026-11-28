@@ -12,28 +12,18 @@
      与 admin.js 的 ICONS 保持同一套视觉语言；这里只放前台需要的图标。 */
   var ICONS = {
     doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>',
-    leaf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4C10 4 4 9 4 16a4 4 0 0 0 4 4c7 0 12-6 12-16z"/><path d="M4 20c2-5 6-9 12-12"/></svg>',
-    briefcase: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg>',
-    folder: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
     lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg>',
     copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>',
     tag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13l-7 7-9-9V4h7z"/><circle cx="8" cy="8" r="1.4"/></svg>'
   };
-  var CAT_ICON_BY_ID = { notes: 'doc', life: 'leaf', work: 'briefcase' };
 
   function iconSpan(name) {
     var node = document.createElement('span');
     node.className = 'icon';
     node.setAttribute('aria-hidden', 'true');
-    node.innerHTML = ICONS[name] || ICONS.folder;
+    node.innerHTML = ICONS[name] || ICONS.doc;
     return node;
-  }
-
-  function catIconName(key, cat) {
-    var v = cat && cat.icon;
-    if (typeof v === 'string' && ICONS[v]) return v;
-    return CAT_ICON_BY_ID[key] || 'folder';
   }
 
   var MODE = location.pathname.split('/').pop() === 'post.html' ? 'post' : 'list';
@@ -291,24 +281,24 @@
   }
 
   /* ---------- 分类导航（真实链接 + 真实导航） ---------- */
-  function catLink(key, cat) {
+  function catLink(key, label) {
     var href = 'index.html' + (key ? '?cat=' + encodeURIComponent(key) : '');
-    var label = cat ? (cat.label || key) : '全部';
     return el('a', {
       class: state.cat === key ? 'active' : '',
       href: href,
+      text: label,
       onClick: function (e) {
         e.preventDefault();
         window.location.href = href;
       }
-    }, cat ? [iconSpan(catIconName(key, cat)), document.createTextNode(label)] : [document.createTextNode(label)]);
+    });
   }
 
   function renderCats() {
     els.catNav.textContent = '';
-    els.catNav.appendChild(catLink(null, null));
+    els.catNav.appendChild(catLink(null, '全部'));
     Object.keys(state.config.categories).forEach(function (key) {
-      els.catNav.appendChild(catLink(key, state.config.categories[key]));
+      els.catNav.appendChild(catLink(key, state.config.categories[key].label || key));
     });
   }
 
@@ -429,12 +419,12 @@
 
     var head = el('div', { class: 'list-head' }, [
       el('div', {}, [
-        state.cat && state.config.categories[state.cat]
-          ? el('h1', { class: 'list-title' }, [
-              iconSpan(catIconName(state.cat, state.config.categories[state.cat])),
-              document.createTextNode(state.config.categories[state.cat].label || state.cat)
-            ])
-          : el('h1', { class: 'list-title', text: '全部文章' }),
+        el('h1', {
+          class: 'list-title',
+          text: (state.cat && state.config.categories[state.cat])
+            ? state.config.categories[state.cat].label || state.cat
+            : '全部文章'
+        }),
         state.q ? el('p', { class: 'list-subtitle' }, [
           '搜索「' + state.q + '」· ' + total + ' 篇 ',
           el('a', { class: 'search-clear', href: 'index.html', text: '清除 ✕', onClick: function (e) {
@@ -1607,12 +1597,10 @@
     var cat = state.cat && state.config.categories[state.cat];
     els.view.appendChild(el('div', { class: 'list-head' }, [
       el('div', {}, [
-        cat
-          ? el('h1', { class: 'list-title' }, [
-              iconSpan(catIconName(state.cat, cat)),
-              document.createTextNode((cat.label || state.cat) + ' 归档')
-            ])
-          : el('h1', { class: 'list-title', text: '归档' }),
+        el('h1', {
+          class: 'list-title',
+          text: cat ? (cat.label || state.cat) + ' 归档' : '归档'
+        }),
         el('p', { class: 'list-subtitle', text: posts.length + ' 篇文章' })
       ])
     ]));

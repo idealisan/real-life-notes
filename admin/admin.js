@@ -8,9 +8,9 @@
       site: { title: 'Real Life Notes', subtitle: '', author: '', footer: 'Powered by Real Life Notes', url: '' },
       github: { owner: snap.owner, repo: snap.repo, branch: snap.branch || 'main' },
       categories: {
-        notes: { label: '笔记', icon: 'doc', description: '' },
-        life: { label: '生活', icon: 'leaf', description: '' },
-        work: { label: '工作', icon: 'briefcase', description: '' }
+        notes: { label: '笔记', description: '' },
+        life: { label: '生活', description: '' },
+        work: { label: '工作', description: '' }
       }
     };
   };
@@ -102,21 +102,10 @@
     sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
     moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>',
     contrast: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" fill="currentColor" stroke="none"/></svg>',
-    /* 与前台 site.js 同款 24×24 描边图标，统一视觉语言 */
-    doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>',
-    leaf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4C10 4 4 9 4 16a4 4 0 0 0 4 4c7 0 12-6 12-16z"/><path d="M4 20c2-5 6-9 12-12"/></svg>',
-    briefcase: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg>',
-    folder: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
     search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>'
   };
-  var CAT_ICON_BY_ID = { notes: 'doc', life: 'leaf', work: 'briefcase' };
-  function catIconName(key, c) {
-    var v = c && c.icon;
-    if (typeof v === 'string' && ICONS[v]) return v;
-    return CAT_ICON_BY_ID[key] || 'folder';
-  }
   function icon(name, cls) {
-    return el('span', { class: 'icon' + (cls ? ' ' + cls : ''), 'aria-hidden': 'true', html: ICONS[name] || ICONS.folder });
+    return el('span', { class: 'icon' + (cls ? ' ' + cls : ''), 'aria-hidden': 'true', html: ICONS[name] || '' });
   }
 
   function toast(msg, type) {
@@ -2249,7 +2238,6 @@
       var listChildren = [
         el('h2', { class: 'panel-title', text: '分类列表' }),
         el('div', { class: 'cat-head' }, [
-          el('div', { text: '图标名' }),
           el('div', { class: 'cat-label-s', text: 'ID / 名称' }),
           el('div', { text: '描述' }),
           el('div', { text: '文章数' }),
@@ -2304,13 +2292,12 @@
   function addCategoryFormMobile() {
     var nameInput = el('input', { type: 'text', placeholder: '分类 id（小写字母/数字/-/_）', id: 'newCatName', 'aria-label': '分类 id' });
     var labelInput = el('input', { type: 'text', placeholder: '显示名称', id: 'newCatLabel', 'aria-label': '显示名称' });
-    var iconInput = el('input', { type: 'text', placeholder: '图标名（可选）：doc/leaf/folder', id: 'newCatIcon', maxlength: 20, 'aria-label': '图标名称' });
     var descInput = el('input', { type: 'text', placeholder: '描述（可选）', id: 'newCatDesc', 'aria-label': '描述' });
     return el('div', { class: 'cat-add' }, [
       el('div', { class: 'cat-add-head', text: '新建分类' }),
-      el('div', { class: 'cat-add-grid' }, [nameInput, labelInput, iconInput, descInput]),
+      el('div', { class: 'cat-add-grid' }, [nameInput, labelInput, descInput]),
       el('button', { class: 'btn-primary cat-add-btn', text: '添加', onClick: function () {
-        addCategory(nameInput.value.trim(), labelInput.value.trim(), iconInput.value.trim(), descInput.value.trim());
+        addCategory(nameInput.value.trim(), labelInput.value.trim(), descInput.value.trim());
       } })
     ]);
   }
@@ -2322,7 +2309,6 @@
         onClick: function () { openCategoryDetail(key, c, count); },
         onKeydown: function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCategoryDetail(key, c, count); } }
       }, [
-        icon(catIconName(key, c), 'cat-icon'),
         el('div', { class: 'cell-main-text' }, [
           el('div', { class: 'cell-title', text: c.label || key }),
           el('div', { class: 'cell-sub' }, [
@@ -2349,7 +2335,6 @@
     var c = state.cfg.categories[key];
     var count = d.count;
     var labelInput = el('input', { type: 'text', value: c.label || key, id: 'catDetailLabel', 'aria-label': '显示名称' });
-    var iconInput = el('input', { type: 'text', value: c.icon || '', maxlength: 20, id: 'catDetailIcon', 'aria-label': '图标名称' });
     var descInput = el('input', { type: 'text', value: c.description || '', id: 'catDetailDesc', 'aria-label': '描述' });
 
     els.mainContent.appendChild(el('section', { class: 'ios-page settings-page' }, [
@@ -2360,7 +2345,6 @@
         }, [icon('back'), el('span', { text: '分类' })])
       ]),
       el('div', { class: 'cat-detail-head' }, [
-        icon(catIconName(key, c), 'cat-icon'),
         el('h1', { class: 'token-title', text: c.label || key })
       ]),
       el('div', { class: 'ios-stack' }, [
@@ -2376,13 +2360,12 @@
         ]),
         iosGroup('编辑', [
           iosCell('显示名称', labelInput),
-          iosCell('图标名（可选）', iconInput),
           iosCell('描述（可选）', descInput)
         ])
       ]),
       el('div', { class: 'detail-actions' }, [
         el('button', { class: 'btn-primary', text: '保存修改', onClick: function () {
-          saveCategory(key, labelInput.value.trim(), iconInput.value.trim(), descInput.value.trim());
+          saveCategory(key, labelInput.value.trim(), descInput.value.trim());
         } }),
         el('button', { class: 'btn-danger', text: '删除分类', onClick: function () { deleteCategory(key, count); } })
       ])
@@ -2392,13 +2375,12 @@
   function addCategoryForm() {
     var nameInput = el('input', { type: 'text', placeholder: '分类 id（小写字母/数字/-/_）', id: 'newCatName', 'aria-label': '分类 id' });
     var labelInput = el('input', { type: 'text', placeholder: '显示名称', id: 'newCatLabel', 'aria-label': '显示名称' });
-    var iconInput = el('input', { type: 'text', placeholder: '图标名（可选）：doc/leaf/folder', id: 'newCatIcon', maxlength: 20, 'aria-label': '图标名称' });
     var descInput = el('input', { type: 'text', placeholder: '描述（可选）', id: 'newCatDesc', 'aria-label': '描述' });
 
     return el('div', { class: 'panel-toolbar' }, [
-      nameInput, labelInput, iconInput, descInput,
+      nameInput, labelInput, descInput,
       el('button', { class: 'btn-primary', text: '添加', onClick: function () {
-        addCategory(nameInput.value.trim(), labelInput.value.trim(), iconInput.value.trim(), descInput.value.trim());
+        addCategory(nameInput.value.trim(), labelInput.value.trim(), descInput.value.trim());
       } })
     ]);
   }
@@ -2406,11 +2388,9 @@
   function categoryRow(key, c, count) {
     var idText = el('span', { text: key, class: 'cat-id' });
     var labelInput = el('input', { type: 'text', value: c.label || key, 'aria-label': '显示名称' });
-    var iconInput = el('input', { type: 'text', value: c.icon || '', maxlength: 20, 'aria-label': '图标名称' });
     var descInput = el('input', { type: 'text', value: c.description || '', 'aria-label': '描述' });
 
     return el('div', { class: 'cat-row' }, [
-      el('div', { class: 'cat-icon' }, [icon(catIconName(key, c))]),
       el('div', { class: 'cat-label-c' }, [idText]),
       el('div', { class: 'cat-desc', style: 'min-width:0' }, [
         el('label', { for: 'catLabel-' + key, style: 'font-size:0.75em', text: '名称' }),
@@ -2421,26 +2401,26 @@
       el('div', { class: 'cat-count', text: String(count) }),
       el('div', { class: 'cat-actions' }, [
         el('button', { text: '保存', onClick: function () {
-          saveCategory(key, labelInput.value.trim(), iconInput.value.trim(), descInput.value.trim());
+          saveCategory(key, labelInput.value.trim(), descInput.value.trim());
         } }),
         el('button', { class: 'btn-danger', text: '删除', onClick: function () { deleteCategory(key, count); } })
       ])
     ]);
   }
 
-  function addCategory(key, label, icon, desc) {
+  function addCategory(key, label, desc) {
     if (!/^[a-z0-9_-]{2,32}$/.test(key)) { toast('分类 id 需为 2~32 位小写字母/数字/-/_', 'error'); return; }
     if (!label) label = key;
     if (state.cfg.categories[key]) { toast('分类 ' + key + ' 已存在', 'error'); return; }
-    state.cfg.categories[key] = { label: label, icon: icon, description: desc };
+    state.cfg.categories[key] = { label: label, description: desc };
     saveConfig('添加分类 ' + key, function () {
       render();
     });
   }
 
-  function saveCategory(key, label, icon, desc) {
+  function saveCategory(key, label, desc) {
     if (!label) { toast('显示名称不能为空', 'error'); return; }
-    state.cfg.categories[key] = { label: label, icon: icon, description: desc };
+    state.cfg.categories[key] = { label: label, description: desc };
     saveConfig('更新分类 ' + key, function () {
       render();
     });

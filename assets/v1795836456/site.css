@@ -78,7 +78,6 @@ body { padding-bottom: calc(64px + var(--safe-bottom)); }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
   flex: 0 0 auto;
   border: none;
   background: transparent;
@@ -97,7 +96,6 @@ body { padding-bottom: calc(64px + var(--safe-bottom)); }
   color: var(--accent);
   box-shadow: var(--shadow-1);
 }
-.cat-nav a .icon svg { width: 15px; height: 15px; }
 
 /* ---- 返回顶部 / 底部操作 ---- */
 .back-top {
@@ -187,11 +185,7 @@ body { padding-bottom: calc(64px + var(--safe-bottom)); }
   font-weight: 800;
   letter-spacing: -0.025em;
   margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 10px;
 }
-.list-title .icon svg { width: 1em; height: 1em; color: var(--accent); }
 .list-subtitle { color: var(--text-soft); font-size: 0.92em; margin: 2px 0 0; }
 
 .search-form { display: flex; align-items: center; gap: var(--space-2); width: 100%; }

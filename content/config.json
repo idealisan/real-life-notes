@@ -15,17 +15,14 @@
   "categories": {
     "notes": {
       "label": "笔记",
-      "icon": "doc",
       "description": "技术、学习笔记"
     },
     "life": {
       "label": "生活",
-      "icon": "leaf",
       "description": "日常点滴"
     },
     "work": {
       "label": "工作",
-      "icon": "briefcase",
       "description": "工作相关"
     }
   },
