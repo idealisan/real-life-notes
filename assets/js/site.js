@@ -18,6 +18,13 @@
     tag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13l-7 7-9-9V4h7z"/><circle cx="8" cy="8" r="1.4"/></svg>'
   };
 
+  function prefixRelativeImages(root) {
+    if (!root || !root.querySelectorAll) return;
+    Array.prototype.forEach.call(root.querySelectorAll('img[src^="content/"]'), function (img) {
+      img.setAttribute('src', SITE_ROOT + img.getAttribute('src'));
+    });
+  }
+
   function iconSpan(name) {
     var node = document.createElement('span');
     node.className = 'icon';
@@ -30,6 +37,15 @@
   var PATH_PREV = PATH_SEGS[PATH_SEGS.length - 2] || '';
   var PATH_LAST = PATH_SEGS[PATH_SEGS.length - 1] || '';
   var MODE = (PATH_LAST === 'post.html' || PATH_PREV === 'posts') ? 'post' : 'list';
+
+  /* 静态页位于子目录时，所有站内链接/资源都要以站点根目录为基准，
+     否则 page/3/ 里的 posts/… 会被浏览器解析成 page/3/posts/…。 */
+  var ROUTE_NAME = (document.body && document.body.getAttribute('data-rln-route')) || '';
+  var ROUTE_DEPTH = (ROUTE_NAME === 'page' || ROUTE_NAME === 'post' || ROUTE_NAME === 'cat' || ROUTE_NAME === 'tag') ? 2
+    : (ROUTE_NAME === 'archive' || ROUTE_NAME === 'tags-index') ? 1 : 0;
+  /* 用相对前缀而不是绝对路径，保证部署在任意子路径都能工作 */
+  var SITE_ROOT = '';
+  for (var d = 0; d < ROUTE_DEPTH; d++) SITE_ROOT += '../';
 
   var state = {
     config: DEFAULT_CONFIG,
@@ -71,9 +87,15 @@
   function postSlug(p) {
     return p.slug || String(p.path || '').split('/').pop().replace(/\.md$/, '');
   }
-  function postUrl(p) { return 'posts/' + encodeURIComponent(postSlug(p)) + '/'; }
-  function catUrl(key) { return key ? 'cat/' + encodeURIComponent(key) + '/' : 'index.html'; }
-  function tagUrl(t) { return 'tags/' + encodeURIComponent(t) + '/'; }
+  function postUrl(p) {
+    /* 历史调用点传的是文章路径字符串，这里统一解析成索引条目以拿到 slug */
+    var obj = typeof p === 'string'
+      ? (state.posts.filter(function (x) { return x.path === p; })[0] || { path: p })
+      : p;
+    return SITE_ROOT + 'posts/' + encodeURIComponent(postSlug(obj)) + '/';
+  }
+  function catUrl(key) { return SITE_ROOT + (key ? 'cat/' + encodeURIComponent(key) + '/' : 'index.html'); }
+  function tagUrl(t) { return SITE_ROOT + 'tags/' + encodeURIComponent(t) + '/'; }
   function resolvePostSlug() {
     if (!state.pSlug) return;
     var target = state.pSlug;
@@ -88,9 +110,9 @@
     var p = pageOverride || state.page;
     if (state.cat) return catUrl(state.cat) + (p > 1 ? '?page=' + p : '');
     if (state.q) return tagUrl(state.q) + (p > 1 ? '?page=' + p : '');
-    if (state.view === 'archive') return 'archive/' + (p > 1 ? '?page=' + p : '');
-    if (state.view === 'tags') return 'tags/' + (p > 1 ? '?page=' + p : '');
-    return p > 1 ? 'page/' + p + '/' : 'index.html';
+    if (state.view === 'archive') return SITE_ROOT + 'archive/' + (p > 1 ? '?page=' + p : '');
+    if (state.view === 'tags') return SITE_ROOT + 'tags/' + (p > 1 ? '?page=' + p : '');
+    return SITE_ROOT + (p > 1 ? 'page/' + p + '/' : 'index.html');
   }
 
   var els = {
@@ -298,12 +320,12 @@
     return el('div', {}, [
       el('div', { class: 'notice notice-error' }, [
         '找不到该页面。',
-        el('a', { href: 'index.html', text: ' 返回首页' })
+        el('a', { href: SITE_ROOT + 'index.html', text: ' 返回首页' })
       ]),
       el('form', { class: 'search-form', 'aria-label': '搜索文章', onSubmit: function (e) {
         e.preventDefault();
         var input = this.querySelector('input');
-        window.location.href = 'index.html?q=' + encodeURIComponent((input && input.value || '').trim());
+        window.location.href = SITE_ROOT + 'index.html?q=' + encodeURIComponent((input && input.value || '').trim());
       } }, [
         el('label', { class: 'search-box' }, [
           searchIcon(),
@@ -461,7 +483,7 @@
         }),
         state.q ? el('p', { class: 'list-subtitle' }, [
           '搜索「' + state.q + '」· ' + total + ' 篇 ',
-          el('a', { class: 'search-clear', href: 'index.html', text: '清除 ✕', onClick: function (e) {
+          el('a', { class: 'search-clear', href: SITE_ROOT + 'index.html', text: '清除 ✕', onClick: function (e) {
             e.preventDefault();
             state.q = '';
             state.page = 1;
@@ -472,7 +494,7 @@
         ])
           : el('p', { class: 'list-subtitle', text: (state.cat && state.config.categories[state.cat] && state.config.categories[state.cat].description) ? state.config.categories[state.cat].description + ' · ' + total + ' 篇' : total + ' 篇记录' })
       ]),
-      state.cat ? el('a', { class: 'cat-archive-link', href: 'index.html?view=archive&cat=' + encodeURIComponent(state.cat), text: '该分类归档 →', onClick: function (e) {
+      state.cat ? el('a', { class: 'cat-archive-link', href: SITE_ROOT + 'index.html?view=archive&cat=' + encodeURIComponent(state.cat), text: '该分类归档 →', onClick: function (e) {
         e.preventDefault();
         state.view = 'archive';
         state.page = 1;
@@ -704,7 +726,7 @@
   }
 
   /* ---------- 私密文章（浏览器内解密，不依赖后端） ---------- */
-  var PRIVATE_KEY_FILE = 'content/private-key.json';
+  var PRIVATE_KEY_FILE = SITE_ROOT + 'content/private-key.json';
   var PRIVATE_PASS_KEY = 'rln-private';
 
   function readPrivatePass() {
@@ -792,7 +814,7 @@
     els.view.textContent = '';
     els.view.appendChild(skeletonDetail());
 
-    fetch(path).then(function (res) {
+    fetch(SITE_ROOT + path).then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.text();
     }).then(function (text) {
@@ -842,7 +864,7 @@
       return;
     }
     els.view.appendChild(skeletonDetail());
-    fetch(path).then(function (res) {
+    fetch(SITE_ROOT + path).then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.text();
     }).then(function (text) {
@@ -867,7 +889,7 @@
   }
 
   function buildBreadcrumb(catKey, cat, title) {
-    var home = el('a', { href: 'index.html', text: '首页' });
+    var home = el('a', { href: SITE_ROOT + 'index.html', text: '首页' });
     var items = [home];
     if (catKey) {
       items.push(el('span', { class: 'crumb-sep', 'aria-hidden': 'true', text: '/' }));
@@ -879,7 +901,7 @@
     try {
       var base = location.href;
       var list = [
-        { '@type': 'ListItem', position: 1, name: '首页', item: new URL('index.html', base).href }
+        { '@type': 'ListItem', position: 1, name: '首页', item: new URL(SITE_ROOT + 'index.html', base).href }
       ];
       if (catKey) {
         list.push({
@@ -910,6 +932,7 @@
     var tags = (meta.tags && meta.tags.length) ? el('div', { class: 'post-card-tags' }, meta.tags.map(tagLink)) : null;
 
     var body = el('article', { class: 'detail-body', html: md.render(parsed.body) });
+    prefixRelativeImages(body);
     applyWikiLinks(body);
     applyFontSize(body);
     externalizeLinks(body);
@@ -1034,7 +1057,7 @@
       ]));
     }
     els.view.appendChild(el('div', { class: 'detail-foot' }, [
-      el('a', { href: 'index.html', text: '← 返回列表' })
+      el('a', { href: SITE_ROOT + 'index.html', text: '← 返回列表' })
     ].concat(footActions)));
 
     if (!isPrivate) renderComments();
@@ -1789,9 +1812,9 @@
        它们不像代码资源那样走版本化目录，若不破缓存，保存设置（如开启评论）后
        刷新前台仍可能拿到 CDN/浏览器缓存的旧配置。加时间戳查询参强制每次取最新。 */
     var nocache = '?_=' + Date.now();
-    fetchJSON('content/config.json' + nocache, null).then(function (cfg) {
+    fetchJSON(SITE_ROOT + 'content/config.json' + nocache, null).then(function (cfg) {
       applyConfig(cfg);
-      return fetchJSON('content/index.json' + nocache, null);
+      return fetchJSON(SITE_ROOT + 'content/index.json' + nocache, null);
     }).then(function (index) {
       if (!index || !Array.isArray(index.posts)) {
         /* 拉取失败时不要用空索引覆盖已渲染的预渲染快照 */

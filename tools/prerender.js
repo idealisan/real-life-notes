@@ -114,7 +114,18 @@ async function renderOne(route, tpl) {
     while (a.firstChild) span.appendChild(a.firstChild);
     a.parentNode.replaceChild(span, a);
   });
-  const out = dom.serialize();
+  let out = dom.serialize();
+  /* 页面在子目录时，模板里写死的 href/src（CSS/JS/favicon/页脚/tab 栏）也要补 ../ */
+  const depth = (route.name === 'page' || route.name === 'post' || route.name === 'cat' || route.name === 'tag') ? 2
+    : (route.name === 'archive' || route.name === 'tags-index') ? 1 : 0;
+  if (depth) {
+    const prefix = '../'.repeat(depth);
+    out = out.replace(/(<(?:a|link|script|img|source)\b[^>]*?\b(?:href|src)=["'])([^"']+)(["'])/gi,
+      (m, a, u, b) => {
+        if (/^(https?:|data:|#|\/\/|\/|mailto:|tel:|\.\.\/)/i.test(u)) return m;
+        return a + prefix + u + b;
+      });
+  }
   const file = path.join(ROOT, route.file);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, out);
