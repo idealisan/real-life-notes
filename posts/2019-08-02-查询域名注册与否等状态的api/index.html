@@ -24,13 +24,13 @@
   <title>查询域名注册与否的API · Real Life Notes</title>
   <link rel="icon" href="assets/icon.svg?v=2">
   <link rel="preconnect" href="https://api.github.com" crossorigin="">
-  <link rel="stylesheet" href="assets/v1795846305/base.css">
+  <link rel="stylesheet" href="assets/v1795846857/base.css">
   <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
   <link rel="stylesheet" href="assets/vendor/hljs/github.min.css" data-hljs="light" media="(prefers-color-scheme: light)">
   <link rel="stylesheet" href="assets/vendor/hljs/github-dark.min.css" data-hljs="dark" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="assets/v1795846305/site.css">
+  <link rel="stylesheet" href="assets/v1795846857/site.css">
   <link rel="alternate" type="application/rss+xml" title="RSS" href="content/rss.xml">
-  <script src="assets/v1795846305/theme.js"></script>
+  <script src="assets/v1795846857/theme.js"></script>
 <link rel="canonical" href="http://localhost/posts/2019-08-02-%E6%9F%A5%E8%AF%A2%E5%9F%9F%E5%90%8D%E6%B3%A8%E5%86%8C%E4%B8%8E%E5%90%A6%E7%AD%89%E7%8A%B6%E6%80%81%E7%9A%84api/"><script type="application/ld+json" id="jsonld">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost/posts/2019-08-02-%E6%9F%A5%E8%AF%A2%E5%9F%9F%E5%90%8D%E6%B3%A8%E5%86%8C%E4%B8%8E%E5%90%A6%E7%AD%89%E7%8A%B6%E6%80%81%E7%9A%84api/"},"headline":"查询域名注册与否的API","datePublished":"2019-08-02T06:20:38+08:00","dateModified":"2019-08-02T06:20:38+08:00","description":"最近心中又燃起了的注册小域名的那一把乱舞的火炬,然而自己一个一个的去找合适的域名太麻烦了，于是 想要通过自动化的方式去查找又短又简洁又美观的域名。 我找到了阿里云万网上的一个API。然而这个API的参数非常复杂，而且它的文档标识中包含着即将弃用的说明。这个API不是很适合我使用。还有一个老版本的API，但是那个老版本的API对访问频率限制的非常死，稍微高一点点的访问频率只会导致IP被封。 最终我想","author":{"@type":"Person","name":"Real Life Notes"},"publisher":{"@type":"Organization","name":"Real Life Notes"}}</script><script type="application/ld+json" id="jsonld-breadcrumb">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"http://localhost/posts/2019-08-02-%E6%9F%A5%E8%AF%A2%E5%9F%9F%E5%90%8D%E6%B3%A8%E5%86%8C%E4%B8%8E%E5%90%A6%E7%AD%89%E7%8A%B6%E6%80%81%E7%9A%84api/index.html"},{"@type":"ListItem","position":2,"name":"笔记","item":"http://localhost/posts/2019-08-02-%E6%9F%A5%E8%AF%A2%E5%9F%9F%E5%90%8D%E6%B3%A8%E5%86%8C%E4%B8%8E%E5%90%A6%E7%AD%89%E7%8A%B6%E6%80%81%E7%9A%84api/cat/notes/"},{"@type":"ListItem","position":3,"name":"查询域名注册与否的API"}]}</script></head>
 <body data-prerendered="1">
   <div id="readingProgress" class="reading-progress" aria-hidden="true" style="width: 0%;"></div>
@@ -46,7 +46,7 @@
     </div>
   </header>
 
-  <main class="container" id="view" tabindex="-1"><nav class="breadcrumb" aria-label="面包屑导航"><a href="index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="cat/notes/">笔记</a><span class="crumb-sep" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">查询域名注册与否的API</span></nav><div class="detail-head"><h1 class="detail-title">查询域名注册与否的API</h1><div class="detail-meta"><a class="cat-badge" href="cat/notes/">笔记</a><time datetime="2019-08-02T06:20:38+08:00">2019年8月2日</time><span>· 更新于 2019年8月2日 06:20</span><span>· 534 字 · 约 1 分钟</span><button type="button" class="read-ctl-btn" aria-label="调整字号" aria-expanded="false" title="调整字号"><span class="read-ctl-icon">Aa</span></button></div><div class="post-card-tags"><a class="tag" href="tags/api/">api</a><a class="tag" href="tags/check/">check</a><a class="tag" href="tags/domain/">domain</a><a class="tag" href="tags/register/">register</a><a class="tag" href="tags/status/">status</a><a class="tag" href="tags/%E5%9F%9F%E5%90%8D/">域名</a><a class="tag" href="tags/%E6%8E%A5%E5%8F%A3/">接口</a><a class="tag" href="tags/%E6%9F%A5%E8%AF%A2/">查询</a><a class="tag" href="tags/%E6%B3%A8%E5%86%8C/">注册</a><a class="tag" href="tags/%E7%8A%B6%E6%80%81/">状态</a></div></div><div class="read-slider-row" hidden=""><button type="button" class="read-reset" aria-label="恢复默认字号" title="恢复默认字号">↺</button><input type="range" class="read-slider" min="0" max="250" step="1" value="50" aria-label="阅读字号"><span class="read-label">1.00×</span></div><article class="detail-body" style="font-size: 1em; line-height: 1.65;"><p>最近心中又燃起了的注册小域名的那一把乱舞的火炬,然而自己一个一个的去找合适的域名太麻烦了，于是 想要通过自动化的方式去查找又短又简洁又美观的域名。</p>
+  <main class="container" id="view" tabindex="-1"><nav class="breadcrumb" aria-label="面包屑导航"><a href="index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="cat/notes/">笔记</a><span class="crumb-sep" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">查询域名注册与否的API</span></nav><div class="detail-head"><h1 class="detail-title">查询域名注册与否的API</h1><div class="detail-meta"><a class="cat-badge" href="cat/notes/">笔记</a><time datetime="2019-08-02T06:20:38+08:00">2019年8月1日</time><span>· 更新于 2019年8月1日 22:20</span><span>· 534 字 · 约 1 分钟</span><button type="button" class="read-ctl-btn" aria-label="调整字号" aria-expanded="false" title="调整字号"><span class="read-ctl-icon">Aa</span></button></div><div class="post-card-tags"><a class="tag" href="tags/api/">api</a><a class="tag" href="tags/check/">check</a><a class="tag" href="tags/domain/">domain</a><a class="tag" href="tags/register/">register</a><a class="tag" href="tags/status/">status</a><a class="tag" href="tags/%E5%9F%9F%E5%90%8D/">域名</a><a class="tag" href="tags/%E6%8E%A5%E5%8F%A3/">接口</a><a class="tag" href="tags/%E6%9F%A5%E8%AF%A2/">查询</a><a class="tag" href="tags/%E6%B3%A8%E5%86%8C/">注册</a><a class="tag" href="tags/%E7%8A%B6%E6%80%81/">状态</a></div></div><div class="read-slider-row" hidden=""><button type="button" class="read-reset" aria-label="恢复默认字号" title="恢复默认字号">↺</button><input type="range" class="read-slider" min="0" max="250" step="1" value="50" aria-label="阅读字号"><span class="read-label">1.00×</span></div><article class="detail-body" style="font-size: 1em; line-height: 1.65;"><p>最近心中又燃起了的注册小域名的那一把乱舞的火炬,然而自己一个一个的去找合适的域名太麻烦了，于是 想要通过自动化的方式去查找又短又简洁又美观的域名。</p>
 <p>&nbsp;我找到了阿里云万网上的一个API。然而这个API的参数非常复杂，而且它的文档标识中包含着即将弃用的说明。这个API不是很适合我使用。还有一个老版本的API，但是那个老版本的API对访问频率限制的非常死，稍微高一点点的访问频率只会导致IP被封。</p>
 <p>最终我想起来我之前找到过一个国外的网站，它提供非常高频率的查询域名状态的一个接口。经过我谷歌搜索框中搜索记录提示，我最终找到了这个网站，它叫做<a href="https://domainr.com/docs/api" target="_blank" rel="noopener noreferrer">domainr.com</a>。这个网站它似乎是专门提供各种接口的。它提供了一个简洁的接口，参数非常简单，只需要传入你的API的key和你要查询的网址。</p>
 <p>我想起来我之前使用这个网站的时候直接抓取他的网页，并没有注册和使用它的API。抓取网页的后果是访问得到的文件解析起来比较麻烦，更加耗费网络资源和计算资源，而且包含许多无关的信息，解析出来的结果可能会受到干扰，会有偏差。&nbsp;</p>
@@ -93,9 +93,9 @@
   <script src="assets/vendor/purify.min.js"></script>
   <script src="assets/vendor/katex/katex.min.js"></script>
   <script src="assets/vendor/hljs/highlight.min.js"></script>
-  <script src="assets/v1795846305/crypto.js"></script>
-  <script src="assets/v1795846305/md.js"></script>
-  <script src="assets/v1795846305/site.js"></script>
+  <script src="assets/v1795846857/crypto.js"></script>
+  <script src="assets/v1795846857/md.js"></script>
+  <script src="assets/v1795846857/site.js"></script>
 
 
 </body></html>

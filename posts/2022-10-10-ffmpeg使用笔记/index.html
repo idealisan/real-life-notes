@@ -24,13 +24,13 @@
   <title>FFMPEG使用笔记 · Real Life Notes</title>
   <link rel="icon" href="assets/icon.svg?v=2">
   <link rel="preconnect" href="https://api.github.com" crossorigin="">
-  <link rel="stylesheet" href="assets/v1795846305/base.css">
+  <link rel="stylesheet" href="assets/v1795846857/base.css">
   <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
   <link rel="stylesheet" href="assets/vendor/hljs/github.min.css" data-hljs="light" media="(prefers-color-scheme: light)">
   <link rel="stylesheet" href="assets/vendor/hljs/github-dark.min.css" data-hljs="dark" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="assets/v1795846305/site.css">
+  <link rel="stylesheet" href="assets/v1795846857/site.css">
   <link rel="alternate" type="application/rss+xml" title="RSS" href="content/rss.xml">
-  <script src="assets/v1795846305/theme.js"></script>
+  <script src="assets/v1795846857/theme.js"></script>
 <link rel="canonical" href="http://localhost/posts/2022-10-10-ffmpeg%E4%BD%BF%E7%94%A8%E7%AC%94%E8%AE%B0/"><script type="application/ld+json" id="jsonld">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost/posts/2022-10-10-ffmpeg%E4%BD%BF%E7%94%A8%E7%AC%94%E8%AE%B0/"},"headline":"FFMPEG使用笔记","datePublished":"2022-10-10T02:19:20+08:00","dateModified":"2022-10-10T02:19:20+08:00","description":"1.不管不顾，最简单的方式转换成最常用的H.264格式的MP4 ffmpeg -i input.avi ouput.mp4 为了支持在浏览器中直接播放，应当开启faststart ffmpeg -i input.avi -movflags +faststart ouput.mp4 2.转换成HEVC/H.265，因为要制定编码，实际上是指定编码器，所以可以选择最通用的软件编码器libx265 ff","author":{"@type":"Person","name":"Real Life Notes"},"publisher":{"@type":"Organization","name":"Real Life Notes"}}</script><script type="application/ld+json" id="jsonld-breadcrumb">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"http://localhost/posts/2022-10-10-ffmpeg%E4%BD%BF%E7%94%A8%E7%AC%94%E8%AE%B0/index.html"},{"@type":"ListItem","position":2,"name":"笔记","item":"http://localhost/posts/2022-10-10-ffmpeg%E4%BD%BF%E7%94%A8%E7%AC%94%E8%AE%B0/cat/notes/"},{"@type":"ListItem","position":3,"name":"FFMPEG使用笔记"}]}</script></head>
 <body data-prerendered="1">
   <div id="readingProgress" class="reading-progress" aria-hidden="true" style="width: 0%;"></div>
@@ -46,7 +46,7 @@
     </div>
   </header>
 
-  <main class="container" id="view" tabindex="-1"><nav class="breadcrumb" aria-label="面包屑导航"><a href="index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="cat/notes/">笔记</a><span class="crumb-sep" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">FFMPEG使用笔记</span></nav><div class="detail-head"><h1 class="detail-title">FFMPEG使用笔记</h1><div class="detail-meta"><a class="cat-badge" href="cat/notes/">笔记</a><time datetime="2022-10-10T02:19:20+08:00">2022年10月10日</time><span>· 更新于 2022年10月10日 02:19</span><span>· 3856 字 · 约 10 分钟</span><button type="button" class="read-ctl-btn" aria-label="调整字号" aria-expanded="false" title="调整字号"><span class="read-ctl-icon">Aa</span></button></div></div><div class="read-slider-row" hidden=""><button type="button" class="read-reset" aria-label="恢复默认字号" title="恢复默认字号">↺</button><input type="range" class="read-slider" min="0" max="250" step="1" value="50" aria-label="阅读字号"><span class="read-label">1.00×</span></div><article class="detail-body" style="font-size: 1em; line-height: 1.65;"><p>1.不管不顾，最简单的方式转换成最常用的H.264格式的MP4</p>
+  <main class="container" id="view" tabindex="-1"><nav class="breadcrumb" aria-label="面包屑导航"><a href="index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="cat/notes/">笔记</a><span class="crumb-sep" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">FFMPEG使用笔记</span></nav><div class="detail-head"><h1 class="detail-title">FFMPEG使用笔记</h1><div class="detail-meta"><a class="cat-badge" href="cat/notes/">笔记</a><time datetime="2022-10-10T02:19:20+08:00">2022年10月9日</time><span>· 更新于 2022年10月9日 18:19</span><span>· 3856 字 · 约 10 分钟</span><button type="button" class="read-ctl-btn" aria-label="调整字号" aria-expanded="false" title="调整字号"><span class="read-ctl-icon">Aa</span></button></div></div><div class="read-slider-row" hidden=""><button type="button" class="read-reset" aria-label="恢复默认字号" title="恢复默认字号">↺</button><input type="range" class="read-slider" min="0" max="250" step="1" value="50" aria-label="阅读字号"><span class="read-label">1.00×</span></div><article class="detail-body" style="font-size: 1em; line-height: 1.65;"><p>1.不管不顾，最简单的方式转换成最常用的H.264格式的MP4</p>
 <pre style="position: relative;" tabindex="0"><code>ffmpeg -i input.avi ouput.mp4
 </code><button type="button" class="code-copy" aria-label="复制代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button></pre>
 <p>为了支持在浏览器中直接播放，应当开启faststart</p>
@@ -632,9 +632,9 @@
   <script src="assets/vendor/purify.min.js"></script>
   <script src="assets/vendor/katex/katex.min.js"></script>
   <script src="assets/vendor/hljs/highlight.min.js"></script>
-  <script src="assets/v1795846305/crypto.js"></script>
-  <script src="assets/v1795846305/md.js"></script>
-  <script src="assets/v1795846305/site.js"></script>
+  <script src="assets/v1795846857/crypto.js"></script>
+  <script src="assets/v1795846857/md.js"></script>
+  <script src="assets/v1795846857/site.js"></script>
 
 
 </body></html>
