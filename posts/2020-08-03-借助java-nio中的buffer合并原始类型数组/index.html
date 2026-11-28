@@ -24,13 +24,13 @@
   <title>借助Java NIO中的Buffer合并原始类型数组 · Real Life Notes</title>
   <link rel="icon" href="../../assets/icon.svg?v=2">
   <link rel="preconnect" href="https://api.github.com" crossorigin="">
-  <link rel="stylesheet" href="../../assets/v1795852266/base.css">
+  <link rel="stylesheet" href="../../assets/v1795852473/base.css">
   <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
   <link rel="stylesheet" href="../../assets/vendor/hljs/github.min.css" data-hljs="light" media="(prefers-color-scheme: light)">
   <link rel="stylesheet" href="../../assets/vendor/hljs/github-dark.min.css" data-hljs="dark" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="../../assets/v1795852266/site.css">
+  <link rel="stylesheet" href="../../assets/v1795852473/site.css">
   <link rel="alternate" type="application/rss+xml" title="RSS" href="../../content/rss.xml">
-  <script src="../../assets/v1795852266/theme.js"></script>
+  <script src="../../assets/v1795852473/theme.js"></script>
 <link rel="canonical" href="http://localhost/posts/2020-08-03-%E5%80%9F%E5%8A%A9java-nio%E4%B8%AD%E7%9A%84buffer%E5%90%88%E5%B9%B6%E5%8E%9F%E5%A7%8B%E7%B1%BB%E5%9E%8B%E6%95%B0%E7%BB%84/"><script type="application/ld+json" id="jsonld">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost/posts/2020-08-03-%E5%80%9F%E5%8A%A9java-nio%E4%B8%AD%E7%9A%84buffer%E5%90%88%E5%B9%B6%E5%8E%9F%E5%A7%8B%E7%B1%BB%E5%9E%8B%E6%95%B0%E7%BB%84/"},"headline":"借助Java NIO中的Buffer合并原始类型数组","datePublished":"2020-08-03T22:17:30+08:00","dateModified":"2020-08-03T22:17:30+08:00","description":"Java的NIO包中包含了许多缓冲（Buffer）类，使用这些类可以处理所有原始数据类型的数组，用起来和ByteArrayOutputStream一样简单方便。 import java.nio.*; public class ConcatArrays { public static void main(String[] args) { int[] myNumbers=new int[]{1,2,3","author":{"@type":"Person","name":"Real Life Notes"},"publisher":{"@type":"Organization","name":"Real Life Notes"}}</script><script type="application/ld+json" id="jsonld-breadcrumb">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"http://localhost/posts/2020-08-03-%E5%80%9F%E5%8A%A9java-nio%E4%B8%AD%E7%9A%84buffer%E5%90%88%E5%B9%B6%E5%8E%9F%E5%A7%8B%E7%B1%BB%E5%9E%8B%E6%95%B0%E7%BB%84/index.html"},{"@type":"ListItem","position":2,"name":"笔记","item":"http://localhost/posts/2020-08-03-%E5%80%9F%E5%8A%A9java-nio%E4%B8%AD%E7%9A%84buffer%E5%90%88%E5%B9%B6%E5%8E%9F%E5%A7%8B%E7%B1%BB%E5%9E%8B%E6%95%B0%E7%BB%84/cat/notes/"},{"@type":"ListItem","position":3,"name":"借助Java NIO中的Buffer合并原始类型数组"}]}</script></head>
 <body data-prerendered="1">
   <div id="readingProgress" class="reading-progress" aria-hidden="true" style="width: 0%;"></div>
@@ -46,7 +46,7 @@
     </div>
   </header>
 
-  <main class="container" id="view" tabindex="-1"><nav class="breadcrumb" aria-label="面包屑导航"><a href="../../index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="../../cat/notes/">笔记</a><span class="crumb-sep" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">借助Java NIO中的Buffer合并原始类型数组</span></nav><div class="detail-head"><h1 class="detail-title">借助Java NIO中的Buffer合并原始类型数组</h1><div class="detail-meta"><a class="cat-badge" href="../../cat/notes/">笔记</a><time datetime="2020-08-03T22:17:30+08:00">2020年8月3日</time><span>· 更新于 2020年8月3日 22:17</span><span>· 165 字 · 约 1 分钟</span><button type="button" class="read-ctl-btn" aria-label="调整字号" aria-expanded="false" title="调整字号"><span class="read-ctl-icon">Aa</span></button></div></div><div class="read-slider-row" hidden=""><button type="button" class="read-reset" aria-label="恢复默认字号" title="恢复默认字号">↺</button><input type="range" class="read-slider" min="0" max="250" step="1" value="50" aria-label="阅读字号"><span class="read-label">1.00×</span></div><article class="detail-body" style="font-size: 1em; line-height: 1.65;"><p>Java的NIO包中包含了许多缓冲（Buffer）类，使用这些类可以处理所有原始数据类型的数组，用起来和ByteArrayOutputStream一样简单方便。</p>
+  <main class="container" id="view" tabindex="-1"><nav class="breadcrumb" aria-label="面包屑导航"><a href="../../index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="../../cat/notes/">笔记</a><span class="crumb-sep" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">借助Java NIO中的Buffer合并原始类型数组</span></nav><div class="detail-head"><h1 class="detail-title">借助Java NIO中的Buffer合并原始类型数组</h1><div class="detail-meta"><a class="cat-badge" href="../../cat/notes/">笔记</a><time datetime="2020-08-03T22:17:30+08:00">2020年8月3日</time><span>· 更新于 2020年8月3日 14:17</span><span>· 165 字 · 约 1 分钟</span><button type="button" class="read-ctl-btn" aria-label="调整字号" aria-expanded="false" title="调整字号"><span class="read-ctl-icon">Aa</span></button></div></div><div class="read-slider-row" hidden=""><button type="button" class="read-reset" aria-label="恢复默认字号" title="恢复默认字号">↺</button><input type="range" class="read-slider" min="0" max="250" step="1" value="50" aria-label="阅读字号"><span class="read-label">1.00×</span></div><article class="detail-body" style="font-size: 1em; line-height: 1.65;"><p>Java的NIO包中包含了许多缓冲（Buffer）类，使用这些类可以处理所有原始数据类型的数组，用起来和ByteArrayOutputStream一样简单方便。</p>
 <pre style="position: relative;" tabindex="0"><code><span class="cline">import java.nio.*;
 </span><span class="cline">
 </span><span class="cline">public class ConcatArrays {
@@ -124,9 +124,9 @@
   <script src="../../assets/vendor/purify.min.js"></script>
   <script src="../../assets/vendor/katex/katex.min.js"></script>
   <script src="../../assets/vendor/hljs/highlight.min.js"></script>
-  <script src="../../assets/v1795852266/crypto.js"></script>
-  <script src="../../assets/v1795852266/md.js"></script>
-  <script src="../../assets/v1795852266/site.js"></script>
+  <script src="../../assets/v1795852473/crypto.js"></script>
+  <script src="../../assets/v1795852473/md.js"></script>
+  <script src="../../assets/v1795852473/site.js"></script>
 
 
 </body></html>

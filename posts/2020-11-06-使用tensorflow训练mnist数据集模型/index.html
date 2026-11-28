@@ -24,13 +24,13 @@
   <title>使用TensorFlow训练MNIST数据集模型 · Real Life Notes</title>
   <link rel="icon" href="../../assets/icon.svg?v=2">
   <link rel="preconnect" href="https://api.github.com" crossorigin="">
-  <link rel="stylesheet" href="../../assets/v1795852266/base.css">
+  <link rel="stylesheet" href="../../assets/v1795852473/base.css">
   <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
   <link rel="stylesheet" href="../../assets/vendor/hljs/github.min.css" data-hljs="light" media="(prefers-color-scheme: light)">
   <link rel="stylesheet" href="../../assets/vendor/hljs/github-dark.min.css" data-hljs="dark" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="../../assets/v1795852266/site.css">
+  <link rel="stylesheet" href="../../assets/v1795852473/site.css">
   <link rel="alternate" type="application/rss+xml" title="RSS" href="../../content/rss.xml">
-  <script src="../../assets/v1795852266/theme.js"></script>
+  <script src="../../assets/v1795852473/theme.js"></script>
 <link rel="canonical" href="http://localhost/posts/2020-11-06-%E4%BD%BF%E7%94%A8tensorflow%E8%AE%AD%E7%BB%83mnist%E6%95%B0%E6%8D%AE%E9%9B%86%E6%A8%A1%E5%9E%8B/"><script type="application/ld+json" id="jsonld">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost/posts/2020-11-06-%E4%BD%BF%E7%94%A8tensorflow%E8%AE%AD%E7%BB%83mnist%E6%95%B0%E6%8D%AE%E9%9B%86%E6%A8%A1%E5%9E%8B/"},"headline":"使用TensorFlow训练MNIST数据集模型","image":"http://localhost/posts/2020-11-06-%E4%BD%BF%E7%94%A8tensorflow%E8%AE%AD%E7%BB%83mnist%E6%95%B0%E6%8D%AE%E9%9B%86%E6%A8%A1%E5%9E%8B/content/images/wp-2020-11-110620_0718_TensorFlowM1.png","datePublished":"2020-11-06T23:18:28+08:00","dateModified":"2020-11-06T23:18:28+08:00","description":"此处使用的mnist数据集由TensorFlow包提供，仅需要导入TensorFlow即可。使用的是keras接口，仅仅20行代码就能完成整个任务，此处着重于了解 数据集在python运行时的中的形式（数据结构） 使用TensorFlow搭建神经网络的各个参数的意义 代码： import tensorflow as tf mnits=tf.keras.datasets.mnist (train_x","author":{"@type":"Person","name":"Real Life Notes"},"publisher":{"@type":"Organization","name":"Real Life Notes"}}</script><script type="application/ld+json" id="jsonld-breadcrumb">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"http://localhost/posts/2020-11-06-%E4%BD%BF%E7%94%A8tensorflow%E8%AE%AD%E7%BB%83mnist%E6%95%B0%E6%8D%AE%E9%9B%86%E6%A8%A1%E5%9E%8B/index.html"},{"@type":"ListItem","position":2,"name":"笔记","item":"http://localhost/posts/2020-11-06-%E4%BD%BF%E7%94%A8tensorflow%E8%AE%AD%E7%BB%83mnist%E6%95%B0%E6%8D%AE%E9%9B%86%E6%A8%A1%E5%9E%8B/cat/notes/"},{"@type":"ListItem","position":3,"name":"使用TensorFlow训练MNIST数据集模型"}]}</script></head>
 <body data-prerendered="1">
   <div id="readingProgress" class="reading-progress" aria-hidden="true" style="width: 0%;"></div>
@@ -46,7 +46,7 @@
     </div>
   </header>
 
-  <main class="container" id="view" tabindex="-1"><nav class="breadcrumb" aria-label="面包屑导航"><a href="../../index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="../../cat/notes/">笔记</a><span class="crumb-sep" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">使用TensorFlow训练MNIST数据集模型</span></nav><div class="detail-head"><h1 class="detail-title">使用TensorFlow训练MNIST数据集模型</h1><div class="detail-meta"><a class="cat-badge" href="../../cat/notes/">笔记</a><time datetime="2020-11-06T23:18:28+08:00">2020年11月6日</time><span>· 更新于 2020年11月6日 23:18</span><span>· 497 字 · 约 1 分钟</span><button type="button" class="read-ctl-btn" aria-label="调整字号" aria-expanded="false" title="调整字号"><span class="read-ctl-icon">Aa</span></button></div></div><div class="read-slider-row" hidden=""><button type="button" class="read-reset" aria-label="恢复默认字号" title="恢复默认字号">↺</button><input type="range" class="read-slider" min="0" max="250" step="1" value="50" aria-label="阅读字号"><span class="read-label">1.00×</span></div><article class="detail-body" style="font-size: 1em; line-height: 1.65;"><p>此处使用的mnist数据集由TensorFlow包提供，仅需要导入TensorFlow即可。使用的是keras接口，仅仅20行代码就能完成整个任务，此处着重于了解</p>
+  <main class="container" id="view" tabindex="-1"><nav class="breadcrumb" aria-label="面包屑导航"><a href="../../index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="../../cat/notes/">笔记</a><span class="crumb-sep" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">使用TensorFlow训练MNIST数据集模型</span></nav><div class="detail-head"><h1 class="detail-title">使用TensorFlow训练MNIST数据集模型</h1><div class="detail-meta"><a class="cat-badge" href="../../cat/notes/">笔记</a><time datetime="2020-11-06T23:18:28+08:00">2020年11月6日</time><span>· 更新于 2020年11月6日 15:18</span><span>· 497 字 · 约 1 分钟</span><button type="button" class="read-ctl-btn" aria-label="调整字号" aria-expanded="false" title="调整字号"><span class="read-ctl-icon">Aa</span></button></div></div><div class="read-slider-row" hidden=""><button type="button" class="read-reset" aria-label="恢复默认字号" title="恢复默认字号">↺</button><input type="range" class="read-slider" min="0" max="250" step="1" value="50" aria-label="阅读字号"><span class="read-label">1.00×</span></div><article class="detail-body" style="font-size: 1em; line-height: 1.65;"><p>此处使用的mnist数据集由TensorFlow包提供，仅需要导入TensorFlow即可。使用的是keras接口，仅仅20行代码就能完成整个任务，此处着重于了解</p>
 <ul>
 <li>数据集在python运行时的中的形式（数据结构）</li>
 <li>使用TensorFlow搭建神经网络的各个参数的意义</li>
@@ -147,9 +147,9 @@
   <script src="../../assets/vendor/purify.min.js"></script>
   <script src="../../assets/vendor/katex/katex.min.js"></script>
   <script src="../../assets/vendor/hljs/highlight.min.js"></script>
-  <script src="../../assets/v1795852266/crypto.js"></script>
-  <script src="../../assets/v1795852266/md.js"></script>
-  <script src="../../assets/v1795852266/site.js"></script>
+  <script src="../../assets/v1795852473/crypto.js"></script>
+  <script src="../../assets/v1795852473/md.js"></script>
+  <script src="../../assets/v1795852473/site.js"></script>
 
 
 </body></html>
