@@ -128,6 +128,11 @@ async function renderOne(route, tpl) {
         return a + prefix + u + b;
       });
   }
+  /* 全静态后这些控件没有 JS 支撑，直接从生成结果里去掉，避免点了没反应 */
+  out = out.replace(/<form class="search-form"[\s\S]*?<\/form>/g, '')
+    .replace(/<span class="footer-sep">·<\/span>\s*<a href="#" id="randomPost">[^<]*<\/a>/g, '')
+    .replace(/<button id="backTop"[\s\S]*?<\/button>/g, '')
+    .replace(/<noscript>[\s\S]*?<\/noscript>/g, '<noscript>本站阅读页面为纯静态 HTML，无需 JavaScript。</noscript>');
   const file = path.join(ROOT, route.file);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, out);
