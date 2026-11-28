@@ -1724,25 +1724,51 @@
     render();
   });
 
+  function applyConfig(cfg) {
+    if (cfg) state.config = Object.assign({}, DEFAULT_CONFIG, cfg);
+    if (!state.config.site) state.config.site = DEFAULT_CONFIG.site;
+    if (!state.config.categories) state.config.categories = {};
+    if (els.siteTitle) els.siteTitle.textContent = state.config.site.title || DEFAULT_CONFIG.site.title;
+    if (els.footerText) els.footerText.textContent = state.config.site.footer || '';
+    document.title = state.config.site.title;
+    renderCats();
+  }
+
   function boot() {
     parseParams();
+    /* 预渲染快照：先同步用水合数据渲染，弱网或点击静态分页链接跳到 ?page=N 后
+       立即可见正确页面；随后的网络请求拿到最新索引会再渲染一次。 */
+    var snapEl = document.getElementById('rln-snapshot');
+    var snapshotRendered = false;
+    if (snapEl) {
+      try {
+        var snap = JSON.parse(snapEl.textContent);
+        applyConfig(snap.config);
+        state.posts = Array.isArray(snap.posts) ? snap.posts : [];
+        render();
+        snapshotRendered = true;
+      } catch (e) {}
+    }
     /* content/config.json、content/index.json 是用户内容，会随设置/发布频繁变动；
        它们不像代码资源那样走版本化目录，若不破缓存，保存设置（如开启评论）后
        刷新前台仍可能拿到 CDN/浏览器缓存的旧配置。加时间戳查询参强制每次取最新。 */
     var nocache = '?_=' + Date.now();
     fetchJSON('content/config.json' + nocache, null).then(function (cfg) {
-      if (cfg) state.config = Object.assign({}, DEFAULT_CONFIG, cfg);
-      if (!state.config.site) state.config.site = DEFAULT_CONFIG.site;
-      if (!state.config.categories) state.config.categories = {};
-      els.siteTitle.textContent = state.config.site.title || DEFAULT_CONFIG.site.title;
-      els.footerText.textContent = state.config.site.footer || '';
-      document.title = state.config.site.title;
-      renderCats();
-      return fetchJSON('content/index.json' + nocache, { posts: [] });
+      applyConfig(cfg);
+      return fetchJSON('content/index.json' + nocache, null);
     }).then(function (index) {
-      state.posts = (index && Array.isArray(index.posts)) ? index.posts : [];
+      if (!index || !Array.isArray(index.posts)) {
+        /* 拉取失败时不要用空索引覆盖已渲染的预渲染快照 */
+        if (snapshotRendered) return;
+        state.posts = [];
+        render();
+        return;
+      }
+      state.posts = index.posts;
       render();
     }).catch(function () {
+      /* 已有预渲染内容时保留它，弱网/离线也能继续浏览首屏与分页 */
+      if (snapshotRendered) return;
       els.view.textContent = '';
       els.view.appendChild(el('div', { class: 'notice notice-error' }, [
         '无法加载内容索引 content/index.json。请确认文件存在。'
