@@ -6,7 +6,7 @@
     categories: {},
     comments: { enabled: false, label: '评论' }
   };
-  var PAGE_SIZE = 8;
+  var PAGE_SIZE = 20;
 
   /* 界面图标：统一 24×24 描边风格（stroke=currentColor），替代原先的装饰性 Emoji。
      与 admin.js 的 ICONS 保持同一套视觉语言；这里只放前台需要的图标。 */

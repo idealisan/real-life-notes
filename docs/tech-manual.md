@@ -114,7 +114,7 @@ docs/                 设计文档
 **列表渲染（`renderList`）**：
 - `isListed(p)`：`!p.draft && !p.private`，列表/归档/标签/随机/相关/上下篇/双链/反链统一用它过滤。
 - `filteredPosts()`：过滤 `!isListed` → 按 `state.cat` → 关键词（标题/分类名/摘要/标签/正文，`searchScore` 加权排序，搜索态按相关性）。
-- 分页 `PAGE_SIZE=8`，`pager()` 保留 `q/cat` 参数。
+- 分页 `PAGE_SIZE=20`，`pager()` 保留 `q/cat` 参数。
 - 排序：置顶优先（`pinned`），置顶内部按日期倒序；搜索态按相关性。
 - 卡片：分类徽标、日期、更新标记、阅读时长（正文 CJK+拉丁词估算）、摘要、标签、置顶徽标；标题命中高亮 `<mark>`。
 

@@ -19,7 +19,7 @@ const json = (d) => Promise.resolve({ ok: true, json: () => Promise.resolve(d), 
 
 const publicPosts = index.posts.filter((p) => !p.draft && !p.private)
   .slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
-const PAGE_SIZE = 8;
+const PAGE_SIZE = 20;
 const pages = Math.max(1, Math.ceil(publicPosts.length / PAGE_SIZE));
 const postSlug = (p) => p.slug || String(p.path || '').split('/').pop().replace(/\.md$/, '');
 const postRel = (p) => 'posts/' + encodeURIComponent(postSlug(p)) + '/';
