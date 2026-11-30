@@ -24,13 +24,13 @@
   <title>使用软连接mklink解决Windows C盘空间不足的问题 · Real Life Notes</title>
   <link rel="icon" href="../../assets/icon.svg?v=2">
   <link rel="preconnect" href="https://api.github.com" crossorigin="">
-  <link rel="stylesheet" href="../../assets/v1795877920/base.css">
+  <link rel="stylesheet" href="../../assets/v1796005256/base.css">
   <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
   <link rel="stylesheet" href="../../assets/vendor/hljs/github.min.css" data-hljs="light" media="(prefers-color-scheme: light)">
   <link rel="stylesheet" href="../../assets/vendor/hljs/github-dark.min.css" data-hljs="dark" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="../../assets/v1795877920/site.css">
+  <link rel="stylesheet" href="../../assets/v1796005256/site.css">
   <link rel="alternate" type="application/rss+xml" title="RSS" href="../../content/rss.xml">
-  <script src="../../assets/v1795877920/theme.js"></script>
+  <script src="../../assets/v1796005256/theme.js"></script>
 <link rel="canonical" href="http://localhost/posts/2022-01-20-%E4%BD%BF%E7%94%A8%E8%BD%AF%E8%BF%9E%E6%8E%A5mklink%E8%A7%A3%E5%86%B3windows-c%E7%9B%98%E7%A9%BA%E9%97%B4%E4%B8%8D%E8%B6%B3%E7%9A%84%E9%97%AE%E9%A2%98/"><script type="application/ld+json" id="jsonld">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost/posts/2022-01-20-%E4%BD%BF%E7%94%A8%E8%BD%AF%E8%BF%9E%E6%8E%A5mklink%E8%A7%A3%E5%86%B3windows-c%E7%9B%98%E7%A9%BA%E9%97%B4%E4%B8%8D%E8%B6%B3%E7%9A%84%E9%97%AE%E9%A2%98/"},"headline":"使用软连接mklink解决Windows C盘空间不足的问题","datePublished":"2022-01-20T19:06:53+08:00","dateModified":"2022-01-20T19:06:53+08:00","description":"首先要说明的是，其实不能解决软件必须留在C盘上的文件占用空间的问题。不过如果需要的话，可以试试软连接，看看有什么作用。 在cmd中使用下面的命令在C盘中创建一个指向D盘的软连接： mklink /D d D:\\","author":{"@type":"Person","name":"Real Life Notes"},"publisher":{"@type":"Organization","name":"Real Life Notes"}}</script><script type="application/ld+json" id="jsonld-breadcrumb">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"http://localhost/posts/2022-01-20-%E4%BD%BF%E7%94%A8%E8%BD%AF%E8%BF%9E%E6%8E%A5mklink%E8%A7%A3%E5%86%B3windows-c%E7%9B%98%E7%A9%BA%E9%97%B4%E4%B8%8D%E8%B6%B3%E7%9A%84%E9%97%AE%E9%A2%98/index.html"},{"@type":"ListItem","position":2,"name":"笔记","item":"http://localhost/posts/2022-01-20-%E4%BD%BF%E7%94%A8%E8%BD%AF%E8%BF%9E%E6%8E%A5mklink%E8%A7%A3%E5%86%B3windows-c%E7%9B%98%E7%A9%BA%E9%97%B4%E4%B8%8D%E8%B6%B3%E7%9A%84%E9%97%AE%E9%A2%98/cat/notes/"},{"@type":"ListItem","position":3,"name":"使用软连接mklink解决Windows C盘空间不足的问题"}]}</script></head>
 <body data-prerendered="1">
   <div id="readingProgress" class="reading-progress" aria-hidden="true" style="width: 0%;"></div>

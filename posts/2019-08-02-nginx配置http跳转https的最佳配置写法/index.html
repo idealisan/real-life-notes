@@ -24,13 +24,13 @@
   <title>Nginx配置Http跳转Https的最佳配置写法 · Real Life Notes</title>
   <link rel="icon" href="../../assets/icon.svg?v=2">
   <link rel="preconnect" href="https://api.github.com" crossorigin="">
-  <link rel="stylesheet" href="../../assets/v1795877920/base.css">
+  <link rel="stylesheet" href="../../assets/v1796005256/base.css">
   <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
   <link rel="stylesheet" href="../../assets/vendor/hljs/github.min.css" data-hljs="light" media="(prefers-color-scheme: light)">
   <link rel="stylesheet" href="../../assets/vendor/hljs/github-dark.min.css" data-hljs="dark" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="../../assets/v1795877920/site.css">
+  <link rel="stylesheet" href="../../assets/v1796005256/site.css">
   <link rel="alternate" type="application/rss+xml" title="RSS" href="../../content/rss.xml">
-  <script src="../../assets/v1795877920/theme.js"></script>
+  <script src="../../assets/v1796005256/theme.js"></script>
 <link rel="canonical" href="http://localhost/posts/2019-08-02-nginx%E9%85%8D%E7%BD%AEhttp%E8%B7%B3%E8%BD%AChttps%E7%9A%84%E6%9C%80%E4%BD%B3%E9%85%8D%E7%BD%AE%E5%86%99%E6%B3%95/"><script type="application/ld+json" id="jsonld">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost/posts/2019-08-02-nginx%E9%85%8D%E7%BD%AEhttp%E8%B7%B3%E8%BD%AChttps%E7%9A%84%E6%9C%80%E4%BD%B3%E9%85%8D%E7%BD%AE%E5%86%99%E6%B3%95/"},"headline":"Nginx配置Http跳转Https的最佳配置写法","datePublished":"2019-08-02T07:09:59+08:00","dateModified":"2019-08-02T07:09:59+08:00","description":"先上正确答案： return 301 https://$host$request_uri; 上边这一行加入到nginx配置文件中监听80端口的server中即可。 再来说说我遇到的错误答案。这些方法不一定总是错误，但是会在某些情况下出错。 rewrite ^(.*)$ https://$host$1 permanent; 上边这是一种早期写法，还有一种返回301重定向的新写法： return 30","author":{"@type":"Person","name":"Real Life Notes"},"publisher":{"@type":"Organization","name":"Real Life Notes"}}</script><script type="application/ld+json" id="jsonld-breadcrumb">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"http://localhost/posts/2019-08-02-nginx%E9%85%8D%E7%BD%AEhttp%E8%B7%B3%E8%BD%AChttps%E7%9A%84%E6%9C%80%E4%BD%B3%E9%85%8D%E7%BD%AE%E5%86%99%E6%B3%95/index.html"},{"@type":"ListItem","position":2,"name":"笔记","item":"http://localhost/posts/2019-08-02-nginx%E9%85%8D%E7%BD%AEhttp%E8%B7%B3%E8%BD%AChttps%E7%9A%84%E6%9C%80%E4%BD%B3%E9%85%8D%E7%BD%AE%E5%86%99%E6%B3%95/cat/notes/"},{"@type":"ListItem","position":3,"name":"Nginx配置Http跳转Https的最佳配置写法"}]}</script></head>
 <body data-prerendered="1">
   <div id="readingProgress" class="reading-progress" aria-hidden="true" style="width: 0%;"></div>
