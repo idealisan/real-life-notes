@@ -173,6 +173,14 @@ body { padding-bottom: calc(64px + var(--safe-bottom)); }
 }
 
 /* ================= 列表视图（iOS 大标题 + 分组卡片） ================= */
+/* 列表区域用卡片色（浅色模式为白色）铺底，页面整体背景保持不变。
+   :has(.list-head) 只命中列表/分类/归档/标签视图，详情页不受影响。 */
+#view:has(.list-head) {
+  background: var(--bg-card);
+  padding-top: var(--space-4);
+  padding-bottom: var(--space-4);
+}
+
 .list-head {
   display: flex;
   flex-direction: column;
